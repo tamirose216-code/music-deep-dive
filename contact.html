@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rose Rewind" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>Contact · Tami's Rose Rewind</title>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
+  <style>html,body{margin:0;background:#070914;background:var(--t-bg,#070914);color:#c3a6ff;color:var(--t-text,#c3a6ff);color-scheme:dark}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'am'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%2362ECFF'%2F%3E%3Cstop%20offset%3D'0.55'%20stop-color%3D'%238F7BFF'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23B05CFF'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'url(%23am)'%2F%3E%3Cpath%20d%3D'M27%2042V20c7.5%202.6%2011.5%207.6%2011.5%2014'%20fill%3D'none'%20stroke%3D'%23FF2D8F'%20stroke-width%3D'4.6'%20stroke-linejoin%3D'round'%20stroke-linecap%3D'round'%2F%3E%3Cellipse%20cx%3D'20.5'%20cy%3D'44'%20rx%3D'7'%20ry%3D'5'%20transform%3D'rotate(-18%2020.5%2044)'%20fill%3D'%23FF2D8F'%2F%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="listenbrainz.css" />
+  <style>
+    .contact-hero { margin-bottom: 18px; }
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      padding: 32px 24px 28px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      width: 260px; height: 260px;
+      right: -120px; top: -120px;
+      border-radius: 50%;
+      background: var(--t-pink);
+      opacity: 0.14;
+      filter: blur(46px);
+      pointer-events: none;
+    }
+    .contact-icon {
+      width: 70px; height: 70px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--t-on-accent);
+      background: linear-gradient(135deg, var(--t-pink), var(--t-purple));
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--t-pink) 30%, transparent);
+    }
+    .contact-icon svg { width: 34px; height: 34px; }
+    .contact-card h2 {
+      margin: 0 0 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--t-cyan-soft);
+      text-shadow: 0 0 24px color-mix(in srgb, var(--t-cyan) 24%, transparent);
+    }
+    .contact-card p { margin: 0 auto 10px; max-width: 560px; color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.55; }
+    .contact-email-row {
+      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+      margin: 16px auto 18px;
+      max-width: 640px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--t-bg) 78%, var(--t-purple) 10%);
+    }
+    .contact-email {
+      font-family: Consolas, 'SF Mono', Menlo, monospace;
+      font-size: clamp(15px, 2.4vw, 20px);
+      font-weight: 700;
+      color: var(--t-cyan-soft);
+      overflow-wrap: anywhere;
+    }
+    .contact-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--t-pink) 60%, transparent);
+      background: linear-gradient(135deg, var(--t-pink), var(--t-purple));
+      color: var(--t-on-accent);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px; font-weight: 900; letter-spacing: 0.04em;
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--t-pink) 26%, transparent);
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      overflow-wrap: anywhere;
+    }
+    .contact-btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 16px 36px color-mix(in srgb, var(--t-pink) 34%, transparent); }
+    .contact-btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .contact-note { margin: 14px auto 0 !important; max-width: 540px; color: var(--t-dim) !important; font-size: 12.5px !important; line-height: 1.5 !important; }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .contact-info { padding: 20px 22px; }
+    .contact-info h3 {
+      margin: 0 0 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px; font-weight: 900;
+      color: var(--t-cyan-soft);
+      letter-spacing: -0.01em;
+    }
+    .contact-info ul { margin: 0; padding-left: 19px; display: flex; flex-direction: column; gap: 6px; color: var(--text); font-size: 14px; line-height: 1.5; font-weight: 600; }
+    .contact-info li::marker { color: var(--t-pink); font-weight: 800; }
+    .contact-info p { margin: 0 0 8px; color: var(--text); font-size: 14px; line-height: 1.55; font-weight: 600; }
+    .contact-info p:last-child { margin-bottom: 0; }
+    .contact-info a { color: var(--t-cyan-soft); font-weight: 700; text-decoration: none; }
+    .contact-info a:hover { text-decoration: underline; }
+    @media (max-width: 700px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-card { padding: 26px 16px 22px; }
+    }
+  </style>
+</head>
+<body class="guide-page">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <main class="wrap guide-wrap">
+    <div class="topbar">
+      <div class="eyebrow">
+        <span class="pill private-pill">CONTACT</span>
+        <span class="pill local-pill">EMAIL</span>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topnav" aria-label="Site links">
+          <a class="topnav-link" href="index.html">← Full Rose Rewind</a>
+          <a class="topnav-link" href="devices.html" title="Compare plays from PC and Phone">PC vs Phone Stats</a>
+          <a class="topnav-link" href="listenbrainz.html" title="iPhone setup guide">Phone Setup</a>
+          <a class="topnav-link" href="android.html" title="Android setup guide">Android Setup</a>
+          <a class="topnav-link" href="spotify.html" title="Spotify Premium top tracks, artists and recently played">Spotify Premium</a>
+          <button type="button" class="topnav-link" data-theme-open title="Change the site's colors and theme">Change Theme</button>
+        </nav>
+        
+      </div>
+    </div>
+
+    <header class="guide-hero contact-hero">
+      <h1>Contact <span class="grad">Tami</span></h1>
+      <p class="sub">Questions, feedback, something broken on the site, or just want to say hi? Send an email — it goes straight to Tami's inbox.</p>
+    </header>
+
+    <section class="card contact-card" aria-label="Email contact">
+      <div class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+      </div>
+      <h2>Email Tami</h2>
+      <p>The best way to reach me is by email. Click the button below and your email app will open with my address already filled in.</p>
+      <div class="contact-email-row">
+        <span class="contact-email" id="contact-email">tamirosetalks@proton.me</span>
+        <button type="button" class="copy-btn" data-copy-target="contact-email">Copy</button>
+      </div>
+      <a class="contact-btn" href="mailto:tamirosetalks@proton.me?subject=Rose%20Rewind">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+        Email tamirosetalks@proton.me
+      </a>
+      <p class="contact-note">This opens your own email app (Proton Mail, Gmail, Apple Mail, Outlook, etc.). Nothing is sent through this website.</p>
+    </section>
+
+    <section class="contact-grid" aria-label="Contact tips">
+      <article class="card contact-info">
+        <h3>Helpful things to include</h3>
+        <ul>
+          <li>Which page you were on (Rose Rewind, PC vs Phone, Spotify Premium, Android Setup…)</li>
+          <li>What happened, and what you expected instead</li>
+          <li>The browser or device you were using</li>
+          <li>A screenshot, if it's a visual bug</li>
+        </ul>
+      </article>
+      <article class="card contact-info">
+        <h3>Quick links</h3>
+        <p><b>Setting up your phone?</b><br><a href="listenbrainz.html">Phone Setup (iPhone)</a> · <a href="android.html">Android Setup</a></p>
+        <p><b>Spotify Premium stats?</b><br><a href="spotify.html">Open the Spotify Premium page</a></p>
+        <p><b>Back to the music?</b><br><a href="index.html">Full Rose Rewind dashboard</a></p>
+      </article>
+    </section>
+
+    <footer class="guide-footer">
+      <a href="index.html">← Back to Full Rose Rewind</a>
+      <span>Rose Rewind · contact</span>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!el) return;
+        var text = el.textContent;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else { fallback(); }
+      });
+    });
+  </script>
+</body>
+</html>

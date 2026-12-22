@@ -459,7 +459,7 @@
     if (SNAPSHOT) {
       const snapAt = fmtDateTime(data.snapshotAt || data.updatedAt);
       $('footer-note').innerHTML = `Public snapshot${snapAt ? ' · updated ' + esc(snapAt) : ''}`;
-      $('footer-links').innerHTML = '<a href="./">Refresh snapshot</a> · <a href="?demo=1">Demo preview</a>';
+      $('footer-links').innerHTML = '<a href="./">Refresh snapshot</a> · <a href="?demo=1">Demo preview</a> · <a href="contact.html">Contact</a>';
     }
     applyModeChrome(mode, data);
 

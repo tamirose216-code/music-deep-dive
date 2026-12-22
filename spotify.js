@@ -347,7 +347,7 @@
       $('snapshot-badge').classList.remove('hidden');
       $('spotify-updated').innerHTML = `Public snapshot${stamp ? ' · updated <b>' + esc(stamp) + '</b>' : ''}`;
       $('spotify-footer-note').textContent = `Public snapshot${stamp ? ' · updated ' + stamp : ''}`;
-      $('spotify-footer-links').innerHTML = '<a href="./">Full Rose Rewind</a> · <a href="./spotify.html">Reload page</a> · <a href="?demo=1">Demo preview</a>';
+      $('spotify-footer-links').innerHTML = '<a href="./">Full Rose Rewind</a> · <a href="./spotify.html">Reload page</a> · <a href="?demo=1">Demo preview</a> · <a href="contact.html">Contact</a>';
     } else {
       $('snapshot-badge').classList.add('hidden');
       if (live) {
