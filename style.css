@@ -875,11 +875,11 @@ body.rr-celebrate-lock { overflow: hidden !important; }
 .rr-celebrate-btn-sub {
   display: block;
   font-family: 'Raleway', 'Montserrat', sans-serif;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.01em;
   text-transform: none;
-  opacity: 0.92;
+  opacity: 1;
 }
 .rr-celebrate-btn:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--t-cyan) 16%, transparent); }
 .rr-celebrate-btn.primary {
@@ -896,7 +896,7 @@ body.rr-celebrate-lock { overflow: hidden !important; }
   box-shadow: 0 10px 24px color-mix(in srgb, var(--t-purple) 18%, transparent);
 }
 .rr-celebrate-btn.party:hover { background: color-mix(in srgb, var(--t-purple) 34%, transparent); }
-.rr-celebrate-note { margin: 12px 0 0; color: var(--dim); font-size: 12px; font-weight: 600; line-height: 1.55; }
+.rr-celebrate-note { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.55; }
 .rr-celebrate-promo-link {
   color: var(--t-cyan-soft);
   font-weight: 800;
