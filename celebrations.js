@@ -1,12 +1,17 @@
-/* Rose Rewind celebrations switch + first-visit "Not a streamer?" pop-up.
+/* Rose Rewind celebrations switch + first-visit "Are you a streamer?" pop-up.
    Every 100th / 1,000th song normally starts fireworks and a milestone banner.
    Non-streamers can switch all of that off here; the choice is saved in localStorage
-   and can be changed anytime in Fireworks Studio. */
+   and can be changed anytime in Fireworks Studio.
+
+   Streamers are sent to the separate Rose Rewind for Streamers site
+   ("See your private vs public stats"). Non-streamers see that same option too,
+   because they can still get their own Rose Rewind page without being a streamer. */
 (function () {
   'use strict';
 
   var OFF_KEY = 'roseRewindCelebrationsOff';
   var PROMPT_KEY = 'roseRewindCelebrationsPromptedV1';
+  var DEFAULT_STREAMER_URL = 'https://tamirose216-code.github.io/rose-rewind-streamers/';
   var modal = null;
   var toastTimer = 0;
 
@@ -21,6 +26,16 @@
   }
 
   function isOff() { return read(OFF_KEY) === '1'; }
+
+  function streamerUrl() {
+    var configured = '';
+    try {
+      if (typeof window.ROSE_REWIND_STREAMER_URL === 'string') {
+        configured = window.ROSE_REWIND_STREAMER_URL.trim();
+      }
+    } catch (e) {}
+    return configured || DEFAULT_STREAMER_URL;
+  }
 
   function applyBody() {
     if (document.body) document.body.classList.toggle('celebrations-off', isOff());
@@ -54,21 +69,54 @@
     document.body.classList.remove('rr-celebrate-lock');
   }
 
+  function showStep(stepId) {
+    if (!modal) return;
+    ['rr-celebrate-step1', 'rr-celebrate-step2', 'rr-celebrate-step3'].forEach(function (id) {
+      var el = modal.querySelector('#' + id);
+      if (el) el.hidden = id !== stepId;
+    });
+    var dialog = modal.querySelector('.rr-celebrate-dialog');
+    if (dialog) dialog.scrollTop = 0;
+  }
+
+  function focusLater(selector) {
+    if (!modal) return;
+    var el = modal.querySelector(selector);
+    if (el) setTimeout(function () { try { el.focus(); } catch (e) {} }, 40);
+  }
+
+  function goToStreamerSite() {
+    markPrompted();
+    var url = streamerUrl();
+    try { window.location.assign(url); }
+    catch (e) { window.location.href = url; }
+  }
+
+  function promoHtml() {
+    return '<div class="rr-celebrate-promo">' +
+      '<span class="rr-celebrate-promo-kicker">Not a streamer? That\'s okay!</span>' +
+      '<strong>You can still have your own stats page.</strong>' +
+      '<span class="rr-celebrate-promo-text">Get your own Rose Rewind with private vs public stats — keep the full dashboard for you and share a public snapshot with friends.</span>' +
+      '<a class="rr-celebrate-promo-btn" data-rr-streamer-link href="#" target="_blank" rel="noopener">See your private vs public stats →</a>' +
+      '</div>';
+  }
+
   function choose(off, party) {
     markPrompted();
     setOff(off);
     if (off) {
-      // Show the "how to turn it back on" instructions before closing.
-      var step1 = modal.querySelector('#rr-celebrate-step1');
-      var step2 = modal.querySelector('#rr-celebrate-step2');
-      if (step1) step1.hidden = true;
-      if (step2) step2.hidden = false;
-      var gotIt = modal.querySelector('#rr-celebrate-gotit');
-      if (gotIt) { setTimeout(function () { try { gotIt.focus(); } catch (e) {} }, 40); }
+      // Show the "how to turn it back on" instructions + the streamer-site option.
+      showStep('rr-celebrate-step2');
+      focusLater('#rr-celebrate-gotit');
+      return;
+    }
+    if (party) {
+      // Non-streamers who want celebrations still get to see that they can have their own page.
+      showStep('rr-celebrate-step3');
+      focusLater('#rr-celebrate-party-gotit');
       return;
     }
     closeModal();
-    if (party) toast('Celebrations stay on — let\'s celebrate! 🎉');
   }
 
   function buildModal() {
@@ -88,7 +136,7 @@
           '<div class="rr-celebrate-kicker">Quick question</div>' +
           '<h2 id="rr-celebrate-title">Are you a <span class="grad">streamer</span>?</h2>' +
           '<p class="rr-celebrate-lead">Every 100 songs, fireworks go off on this page.</p>' +
-          '<p class="rr-celebrate-reassure">You can change this later. ' +
+          '<p class="rr-celebrate-reassure">You can change fireworks later. ' +
             '<button type="button" class="rr-celebrate-howlink" id="rr-celebrate-howtoggle" aria-expanded="false" aria-controls="rr-celebrate-how1">Here\'s how.</button>' +
           '</p>' +
           '<div class="rr-celebrate-how" id="rr-celebrate-how1" hidden>' +
@@ -100,11 +148,16 @@
             '</ol>' +
           '</div>' +
           '<div class="rr-celebrate-actions">' +
-            '<button type="button" class="rr-celebrate-btn primary" id="rr-celebrate-off">No — turn fireworks off</button>' +
-            '<button type="button" class="rr-celebrate-btn" id="rr-celebrate-keep">Yes — keep fireworks on</button>' +
+            '<button type="button" class="rr-celebrate-btn primary streamer" id="rr-celebrate-streamer">' +
+              '<span class="rr-celebrate-btn-main">Yes — I\'m a streamer</span>' +
+              '<span class="rr-celebrate-btn-sub">See your private vs public stats →</span>' +
+            '</button>' +
+            '<button type="button" class="rr-celebrate-btn" id="rr-celebrate-off">No — turn fireworks off</button>' +
             '<button type="button" class="rr-celebrate-btn party" id="rr-celebrate-party">I\'m not a streamer but I want to celebrate!</button>' +
           '</div>' +
-          '<p class="rr-celebrate-note">You can change this anytime in Fireworks Studio.</p>' +
+          '<p class="rr-celebrate-note">Not a streamer? You can still get your own Rose Rewind page. ' +
+            '<a class="rr-celebrate-promo-link" data-rr-streamer-link href="#" target="_blank" rel="noopener">See your private vs public stats →</a>' +
+          '</p>' +
         '</div>' +
         '<div class="rr-celebrate-step" id="rr-celebrate-step2" hidden>' +
           '<div class="rr-celebrate-icon off" aria-hidden="true">✓</div>' +
@@ -119,14 +172,29 @@
               '<li>Click <strong>Turn celebrations / fireworks back on</strong>.</li>' +
             '</ol>' +
           '</div>' +
+          promoHtml() +
           '<div class="rr-celebrate-actions">' +
             '<button type="button" class="rr-celebrate-btn primary" id="rr-celebrate-gotit">Got it, thanks!</button>' +
           '</div>' +
         '</div>' +
+        '<div class="rr-celebrate-step" id="rr-celebrate-step3" hidden>' +
+          '<div class="rr-celebrate-icon" aria-hidden="true">🎉</div>' +
+          '<div class="rr-celebrate-kicker">Let\'s celebrate</div>' +
+          '<h2>Celebrations stay <span class="grad">on</span></h2>' +
+          '<p class="rr-celebrate-lead">The fireworks will keep going every 100 songs.</p>' +
+          promoHtml() +
+          '<div class="rr-celebrate-actions">' +
+            '<button type="button" class="rr-celebrate-btn primary" id="rr-celebrate-party-gotit">Got it, let\'s go!</button>' +
+          '</div>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(modal);
+    var streamerHref = streamerUrl();
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-rr-streamer-link]'), function (a) {
+      a.href = streamerHref;
+    });
+    modal.querySelector('#rr-celebrate-streamer').addEventListener('click', goToStreamerSite);
     modal.querySelector('#rr-celebrate-off').addEventListener('click', function () { choose(true); });
-    modal.querySelector('#rr-celebrate-keep').addEventListener('click', function () { choose(false); });
     modal.querySelector('#rr-celebrate-party').addEventListener('click', function () { choose(false, true); });
     modal.querySelector('#rr-celebrate-howtoggle').addEventListener('click', function () {
       var box = modal.querySelector('#rr-celebrate-how1');
@@ -136,26 +204,28 @@
       if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     modal.querySelector('#rr-celebrate-gotit').addEventListener('click', closeModal);
+    modal.querySelector('#rr-celebrate-party-gotit').addEventListener('click', closeModal);
     modal.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') { ev.preventDefault(); if (modal.querySelector('#rr-celebrate-step2').hidden) choose(false); else closeModal(); }
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        var step1 = modal.querySelector('#rr-celebrate-step1');
+        if (step1 && step1.hidden) closeModal();
+        else choose(false);
+      }
     });
     return modal;
   }
 
   function showPrompt() {
     buildModal();
-    var step1 = modal.querySelector('#rr-celebrate-step1');
-    var step2 = modal.querySelector('#rr-celebrate-step2');
-    if (step1) step1.hidden = false;
-    if (step2) step2.hidden = true;
     var howBox = modal.querySelector('#rr-celebrate-how1');
     var howBtn = modal.querySelector('#rr-celebrate-howtoggle');
     if (howBox) howBox.hidden = true;
     if (howBtn) howBtn.setAttribute('aria-expanded', 'false');
+    showStep('rr-celebrate-step1');
     modal.hidden = false;
     document.body.classList.add('rr-celebrate-lock');
-    var focusBtn = modal.querySelector('#rr-celebrate-off');
-    if (focusBtn) setTimeout(function () { try { focusBtn.focus(); } catch (e) {} }, 40);
+    focusLater('#rr-celebrate-streamer');
   }
 
   function maybeShowPrompt() {
@@ -182,6 +252,7 @@
     showPrompt: showPrompt,
     maybeShowPrompt: maybeShowPrompt,
     markPrompted: markPrompted,
-    toast: toast
+    toast: toast,
+    streamerUrl: streamerUrl
   };
 })();
