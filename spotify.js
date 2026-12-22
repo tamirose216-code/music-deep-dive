@@ -17,14 +17,14 @@
   let connectedTimer = null;
 
   const ERROR_MESSAGES = {
-    access_denied: 'Spotify sign-in was cancelled. Click Sign in with Spotify whenever you are ready.',
-    invalid_state: 'That sign-in link expired. Click Sign in with Spotify to try again.',
-    state_expired: 'That sign-in link took too long. Click Sign in with Spotify to try again.',
-    missing_code: 'Spotify did not send a login code. Click Sign in with Spotify to try again.',
-    not_configured: 'Add your Spotify Client ID and Client Secret first, then sign in.',
-    token_exchange_failed: 'Spotify did not accept the login. Double-check the Client ID, Client Secret and redirect URI in your Spotify app settings.',
-    token_exchange_failed_invalid_client: 'Spotify rejected the Client ID or Client Secret. Copy them again from your Spotify app settings.',
-    token_exchange_failed_invalid_grant: 'The login code expired. Click Sign in with Spotify to try again.',
+    access_denied: 'Spotify Premium sign-in was cancelled. Click Sign in with Spotify Premium whenever you are ready.',
+    invalid_state: 'That sign-in link expired. Click Sign in with Spotify Premium to try again.',
+    state_expired: 'That sign-in link took too long. Click Sign in with Spotify Premium to try again.',
+    missing_code: 'Spotify Premium did not send a login code. Click Sign in with Spotify Premium to try again.',
+    not_configured: 'Add your Spotify Premium Client ID and Client Secret first, then sign in.',
+    token_exchange_failed: 'Spotify Premium did not accept the login. Double-check the Client ID, Client Secret and redirect URI in your Spotify Premium app settings.',
+    token_exchange_failed_invalid_client: 'Spotify Premium rejected the Client ID or Client Secret. Copy them again from your Spotify Premium app settings.',
+    token_exchange_failed_invalid_grant: 'The login code expired. Click Sign in with Spotify Premium to try again.',
     token_exchange_failed_redirect_uri: 'The redirect URI does not match. It must be exactly http://127.0.0.1:8790/spotify-callback'
   };
 
@@ -85,22 +85,22 @@
     if (status === 'not_configured') {
       if (SNAPSHOT) {
         html = `<div class="spot-status-icon">${NOTE_ICON}</div>
-          <h2>Spotify stats coming soon</h2>
-          <p>Spotify isn't connected yet — check back after the next snapshot.</p>`;
+          <h2>Spotify Premium stats coming soon</h2>
+          <p>Spotify Premium isn't connected yet — check back after the next snapshot.</p>`;
       } else {
         html = `<div class="spot-status-icon">${NOTE_ICON}</div>
-          <h2>Use Spotify? Click here instead!</h2>
-          <p>Connect your Spotify account to see your top tracks, top artists, recently played and what's on right now. One tiny setup step first.</p>
+          <h2>Use Spotify Premium? Click here instead!</h2>
+          <p>Connect your Spotify Premium account to see your top tracks, top artists, recently played and what's on right now. One tiny setup step first.</p>
           <div class="spot-form" id="spot-form">
-            <p class="spot-form-title">Paste your Spotify app keys</p>
-            <p class="spot-form-sub">In the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a>, create an app with redirect URI <code>http://127.0.0.1:8790/spotify-callback</code>, then paste its Client ID and Client Secret here.</p>
+            <p class="spot-form-title">Paste your Spotify Premium app keys</p>
+            <p class="spot-form-sub">In the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Premium Developer Dashboard</a>, create an app with redirect URI <code>http://127.0.0.1:8790/spotify-callback</code>, then paste its Client ID and Client Secret here.</p>
             <div class="spot-form-row">
               <div class="spot-field"><label for="spot-client-id">Client ID</label><input id="spot-client-id" type="text" autocomplete="off" spellcheck="false" placeholder="Client ID" /></div>
               <div class="spot-field"><label for="spot-client-secret">Client Secret</label><input id="spot-client-secret" type="password" autocomplete="off" spellcheck="false" placeholder="Client Secret" /></div>
             </div>
             <div class="spot-form-actions">
               <a class="spot-link-btn" href="#setup" id="spot-open-guide">How do I get these? See setup steps ↓</a>
-              <button type="button" class="spot-btn" id="spot-save-connect">Save &amp; Sign in with Spotify</button>
+              <button type="button" class="spot-btn" id="spot-save-connect">Save &amp; Sign in with Spotify Premium</button>
             </div>
             <p class="spot-form-error hidden" id="spot-form-error"></p>
           </div>
@@ -109,32 +109,32 @@
     } else if (status === 'not_connected') {
       if (SNAPSHOT) {
         html = `<div class="spot-status-icon">${NOTE_ICON}</div>
-          <h2>Spotify stats coming soon</h2>
-          <p>Spotify isn't connected yet — check back after the next snapshot.</p>`;
+          <h2>Spotify Premium stats coming soon</h2>
+          <p>Spotify Premium isn't connected yet — check back after the next snapshot.</p>`;
       } else {
         html = `<div class="spot-status-icon">${NOTE_ICON}</div>
-          <h2>Use Spotify? Click here instead!</h2>
-          <p>Spotify is ready. Sign in to see your top tracks, top artists and recently played.</p>
+          <h2>Use Spotify Premium? Click here instead!</h2>
+          <p>Spotify Premium is ready. Sign in to see your top tracks, top artists and recently played.</p>
           <div class="spot-status-actions">
-            <a class="spot-btn" href="/spotify-login" id="spot-signin-link">Sign in with Spotify →</a>
+            <a class="spot-btn" href="/spotify-login" id="spot-signin-link">Sign in with Spotify Premium →</a>
           </div>
-          <p class="spot-status-small">You'll go to Spotify to log in and approve read-only access, then come straight back here.</p>`;
+          <p class="spot-status-small">You'll go to Spotify Premium to log in and approve read-only access, then come straight back here.</p>`;
       }
     } else {
       if (SNAPSHOT) {
         html = `<div class="spot-status-icon">${NOTE_ICON}</div>
-          <h2>Spotify stats aren't available right now</h2>
+          <h2>Spotify Premium stats aren't available right now</h2>
           <p>Check back after the next snapshot.</p>`;
       } else {
-        const msg = data.message || 'Something went wrong while talking to Spotify.';
+        const msg = data.message || 'Something went wrong while talking to Spotify Premium.';
         html = `<div class="spot-status-icon">${NOTE_ICON}</div>
-          <h2>Spotify needs a quick refresh</h2>
+          <h2>Spotify Premium needs a quick refresh</h2>
           <p>${esc(msg)}</p>
           <div class="spot-status-actions">
-            <a class="spot-btn" href="/spotify-login">Sign in with Spotify again →</a>
+            <a class="spot-btn" href="/spotify-login">Sign in with Spotify Premium again →</a>
             <button type="button" class="spot-btn ghost" id="spot-recheck">Try again</button>
           </div>
-          <p class="spot-status-small">If this keeps happening, check the Client ID, Client Secret and redirect URI in your Spotify app settings.</p>`;
+          <p class="spot-status-small">If this keeps happening, check the Client ID, Client Secret and redirect URI in your Spotify Premium app settings.</p>`;
       }
     }
     el.innerHTML = html;
@@ -154,7 +154,7 @@
         const clientId = (idEl.value || '').trim();
         const clientSecret = (secretEl.value || '').trim();
         if (!clientId || !clientSecret) {
-          errEl.textContent = 'Paste both the Client ID and the Client Secret from your Spotify app settings.';
+          errEl.textContent = 'Paste both the Client ID and the Client Secret from your Spotify Premium app settings.';
           errEl.classList.remove('hidden');
           return;
         }
@@ -169,12 +169,12 @@
           });
           const out = await res.json();
           if (!res.ok || !out.ok) throw new Error(out.error || ('HTTP ' + res.status));
-          saveBtn.textContent = 'Opening Spotify sign-in…';
+          saveBtn.textContent = 'Opening Spotify Premium sign-in…';
           errorBanner = '';
           window.location.href = '/spotify-login';
         } catch (e) {
           saveBtn.disabled = false;
-          saveBtn.textContent = 'Save & Sign in with Spotify';
+          saveBtn.textContent = 'Save & Sign in with Spotify Premium';
           errEl.textContent = 'Could not save those keys. Is the local Music Stats server running?';
           errEl.classList.remove('hidden');
         }
@@ -198,14 +198,14 @@
       el.innerHTML = `<div class="np-idle">
         ${artBox('', 'np-art')}
         <div>
-          <div class="np-idle-title">Nothing playing on Spotify right now</div>
-          <div class="np-idle-sub">Start a song in Spotify and it will show up here.</div>
+          <div class="np-idle-title">Nothing playing on Spotify Premium right now</div>
+          <div class="np-idle-sub">Start a song in Spotify Premium and it will show up here.</div>
         </div>
       </div>`;
       return;
     }
     const playing = !!np.isPlaying;
-    const label = playing ? 'Now Playing' : 'Paused on Spotify';
+    const label = playing ? 'Now Playing' : 'Paused on Spotify Premium';
     const dur = Number(np.durationMs) || 0;
     const prog = Math.max(0, Math.min(dur, Number(np.progressMs) || 0));
     const pct = dur > 0 ? Math.max(0, Math.min(100, (prog / dur) * 100)) : 0;
@@ -226,7 +226,7 @@
   function renderProfile(data) {
     const el = $('profile-card');
     const p = data.profile || {};
-    const name = p.displayName || 'Spotify listener';
+    const name = p.displayName || 'Spotify Premium listener';
     const initial = (name.trim().charAt(0) || '♪').toUpperCase();
     const avatar = `<div class="profile-avatar"><span>${esc(initial)}</span>${p.image ? `<img src="${esc(p.image)}" alt="" onerror="this.remove()">` : ''}</div>`;
     const top = data.top || {};
@@ -245,7 +245,7 @@
       ${avatar}
       <div>
         <div class="profile-name">${nameHtml}</div>
-        <div class="profile-tag">${SNAPSHOT ? 'Public snapshot' : 'Spotify connected'}${stamp ? ' · synced ' + esc(stamp) : ''}</div>
+        <div class="profile-tag">${SNAPSHOT ? 'Public snapshot' : 'Spotify Premium connected'}${stamp ? ' · synced ' + esc(stamp) : ''}</div>
       </div>
     </div>
     <div class="profile-facts">
@@ -253,7 +253,7 @@
       <div class="profile-fact"><span class="lbl">#1 Track · Last 4 Weeks</span><span class="val" title="${esc((bestTrack + (bestTrackArtist ? ' · ' + bestTrackArtist : '')) || '—')}">${monthVal}</span></div>
       <div class="profile-fact"><span class="lbl">Recently Played</span><span class="val">${fmtNum(recentCount)} <small>tracks in the latest batch</small></span></div>
     </div>
-    <a class="profile-link" href="${esc(p.url || 'https://open.spotify.com/')}" target="_blank" rel="noopener">Open Spotify ↗</a>`;
+    <a class="profile-link" href="${esc(p.url || 'https://open.spotify.com/')}" target="_blank" rel="noopener">Open Spotify Premium ↗</a>`;
   }
 
   function trackRow(t, i, showRank) {
@@ -271,7 +271,7 @@
       ${dur && showRank ? `<span class="spot-dur">${esc(dur)}</span>` : ''}
       <span class="spot-open" aria-hidden="true">↗</span>`;
     return t.url
-      ? `<a class="spot-row ${showRank ? ('top' + (i + 1)) : ''}" href="${esc(t.url)}" target="_blank" rel="noopener" title="Open in Spotify">${inner}</a>`
+      ? `<a class="spot-row ${showRank ? ('top' + (i + 1)) : ''}" href="${esc(t.url)}" target="_blank" rel="noopener" title="Open in Spotify Premium">${inner}</a>`
       : `<div class="spot-row ${showRank ? ('top' + (i + 1)) : ''}">${inner}</div>`;
   }
 
@@ -288,7 +288,7 @@
       </div>
       <span class="spot-open" aria-hidden="true">↗</span>`;
     return a.url
-      ? `<a class="spot-row top${i + 1}" href="${esc(a.url)}" target="_blank" rel="noopener" title="Open in Spotify">${inner}</a>`
+      ? `<a class="spot-row top${i + 1}" href="${esc(a.url)}" target="_blank" rel="noopener" title="Open in Spotify Premium">${inner}</a>`
       : `<div class="spot-row top${i + 1}">${inner}</div>`;
   }
 
@@ -301,12 +301,12 @@
     if (tracks.length) {
       tracksEl.innerHTML = tracks.slice(0, 10).map((t, i) => trackRow(t, i, true)).join('');
     } else {
-      tracksEl.innerHTML = '<div class="spot-empty">No top tracks for this time range yet. Play a little Spotify first!</div>';
+      tracksEl.innerHTML = '<div class="spot-empty">No top tracks for this time range yet. Play a little Spotify Premium first!</div>';
     }
     if (artists.length) {
       artistsEl.innerHTML = artists.slice(0, 10).map((a, i) => artistRow(a, i)).join('');
     } else {
-      artistsEl.innerHTML = '<div class="spot-empty">No top artists for this time range yet. Play a little Spotify first!</div>';
+      artistsEl.innerHTML = '<div class="spot-empty">No top artists for this time range yet. Play a little Spotify Premium first!</div>';
     }
     Array.prototype.forEach.call(document.querySelectorAll('.range-tab'), (btn) => {
       const on = btn.getAttribute('data-range') === currentRange;
@@ -318,7 +318,7 @@
   function renderRecent(list) {
     const el = $('recent-list');
     if (!list || !list.length) {
-      el.innerHTML = '<div class="spot-empty">No recently played tracks from Spotify yet.</div>';
+      el.innerHTML = '<div class="spot-empty">No recently played tracks from Spotify Premium yet.</div>';
       const hint = $('recent-hint');
       if (hint) hint.textContent = 'latest first';
       return;
@@ -336,7 +336,7 @@
         <span class="spot-when" title="${esc(fmtDateTime(r.playedAt))}"><b>${esc(time)}</b>${esc(day)}</span>
         <span class="spot-open" aria-hidden="true">↗</span>`;
       return r.url
-        ? `<a class="spot-row" href="${esc(r.url)}" target="_blank" rel="noopener" title="Open in Spotify">${inner}</a>`
+        ? `<a class="spot-row" href="${esc(r.url)}" target="_blank" rel="noopener" title="Open in Spotify Premium">${inner}</a>`
         : `<div class="spot-row">${inner}</div>`;
     }).join('');
   }
@@ -351,9 +351,9 @@
     } else {
       $('snapshot-badge').classList.add('hidden');
       if (live) {
-        $('spotify-updated').innerHTML = `Live from Spotify${stamp ? ' · synced <b>' + esc(stamp) + '</b>' : ''}`;
+        $('spotify-updated').innerHTML = `Live from Spotify Premium${stamp ? ' · synced <b>' + esc(stamp) + '</b>' : ''}`;
       } else {
-        $('spotify-updated').textContent = 'Spotify is not connected yet.';
+        $('spotify-updated').textContent = 'Spotify Premium is not connected yet.';
       }
     }
   }
@@ -388,10 +388,10 @@
     renderRecent(currentData.recentlyPlayed);
 
     const warn = [];
-    if (status === 'stale') warn.push(currentData.warning || 'Showing the last good Spotify data.');
+    if (status === 'stale') warn.push(currentData.warning || 'Showing the last good Spotify Premium data.');
     if (Array.isArray(currentData.warnings) && currentData.warnings.length) warn.push(...currentData.warnings);
     if (justConnected) {
-      showAlert('<b>Spotify connected!</b> Your stats are now live below.', 'ok');
+      showAlert('<b>Spotify Premium connected!</b> Your stats are now live below.', 'ok');
       justConnected = false;
       if (connectedTimer) clearTimeout(connectedTimer);
       connectedTimer = setTimeout(() => { if (currentData && (currentData.status === 'ok' || currentData.status === 'stale')) hideAlert(); }, 6000);
@@ -478,7 +478,7 @@
       render(data);
     } catch (e) {
       console.warn('[music-spotify] refresh failed:', e);
-      if (!currentData) showAlert('Could not load Spotify stats right now. Check that the Music Stats server is running and try again.', 'warn');
+      if (!currentData) showAlert('Could not load Spotify Premium stats right now. Check that the Music Stats server is running and try again.', 'warn');
     }
   }
 
@@ -488,7 +488,7 @@
   }
   if (PARAMS.get('spotify_error') && !SNAPSHOT && !DEMO) {
     const errKey = PARAMS.get('spotify_error');
-    errorBanner = ERROR_MESSAGES[errKey] || ('Spotify sign-in failed (' + errKey + '). Click Sign in with Spotify to try again.');
+    errorBanner = ERROR_MESSAGES[errKey] || ('Spotify Premium sign-in failed (' + errKey + '). Click Sign in with Spotify Premium to try again.');
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.range-tab'), (btn) => {
@@ -514,7 +514,7 @@
   const disconnectBtn = $('spotify-disconnect');
   if (disconnectBtn) {
     disconnectBtn.addEventListener('click', async () => {
-      if (!window.confirm('Disconnect Spotify from Music Deep Dive? You can sign in again anytime.')) return;
+      if (!window.confirm('Disconnect Spotify Premium from Music Deep Dive? You can sign in again anytime.')) return;
       try { await fetch('/spotify-disconnect', { method: 'POST' }); } catch (e) {}
       currentData = null;
       refresh(true);
