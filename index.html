@@ -28,6 +28,7 @@
           
           
           <span class="pill snapshot-pill" id="snapshot-badge">PUBLIC SNAPSHOT</span>
+          <span class="pill mode-pill" id="mode-badge">ON STREAM</span>
           <span class="pill demo-pill hidden" id="demo-badge">DEMO PREVIEW</span>
           <span class="demo-controls hidden" id="demo-controls">
             <button type="button" class="demo-firework-btn" id="preview-100">Test 100th</button>
@@ -48,6 +49,30 @@
         </div>
       </div>
     </header>
+
+    <section class="scope-bar" aria-label="Which stats to show">
+      <div class="scope-tabs" role="tablist" aria-label="Stats view">
+        <button type="button" class="scope-tab active" id="tab-stream" data-mode="stream" role="tab" aria-selected="true">
+          <span class="scope-dot"></span> On Stream
+        </button>
+        <button type="button" class="scope-tab" id="tab-offstream" data-mode="offstream" role="tab" aria-selected="false">
+          <span class="scope-dot"></span> Off Stream
+        </button>
+        <button type="button" class="scope-tab" id="tab-all" data-mode="all" role="tab" aria-selected="false">
+          <span class="scope-dot"></span> All Plays
+        </button>
+      </div>
+      <div class="scope-desc" id="scope-desc">Live on stream — songs played while Tami was live on Twitch.</div>
+    </section>
+
+    <section class="offstream-invite" id="offstream-invite" aria-live="polite">
+      <div class="offstream-copy">
+        <span class="offstream-kicker" id="offstream-kicker">Off-stream curiosity</span>
+        <strong id="offstream-title">Wanna see Tami's off-stream stats?</strong>
+        <span class="offstream-sub" id="offstream-sub">The songs she plays when the stream is off — just between her and Apple Music.</span>
+      </div>
+      <button type="button" class="offstream-btn" id="show-offstream">Show off-stream stats</button>
+    </section>
 
     <div id="empty-banner" class="empty-banner hidden">
       <span class="empty-icon">♪</span>

@@ -76,10 +76,11 @@
 
   function renderKPIs(s) {
     const total = Number(s.totalPlays) || 0;
+    const scope = MODES[activeMode] ? MODES[activeMode].noun : '';
     $('kpi-songs').textContent = fmtNum(total);
     $('kpi-songs-sub').textContent = total > 0
-      ? `${fmtNum(s.activeDays)} active day${s.activeDays === 1 ? '' : 's'} tracked`
-      : 'total plays tracked';
+      ? `${fmtNum(s.activeDays)} active day${s.activeDays === 1 ? '' : 's'}${scope ? ' · ' + scope : ''}`
+      : (scope ? `total plays ${scope}` : 'total plays tracked');
 
     $('kpi-time').textContent = fmtTime(s.totalSeconds);
     $('kpi-time-sub').textContent = total > 0 ? `≈ ${fmtShortTime(s.totalSeconds / Math.max(1, total))} per song` : 'with your music';
@@ -112,7 +113,7 @@
       $('spot-artist').textContent = topArtist.name;
       $('spot-artist-meta').textContent = `${fmtNum(topArtist.plays)} plays · ${fmtTime(topArtist.seconds)} listened`;
       $('spot-artist-bar').style.width = `${Math.min(100, Math.max(3, share))}%`;
-      $('spot-artist-foot').textContent = `${share.toFixed(1)}% of all your plays · ${topArtist.songCount} song${topArtist.songCount === 1 ? '' : 's'} played`;
+      $('spot-artist-foot').textContent = `${share.toFixed(1)}% of your plays · ${topArtist.songCount} song${topArtist.songCount === 1 ? '' : 's'} played`;
     } else {
       $('spot-artist').textContent = profile.favoriteArtist || '—';
       $('spot-artist-meta').textContent = 'No tracked plays yet';
@@ -262,15 +263,16 @@
     </div>`).join('');
   }
 
-  function renderFacts(s) {
+  function renderFacts(s, mode) {
     const el = $('fun-facts');
     const total = Number(s.totalPlays) || 0;
     if (total <= 0) {
       el.innerHTML = '<div class="empty-line">Your fun facts will show up here.</div>';
       return;
     }
+    const scope = MODES[mode] && MODES[mode].noun ? ' ' + MODES[mode].noun : '';
     const facts = [];
-    facts.push(['♪', `You've listened to <b>${fmtNum(total)}</b> songs across <b>${fmtNum(s.uniqueArtists)}</b> artists and <b>${fmtNum(s.uniqueSongs)}</b> different tracks.`]);
+    facts.push(['♪', `You've listened to <b>${fmtNum(total)}</b> songs${scope} across <b>${fmtNum(s.uniqueArtists)}</b> artists and <b>${fmtNum(s.uniqueSongs)}</b> different tracks.`]);
     if (s.topArtist) {
       const pct = total > 0 ? (s.topArtist.plays / total) * 100 : 0;
       facts.push(['★', `Your #1 artist is <b>${esc(s.topArtist.name)}</b> with <b>${fmtNum(s.topArtist.plays)}</b> plays — ${pct.toFixed(1)}% of everything you listen to.`]);
@@ -293,7 +295,7 @@
     }
     const hours = Number(s.totalSeconds) / 3600;
     const avg = total / Math.max(1, Number(s.activeDays) || 1);
-    facts.push(['∞', `You've spent <b>${fmtTime(s.totalSeconds)}</b> (${hours.toFixed(1)} hours) with your music, averaging <b>${avg.toFixed(1)}</b> songs per active day.`]);
+    facts.push(['∞', `You've spent <b>${fmtTime(s.totalSeconds)}</b> (${hours.toFixed(1)} hours) with your music${scope}, averaging <b>${avg.toFixed(1)}</b> songs per active day.`]);
 
     el.innerHTML = facts.map(([ico, text]) => `<div class="fact"><span class="fact-ico">${ico}</span><div>${text}</div></div>`).join('');
   }
@@ -330,7 +332,7 @@
     </div>`).join('');
   }
 
-  function renderNow(s) {
+  function renderNow(s, data) {
     const card = $('now-card');
     const cur = s.current;
     card.classList.remove('is-playing', 'is-paused');
@@ -341,7 +343,10 @@
       $('now-genre').textContent = cur.genre || '';
       if (cur.playing) {
         card.classList.add('is-playing');
-        $('now-label-text').textContent = SNAPSHOT ? 'PLAYING AT SNAPSHOT' : 'LISTENING NOW';
+        const liveNow = data && data.liveOnTwitch === true;
+        $('now-label-text').textContent = SNAPSHOT
+          ? 'PLAYING AT SNAPSHOT'
+          : (DEMO ? 'LISTENING NOW' : (liveNow ? 'LIVE NOW ON STREAM' : 'LISTENING NOW'));
       } else {
         card.classList.add('is-paused');
         $('now-label-text').textContent = SNAPSHOT ? 'PAUSED AT SNAPSHOT' : 'PAUSED';
@@ -355,21 +360,105 @@
     }
   }
 
-  function renderStats(s) {
+  const MODES = {
+    stream: {
+      badge: 'ON STREAM',
+      noun: 'on stream',
+      desc: (live) => (live ? 'LIVE NOW on stream — songs played while Tami is live on Twitch.' : 'On stream — songs played while Tami was live on Twitch.'),
+      kicker: 'Off-stream curiosity',
+      title: "Wanna see Tami's off-stream stats?",
+      sub: "The songs she plays when the stream is off — just between her and Apple Music.",
+      btn: 'Show off-stream stats'
+    },
+    offstream: {
+      badge: 'OFF STREAM',
+      noun: 'off stream',
+      desc: () => 'Off stream — what Tami listens to when she is not live.',
+      kicker: "You're viewing",
+      title: "Tami's off-stream stats",
+      sub: 'The songs she plays when the stream is off — just between her and Apple Music.',
+      btn: '← Back to on-stream stats'
+    },
+    all: {
+      badge: 'ALL PLAYS',
+      noun: '',
+      desc: () => 'All plays — on stream and off stream combined.',
+      kicker: "You're viewing",
+      title: 'Everything Tami has listened to',
+      sub: 'Every tracked play, whether the stream was on or off.',
+      btn: '← Back to on-stream stats'
+    }
+  };
+  let activeMode = 'stream';
+  let latestData = null;
+
+  function statsForMode(data, mode) {
+    if (!data) return null;
+    if (DEMO) return data;
+    if (mode === 'stream' && data.stream) return data.stream;
+    if (mode === 'offstream' && data.offstream) return data.offstream;
+    return data;
+  }
+
+  function applyModeChrome(mode, rawData) {
+    const meta = MODES[mode] || MODES.stream;
+    const liveNow = !SNAPSHOT && rawData && rawData.liveOnTwitch === true;
+    document.body.dataset.statsMode = mode;
+    $('mode-badge').textContent = meta.badge;
+    $('scope-desc').textContent = typeof meta.desc === 'function' ? meta.desc(liveNow) : meta.desc;
+    $('offstream-kicker').textContent = meta.kicker;
+    $('offstream-title').textContent = meta.title;
+    $('offstream-sub').textContent = meta.sub;
+    $('show-offstream').textContent = meta.btn;
+    for (const m of ['stream', 'offstream', 'all']) {
+      const tab = $('tab-' + m);
+      if (!tab) continue;
+      const on = m === mode;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+
+  function setMode(mode) {
+    if (!MODES[mode]) return;
+    activeMode = mode;
+    if (latestData) renderStats(latestData);
+    else applyModeChrome(mode, null);
+  }
+
+  function initModeControls() {
+    ['stream', 'offstream', 'all'].forEach((m) => {
+      const tab = $('tab-' + m);
+      if (tab) tab.addEventListener('click', () => setMode(m));
+    });
+    const inviteBtn = $('show-offstream');
+    if (inviteBtn) {
+      inviteBtn.addEventListener('click', () => {
+        setMode(activeMode === 'stream' ? 'offstream' : 'stream');
+      });
+    }
+    applyModeChrome(activeMode, null);
+  }
+
+  function renderStats(data) {
+    latestData = data;
+    const mode = activeMode;
+    const s = statsForMode(data, mode);
     document.body.classList.toggle('demo-mode', DEMO);
     document.body.classList.toggle('snapshot-mode', SNAPSHOT);
     $('demo-badge').classList.toggle('hidden', !DEMO);
     $('snapshot-badge').classList.toggle('hidden', !SNAPSHOT);
     if (SNAPSHOT) {
-      const snapAt = fmtDateTime(s.snapshotAt || s.updatedAt);
+      const snapAt = fmtDateTime(data.snapshotAt || data.updatedAt);
       $('footer-note').innerHTML = `Public snapshot${snapAt ? ' · updated ' + esc(snapAt) : ''}`;
       $('footer-links').innerHTML = '<a href="./">Refresh snapshot</a> · <a href="?demo=1">Demo preview</a>';
     }
+    applyModeChrome(mode, data);
 
     const since = fmtDate(s.trackingSince);
     $('tracking-since').textContent = since ? `Tracking since ${since}.` : 'Tracking starts with your first play.';
 
-    const isEmpty = (Number(s.totalPlays) || 0) <= 0;
+    const isEmpty = (Number(data.totalPlays) || 0) <= 0;
     $('empty-banner').classList.toggle('hidden', DEMO || !isEmpty);
 
     renderFaves(s);
@@ -380,10 +469,10 @@
     renderHourChart(s);
     renderWeekdayChart(s);
     renderSongs(s);
-    renderFacts(s);
+    renderFacts(s, mode);
     renderAlbums(s);
     renderRecent(s);
-    renderNow(s);
+    renderNow(s, data);
   }
 
   function buildDemo() {
@@ -599,6 +688,7 @@
   }
 
   initDemoControls();
+  initModeControls();
   refresh();
   setInterval(refresh, SNAPSHOT ? 60000 : 4000);
 })();
