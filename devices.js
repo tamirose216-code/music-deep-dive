@@ -1,4 +1,4 @@
-/* PC vs Phone device tracker page */
+/* PC vs Mobile device tracker page */
 (function () {
   'use strict';
 
@@ -57,9 +57,9 @@
   function ensureDeviceShape(d, id) {
     d = d || {};
     d.id = id;
-    d.label = d.label || (id === 'iphone' ? 'Phone' : 'PC');
+    d.label = d.label || (id === 'iphone' ? 'Mobile' : 'PC');
     d.shortLabel = d.shortLabel || d.label;
-    d.subtitle = d.subtitle || (id === 'iphone' ? 'iPhone via ListenBrainz' : 'Browsers + Apple Music desktop app');
+    d.subtitle = d.subtitle || (id === 'iphone' ? 'iPhone + Android via ListenBrainz' : 'Browsers + Apple Music desktop app');
     d.plays = Number(d.plays) || 0;
     d.seconds = Number(d.seconds) || 0;
     d.avgSecondsPerPlay = Number(d.avgSecondsPerPlay) || 0;
@@ -77,7 +77,7 @@
     const el = $(id === 'iphone' ? 'device-phone' : 'device-pc');
     const emptyNote = d.plays === 0
       ? (id === 'iphone'
-        ? '<div class="device-empty-note">No phone plays yet. Once FastScrobbler (iPhone) or Pano Scrobbler (Android) sends plays to ListenBrainz, they will appear here automatically.</div>'
+        ? '<div class="device-empty-note">No mobile plays yet. Once FastScrobbler (iPhone) or Pano Scrobbler (Android) sends plays to ListenBrainz, they will appear here automatically.</div>'
         : '<div class="device-empty-note">No PC plays tracked yet.</div>')
       : '';
     const fillPct = d.plays > 0 ? Math.max(2, Math.min(100, d.sharePlaysPct)) : 0;
@@ -123,7 +123,7 @@
       { label: 'Listening time', pc: pc.seconds, phone: phone.seconds, total: totalSeconds, textPc: `${fmtTime(pc.seconds)} · ${pc.shareSecondsPct.toFixed(1)}%`, textPhone: `${fmtTime(phone.seconds)} · ${phone.shareSecondsPct.toFixed(1)}%` }
     ];
     const totalAll = (Number(data.totalPlays) || 0) + (Number(data.totalSeconds) || 0);
-    let html = '<div class="card-head"><h2>The Split</h2><span class="card-hint">PC + Phone combined</span></div>';
+    let html = '<div class="card-head"><h2>The Split</h2><span class="card-hint">PC + Mobile combined</span></div>';
     if (totalAll <= 0) {
       html += '<div class="split-empty">No listening tracked yet.</div>';
     } else {
@@ -154,7 +154,7 @@
 
   function renderCompare(data, pc, phone) {
     const rows = [];
-    rows.push('<div class="compare-row head"><div class="compare-label">Metric</div><div class="compare-val val-pc">PC</div><div class="compare-val val-phone">Phone</div></div>');
+    rows.push('<div class="compare-row head"><div class="compare-label">Metric</div><div class="compare-val val-pc">PC</div><div class="compare-val val-phone">Mobile</div></div>');
     rows.push(compareRow('Plays', fmtNum(pc.plays), fmtNum(phone.plays), pc.plays, phone.plays));
     rows.push(compareRow('Listening time', fmtTime(pc.seconds), fmtTime(phone.seconds), pc.seconds, phone.seconds));
     rows.push(compareRow('Share of plays', `${pc.sharePlaysPct.toFixed(1)}%`, `${phone.sharePlaysPct.toFixed(1)}%`, pc.plays, phone.plays));
@@ -239,7 +239,7 @@
       const label = d.date === todayKey ? 'Today' : labelDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       const pcPct = total > 0 ? (d.pc / max) * 100 : 0;
       const phonePct = total > 0 ? (d.phone / max) * 100 : 0;
-      return `<div class="day-col${d.date === todayKey ? ' today' : ''}" title="${esc(label)}: ${fmtNum(d.pc)} PC plays, ${fmtNum(d.phone)} phone plays">
+      return `<div class="day-col${d.date === todayKey ? ' today' : ''}" title="${esc(label)}: ${fmtNum(d.pc)} PC plays, ${fmtNum(d.phone)} mobile plays">
         <div class="day-total">${total > 0 ? fmtNum(total) : ''}</div>
         <div class="day-stack">
           ${d.pc > 0 ? `<div class="day-seg pc" style="height:${pcPct.toFixed(1)}%"></div>` : ''}
@@ -295,7 +295,7 @@
       daily: daily(16, 0, 1).map((d) => ({ date: d.date, label: d.label, plays: d.pc, seconds: d.seconds }))
     };
     const phoneRaw = {
-      id: 'iphone', label: 'Phone', shortLabel: 'Phone', subtitle: 'iPhone via ListenBrainz',
+      id: 'iphone', label: 'Mobile', shortLabel: 'Mobile', subtitle: 'iPhone + Android via ListenBrainz',
       plays: 240, seconds: 52600, activeDays: 19, uniqueArtists: 41, uniqueSongs: 118, uniqueAlbums: 33,
       topArtist: phoneArtists[0], topGenre: { name: 'Pop', plays: 150, seconds: 33000 }, topSong: phoneSongs[0], topAlbum: { album: 'GUTS', artist: 'Olivia Rodrigo', plays: 21, seconds: 5600 },
       busiestHour: 8, busiestWeekday: 1, artists: phoneArtists, songs: phoneSongs, recent: mkRecent(phoneSongs, 'iPhone (ListenBrainz)'),
@@ -336,12 +336,12 @@
     renderSplit(data, pc, phone);
     renderCompare(data, pc, phone);
     renderBars('pc-artists', pc.artists, 'artist', 'No PC plays yet.');
-    renderBars('phone-artists', phone.artists, 'artist', 'No phone plays yet. Connect FastScrobbler (iPhone) or Pano Scrobbler (Android) to ListenBrainz and they will show up here.');
+    renderBars('phone-artists', phone.artists, 'artist', 'No mobile plays yet. Connect FastScrobbler (iPhone) or Pano Scrobbler (Android) to ListenBrainz and they will show up here.');
     renderBars('pc-songs', pc.songs, 'song', 'No PC plays yet.');
-    renderBars('phone-songs', phone.songs, 'song', 'No phone plays yet.');
+    renderBars('phone-songs', phone.songs, 'song', 'No mobile plays yet.');
     renderDaily(pc, phone);
     renderRecent('pc-recent', pc.recent, 'No PC plays yet.');
-    renderRecent('phone-recent', phone.recent, 'No phone plays yet. Connect FastScrobbler (iPhone) or Pano Scrobbler (Android) to ListenBrainz and plays will show up here automatically.');
+    renderRecent('phone-recent', phone.recent, 'No mobile plays yet. Connect FastScrobbler (iPhone) or Pano Scrobbler (Android) to ListenBrainz and plays will show up here automatically.');
   }
 
   async function refresh() {

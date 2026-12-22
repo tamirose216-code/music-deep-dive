@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Rose Rewind" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>PC vs Phone · Tami's Rose Rewind</title>
+  <title>PC vs Mobile · Tami's Rose Rewind</title>
   <link rel="stylesheet" href="theme.css" />
   <script src="theme.js"></script>
   <style>html,body{margin:0;background:#070914;background:var(--t-bg,#070914);color:#c3a6ff;color:var(--t-text,#c3a6ff);color-scheme:dark}</style>
@@ -36,7 +36,7 @@
       <div class="topbar-actions">
         <nav class="topnav" aria-label="Site links">
           <a class="topnav-link" href="./">← Full Rose Rewind</a>
-          <a class="topnav-link" href="listenbrainz.html" title="How to send iPhone Apple Music plays here">Phone Setup</a>
+          <a class="topnav-link" href="listenbrainz.html" title="How to send iPhone Apple Music plays here">Mobile Setup</a>
           <a class="topnav-link" href="android.html" title="How to send Android music plays here">Android Setup</a>
           <a class="topnav-link" href="spotify.html" title="Spotify Premium top tracks, artists and recently played">Spotify Premium</a>
           <button type="button" class="topnav-link" data-theme-open title="Change the site's colors and theme">Change Theme</button>
@@ -45,12 +45,12 @@
       </div>
     </div>
     <header class="dev-hero">
-      <h1>PC <span class="vs-word">vs</span> <span class="grad">Phone</span></h1>
+      <h1>PC <span class="vs-word">vs</span> <span class="grad">Mobile</span></h1>
       <p class="sub">Where your Apple Music listening actually happens. <span id="device-tracking-since" class="since"></span></p>
       <div class="device-updated" id="device-updated"></div>
     </header>
 
-    <section class="device-grid" aria-label="PC versus Phone summary">
+    <section class="device-grid" aria-label="PC versus Mobile summary">
       <article class="device-card pc" id="device-pc"></article>
       <article class="device-card phone" id="device-phone"></article>
     </section>
@@ -60,7 +60,7 @@
     <section class="card compare-card" aria-label="Head to head comparison">
       <div class="card-head">
         <h2>Head to Head</h2>
-        <span class="card-hint">PC vs Phone</span>
+        <span class="card-hint">PC vs Mobile</span>
       </div>
       <div class="compare-scroll">
         <div class="compare-table" id="compare-table"></div>
@@ -77,10 +77,10 @@
       </article>
       <article class="card">
         <div class="card-head">
-          <h2>Top Artists · <span class="phone-text">Phone</span></h2>
+          <h2>Top Artists · <span class="phone-text">Mobile</span></h2>
           <span class="card-hint">by plays</span>
         </div>
-        <div id="phone-artists" class="bar-list"><div class="empty-line">No phone plays yet.</div></div>
+        <div id="phone-artists" class="bar-list"><div class="empty-line">No mobile plays yet.</div></div>
       </article>
     </section>
 
@@ -94,17 +94,17 @@
       </article>
       <article class="card">
         <div class="card-head">
-          <h2>Top Songs · <span class="phone-text">Phone</span></h2>
+          <h2>Top Songs · <span class="phone-text">Mobile</span></h2>
           <span class="card-hint">by plays</span>
         </div>
-        <div id="phone-songs" class="bar-list"><div class="empty-line">No phone plays yet.</div></div>
+        <div id="phone-songs" class="bar-list"><div class="empty-line">No mobile plays yet.</div></div>
       </article>
     </section>
 
     <section class="card daily-card" aria-label="Daily activity by device">
       <div class="card-head">
         <h2>Last 14 Days</h2>
-        <span class="daily-legend"><span class="lg-dot pc"></span>PC <span class="lg-dot phone"></span>Phone</span>
+        <span class="daily-legend"><span class="lg-dot pc"></span>PC <span class="lg-dot phone"></span>Mobile</span>
       </div>
       <div class="daily-scroll">
         <div class="daily-chart" id="daily-chart"></div>
@@ -121,10 +121,10 @@
       </article>
       <article class="card">
         <div class="card-head">
-          <h2>Recent Phone Plays</h2>
+          <h2>Recent Mobile Plays</h2>
           <span class="card-hint">iPhone · ListenBrainz</span>
         </div>
-        <div id="phone-recent" class="timeline"><div class="empty-line">No phone plays yet. Connect FastScrobbler (iPhone) or Pano Scrobbler (Android) to ListenBrainz and plays will show up here automatically.</div></div>
+        <div id="phone-recent" class="timeline"><div class="empty-line">No mobile plays yet. Connect FastScrobbler (iPhone) or Pano Scrobbler (Android) to ListenBrainz and plays will show up here automatically.</div></div>
       </article>
     </section>
 

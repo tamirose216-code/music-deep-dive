@@ -3,7 +3,7 @@
    - 6 theme presets
    - 6 custom color slots, each with a full-spectrum HSV picker (2D saturation/brightness
      square + rainbow hue slider + hex input + quick swatches)
-   - Saves in localStorage and works across the dashboard, PC vs Phone, and guide page. */
+   - Saves in localStorage and works across the dashboard, PC vs Mobile, and guide page. */
 (function () {
   'use strict';
 
