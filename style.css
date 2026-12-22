@@ -710,3 +710,17 @@ body[data-stats-mode="offstream"] .offstream-btn {
   box-shadow: 0 0 14px color-mix(in srgb, var(--t-cyan) 34%, transparent);
 }
 .spotify-invite .si-arrow { flex: 0 0 auto; color: var(--t-cyan); font-size: 18px; line-height: 1; }
+.spotify-invite .si-needs {
+  flex: 0 1 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 209, 102, 0.6);
+  background: rgba(255, 209, 102, 0.14);
+  color: #ffd166;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

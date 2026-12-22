@@ -29,6 +29,7 @@
   };
 
   const NOTE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><ellipse cx="6.5" cy="18" rx="2.6" ry="2"/><ellipse cx="16.5" cy="16" rx="2.6" ry="2"/></svg>';
+  const PREMIUM_ACK_KEY = 'musicDeepDiveSpotifyPremiumAck';
 
   function fmtDuration(ms) {
     const total = Math.round((Number(ms) || 0) / 1000);
@@ -518,6 +519,56 @@
       currentData = null;
       refresh(true);
     });
+  }
+
+  // ---------- "WAIT! Do you have Spotify Premium?" pop-up ----------
+  const premiumModal = $('premium-modal');
+  function showPremiumModal() {
+    if (!premiumModal) return;
+    const alt = $('premium-alt');
+    const body = $('premium-body');
+    const yesActs = $('premium-actions-yes');
+    const noActs = $('premium-actions-no');
+    if (alt) alt.classList.add('hidden');
+    if (body) body.classList.remove('hidden');
+    if (yesActs) yesActs.classList.remove('hidden');
+    if (noActs) noActs.classList.add('hidden');
+    premiumModal.hidden = false;
+    document.body.classList.add('premium-lock');
+    const yesBtn = $('premium-yes');
+    if (yesBtn) { setTimeout(() => { try { yesBtn.focus(); } catch (e) {} }, 30); }
+  }
+  function hidePremiumModal() {
+    if (!premiumModal) return;
+    premiumModal.hidden = true;
+    document.body.classList.remove('premium-lock');
+    try { sessionStorage.setItem(PREMIUM_ACK_KEY, '1'); } catch (e) {}
+  }
+  if (premiumModal) {
+    let premiumAcked = false;
+    try { premiumAcked = sessionStorage.getItem(PREMIUM_ACK_KEY) === '1'; } catch (e) {}
+    if (!premiumAcked) showPremiumModal();
+    const yesBtn = $('premium-yes');
+    if (yesBtn) yesBtn.addEventListener('click', hidePremiumModal);
+    const anywayBtn = $('premium-anyway');
+    if (anywayBtn) anywayBtn.addEventListener('click', hidePremiumModal);
+    const noBtn = $('premium-no');
+    if (noBtn) {
+      noBtn.addEventListener('click', () => {
+        const body = $('premium-body');
+        const alt = $('premium-alt');
+        const yesActs = $('premium-actions-yes');
+        const noActs = $('premium-actions-no');
+        if (body) body.classList.add('hidden');
+        if (alt) alt.classList.remove('hidden');
+        if (yesActs) yesActs.classList.add('hidden');
+        if (noActs) noActs.classList.remove('hidden');
+        const dlg = premiumModal.querySelector('.premium-dialog');
+        if (dlg) dlg.scrollTop = 0;
+      });
+    }
+    const whyBtn = $('premium-ribbon-btn');
+    if (whyBtn) whyBtn.addEventListener('click', showPremiumModal);
   }
 
   // Copy buttons inside the setup guide.

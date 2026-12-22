@@ -27,6 +27,33 @@
   <div class="orb orb-b" aria-hidden="true"></div>
   <div class="orb orb-c" aria-hidden="true"></div>
 
+  <div class="premium-modal" id="premium-modal" role="dialog" aria-modal="true" aria-labelledby="premium-modal-title" hidden>
+    <div class="premium-backdrop" aria-hidden="true"></div>
+    <div class="premium-dialog" role="document">
+      <div class="premium-shield" aria-hidden="true">!</div>
+      <div class="premium-kicker">Wait!</div>
+      <h2 id="premium-modal-title">Do you have <span class="premium-hl">Spotify Premium</span>?</h2>
+      <p class="premium-big">If not, this won't work!</p>
+      <div class="premium-body" id="premium-body">
+        <p>Spotify's developer rules require the <b>app owner</b> to have an active <b>Spotify Premium</b> subscription before this page can read your Spotify stats.</p>
+        <p>Without Premium, Spotify will still let you sign in — and then block every stats request (error 403). The page will stay empty.</p>
+        <p class="premium-note">Please don't buy Spotify Premium just for this page unless you actually want Spotify Premium.</p>
+      </div>
+      <div class="premium-alt hidden" id="premium-alt">
+        <p><b>Then Spotify stats won't work yet.</b> No worries — the regular Music Deep Dive and PC vs Phone stats still work without Spotify Premium.</p>
+        <p class="premium-note">Free workaround: scrobble Spotify to ListenBrainz (free) so those plays count in the main deep dive instead. See the Phone Setup page for how.</p>
+      </div>
+      <div class="premium-actions" id="premium-actions-yes">
+        <button type="button" class="spot-btn premium-yes" id="premium-yes">I have Spotify Premium — continue →</button>
+        <button type="button" class="spot-btn ghost premium-no" id="premium-no">I don't have Premium</button>
+      </div>
+      <div class="premium-actions hidden" id="premium-actions-no">
+        <a class="spot-btn ghost" href="./">← Back to Music Deep Dive</a>
+        <button type="button" class="spot-btn premium-yes" id="premium-anyway">Actually I do have Premium — continue</button>
+      </div>
+    </div>
+  </div>
+
   <main class="wrap spotify-wrap">
     <div class="topbar">
       <div class="eyebrow">
@@ -50,6 +77,12 @@
       <p class="sub">Your top tracks, top artists, recently played and what's on right now — pulled straight from Spotify.</p>
       <div class="spot-updated" id="spotify-updated"></div>
     </header>
+
+    <div class="spot-premium-ribbon" id="premium-ribbon" role="note">
+      <span class="pr-icon" aria-hidden="true">!</span>
+      <span class="pr-text"><b>Requires Spotify Premium.</b> If you don't have Premium, this page's Spotify stats won't load — Spotify blocks them (403).</span>
+      <button type="button" class="pr-more" id="premium-ribbon-btn">Why?</button>
+    </div>
 
     <div class="spot-alert hidden" id="spotify-alert" role="status"></div>
 
@@ -122,7 +155,7 @@
                 <div class="code-head"><span>Redirect URI</span><button type="button" class="copy-btn" data-copy-target="spot-redirect">Copy</button></div>
                 <pre id="spot-redirect">http://127.0.0.1:8790/spotify-callback</pre>
               </div>
-              <p class="mini-note">Spotify's Personal tier is for your own use (owner + up to 5 people) and needs Spotify Premium on the app owner's account.</p>
+              <div class="premium-warning"><b>WAIT! Do you have Spotify Premium?</b> If not, this won't work! Spotify's Personal tier needs Spotify Premium on the app owner's account. Please don't buy Premium just for this page.</div>
             </div>
           </article>
 
