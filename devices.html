@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Music Dive" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>PC vs Phone · Tami's Music Deep Dive</title>
+  <style>html,body{margin:0;background:#070914;color:#f2f5ff;color-scheme:dark}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120f2e'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23ff5bd6'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="devices.css" />
+</head>
+<body class="devices-page">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <main class="wrap device-wrap">
+    <header class="dev-hero">
+      <div class="eyebrow">
+        
+        
+        <span class="pill snapshot-pill" id="snapshot-badge">PUBLIC SNAPSHOT</span>
+        <a class="pill nav-pill" href="./">← Full Deep Dive</a>
+      </div>
+      <h1>PC <span class="vs-word">vs</span> <span class="grad">Phone</span></h1>
+      <p class="sub">Where your Apple Music listening actually happens. <span id="device-tracking-since" class="since"></span></p>
+      <div class="device-updated" id="device-updated"></div>
+    </header>
+
+    <section class="device-grid" aria-label="PC versus Phone summary">
+      <article class="device-card pc" id="device-pc"></article>
+      <article class="device-card phone" id="device-phone"></article>
+    </section>
+
+    <section class="card split-card" id="split-card" aria-label="Combined listening split"></section>
+
+    <section class="card compare-card" aria-label="Head to head comparison">
+      <div class="card-head">
+        <h2>Head to Head</h2>
+        <span class="card-hint">PC vs Phone</span>
+      </div>
+      <div class="compare-scroll">
+        <div class="compare-table" id="compare-table"></div>
+      </div>
+    </section>
+
+    <section class="device-columns" aria-label="Device charts">
+      <article class="card">
+        <div class="card-head">
+          <h2>Top Artists · <span class="pc-text">PC</span></h2>
+          <span class="card-hint">by plays</span>
+        </div>
+        <div id="pc-artists" class="bar-list"><div class="empty-line">No PC plays yet.</div></div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>Top Artists · <span class="phone-text">Phone</span></h2>
+          <span class="card-hint">by plays</span>
+        </div>
+        <div id="phone-artists" class="bar-list"><div class="empty-line">No phone plays yet.</div></div>
+      </article>
+    </section>
+
+    <section class="device-columns" aria-label="Top songs by device">
+      <article class="card">
+        <div class="card-head">
+          <h2>Top Songs · <span class="pc-text">PC</span></h2>
+          <span class="card-hint">by plays</span>
+        </div>
+        <div id="pc-songs" class="bar-list"><div class="empty-line">No PC plays yet.</div></div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>Top Songs · <span class="phone-text">Phone</span></h2>
+          <span class="card-hint">by plays</span>
+        </div>
+        <div id="phone-songs" class="bar-list"><div class="empty-line">No phone plays yet.</div></div>
+      </article>
+    </section>
+
+    <section class="card daily-card" aria-label="Daily activity by device">
+      <div class="card-head">
+        <h2>Last 14 Days</h2>
+        <span class="daily-legend"><span class="lg-dot pc"></span>PC <span class="lg-dot phone"></span>Phone</span>
+      </div>
+      <div class="daily-scroll">
+        <div class="daily-chart" id="daily-chart"></div>
+      </div>
+    </section>
+
+    <section class="device-columns" aria-label="Recent plays by device">
+      <article class="card">
+        <div class="card-head">
+          <h2>Recent PC Plays</h2>
+          <span class="card-hint">latest first</span>
+        </div>
+        <div id="pc-recent" class="timeline"><div class="empty-line">No PC plays yet.</div></div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>Recent Phone Plays</h2>
+          <span class="card-hint">iPhone · ListenBrainz</span>
+        </div>
+        <div id="phone-recent" class="timeline"><div class="empty-line">No phone plays yet. Connect FastScrobbler to ListenBrainz and plays will show up here automatically.</div></div>
+      </article>
+    </section>
+
+    <footer class="dev-footer">
+      <span id="device-footer-note">Private dashboard · local data only</span>
+      <span id="device-footer-links"><a href="./">Full Deep Dive</a> · <a href="?demo=1">Demo preview</a></span>
+    </footer>
+  </main>
+
+  <script>window.MUSIC_STATS_DEVICE_SNAPSHOT = true;</script>
+  <script src="devices.js"></script>
+</body>
+</html>

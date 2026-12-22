@@ -90,6 +90,14 @@ body {
 .snapshot-pill { color: #e5dcff; background: rgba(157, 123, 255, 0.14); border-color: rgba(157, 123, 255, 0.42); }
 .snapshot-mode .private-pill,
 .snapshot-mode .local-pill { display: none !important; }
+.nav-pill {
+  text-decoration: none;
+  color: #efeaff;
+  background: rgba(157, 123, 255, 0.13);
+  border-color: rgba(157, 123, 255, 0.42);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.nav-pill:hover { background: rgba(157, 123, 255, 0.25); transform: translateY(-1px); }
 
 h1 {
   margin: 0;
