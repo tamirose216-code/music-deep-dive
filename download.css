@@ -16,7 +16,8 @@
 .dl-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
 .dl-btn:active { transform: translateY(0); }
 .dl-steps { position: relative; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-.dl-steps b { display: block; margin-bottom: 6px; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-muted); }
+.dl-steps > b { display: block; margin-bottom: 6px; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-muted); }
+.dl-steps li b { color: var(--t-pink-soft); }
 .dl-steps ol { margin: 0; padding-left: 19px; display: flex; flex-direction: column; gap: 4px; color: var(--text); font-size: 13px; line-height: 1.5; font-weight: 600; }
 .dl-steps li::marker { color: var(--t-pink); font-weight: 800; }
 .dl-steps code, .dl-note code { font-family: Consolas, 'SF Mono', Menlo, monospace; font-size: 12px; color: var(--t-cyan-soft); background: color-mix(in srgb, var(--t-cyan) 9%, transparent); border: 1px solid color-mix(in srgb, var(--t-cyan) 24%, transparent); padding: 1px 6px; border-radius: 6px; }
