@@ -85,24 +85,23 @@
       '<div class="rr-celebrate-dialog" role="document">' +
         '<div class="rr-celebrate-step" id="rr-celebrate-step1">' +
           '<div class="rr-celebrate-icon" aria-hidden="true">✦</div>' +
-          '<div class="rr-celebrate-kicker">Welcome to Rose Rewind</div>' +
-          '<h2 id="rr-celebrate-title">Not a <span class="grad">streamer</span>?</h2>' +
-          '<p class="rr-celebrate-lead">Rose Rewind celebrates every 100th and 1,000th song with fireworks and a milestone pop-up.</p>' +
-          '<p class="rr-celebrate-sub">Want a calmer dashboard? Switch the celebrations off — nothing else changes, and it only takes one click to bring them back.</p>' +
-          '<p class="rr-celebrate-reassure">Don\'t worry — you can always turn this back on easily later. ' +
+          '<div class="rr-celebrate-kicker">Quick question</div>' +
+          '<h2 id="rr-celebrate-title">Are you a <span class="grad">streamer</span>?</h2>' +
+          '<p class="rr-celebrate-lead">Every 100 songs, fireworks go off on this page.</p>' +
+          '<p class="rr-celebrate-reassure">You can change this later. ' +
             '<button type="button" class="rr-celebrate-howlink" id="rr-celebrate-howtoggle" aria-expanded="false" aria-controls="rr-celebrate-how1">Here\'s how.</button>' +
           '</p>' +
           '<div class="rr-celebrate-how" id="rr-celebrate-how1" hidden>' +
-            '<b>How to turn celebrations back on:</b>' +
+            '<b>How to change it later:</b>' +
             '<ol>' +
-              '<li>Click <strong>Change Theme</strong> in the bottom-right corner.</li>' +
-              '<li>Click <strong>Fireworks Studio</strong> at the top of the panel.</li>' +
-              '<li>Click <strong>Turn celebrations / fireworks back on</strong>.</li>' +
+              '<li>Click <strong>Change Theme</strong> (bottom-right).</li>' +
+              '<li>Click <strong>Fireworks Studio</strong>.</li>' +
+              '<li>Click <strong>Turn celebrations / fireworks on or off</strong>.</li>' +
             '</ol>' +
           '</div>' +
           '<div class="rr-celebrate-actions">' +
-            '<button type="button" class="rr-celebrate-btn primary" id="rr-celebrate-off">Not a streamer? Turn off celebrations</button>' +
-            '<button type="button" class="rr-celebrate-btn" id="rr-celebrate-keep">I\'m a streamer — keep celebrations on</button>' +
+            '<button type="button" class="rr-celebrate-btn primary" id="rr-celebrate-off">No — turn fireworks off</button>' +
+            '<button type="button" class="rr-celebrate-btn" id="rr-celebrate-keep">Yes — keep fireworks on</button>' +
             '<button type="button" class="rr-celebrate-btn party" id="rr-celebrate-party">I\'m not a streamer and I want to celebrate!</button>' +
           '</div>' +
           '<p class="rr-celebrate-note">You can change this anytime in Fireworks Studio.</p>' +
