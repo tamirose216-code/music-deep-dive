@@ -1,0 +1,289 @@
+/* Music Deep Dive — theme tokens + theme picker UI.
+   Change colors from the "Theme" button in the corner; theme.js saves your
+   choices in localStorage and updates these custom properties live. */
+:root {
+  --t-bg: #070914;
+  --t-bg2: #0d1026;
+  --t-pink: #ff3ea5;
+  --t-purple: #9d7bff;
+  --t-cyan: #62ecff;
+  --t-teal: #4fffd0;
+  --t-blue: #6e8bff;
+  --t-light: #d8ccff;
+
+  /* Derived shades — update automatically when the five base colors change. */
+  --t-text: color-mix(in srgb, var(--t-purple) 55%, var(--t-light) 45%);
+  --t-muted: color-mix(in srgb, var(--t-purple) 75%, var(--t-light) 25%);
+  --t-dim: color-mix(in srgb, var(--t-purple) 68%, var(--t-bg) 32%);
+  --t-panel: color-mix(in srgb, color-mix(in srgb, var(--t-bg) 86%, var(--t-purple) 14%) 84%, transparent);
+  --t-panel2: color-mix(in srgb, color-mix(in srgb, var(--t-bg) 82%, var(--t-purple) 18%) 76%, transparent);
+  --t-border: color-mix(in srgb, var(--t-purple) 28%, transparent);
+  --t-border-hot: color-mix(in srgb, var(--t-pink) 44%, transparent);
+  --t-on-accent: color-mix(in srgb, var(--t-bg) 74%, var(--t-cyan) 26%);
+  --t-pink-soft: color-mix(in srgb, var(--t-pink) 58%, var(--t-light) 42%);
+  --t-purple-soft: color-mix(in srgb, var(--t-purple) 58%, var(--t-light) 42%);
+  --t-cyan-soft: color-mix(in srgb, var(--t-cyan) 60%, var(--t-light) 40%);
+  --t-teal-soft: color-mix(in srgb, var(--t-teal) 62%, var(--t-light) 38%);
+}
+
+/* ---------- Theme button + panel ---------- */
+.theme-link { cursor: pointer; font: inherit; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; background: color-mix(in srgb, var(--t-pink) 14%, transparent); border-color: var(--t-border-hot); color: var(--t-pink-soft); }
+.theme-link:hover { background: color-mix(in srgb, var(--t-pink) 26%, transparent); }
+.theme-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 75;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--t-border-hot);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--t-pink) 82%, var(--t-bg)), color-mix(in srgb, var(--t-purple) 82%, var(--t-bg)));
+  color: var(--t-on-accent);
+  font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--t-pink) 30%, transparent), 0 4px 18px color-mix(in srgb, var(--t-bg) 55%, transparent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.theme-fab:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 14px 34px color-mix(in srgb, var(--t-pink) 38%, transparent); }
+.theme-fab:active { transform: translateY(0); }
+.theme-fab svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+.theme-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 68px;
+  z-index: 80;
+  width: min(390px, calc(100vw - 24px));
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--t-bg) 90%, var(--t-purple) 10%);
+  border: 1px solid var(--t-border-hot);
+  color: var(--t-text);
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--t-bg) 52%, transparent), 0 0 42px color-mix(in srgb, var(--t-pink) 20%, transparent);
+  font-family: 'Raleway', 'Segoe UI', system-ui, sans-serif;
+}
+.theme-panel[hidden] { display: none !important; }
+.theme-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.theme-panel-head strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 900; color: var(--t-cyan-soft); letter-spacing: -0.01em; }
+.theme-panel-sub { display: block; margin-top: 3px; color: var(--t-dim); font-size: 11.5px; font-weight: 600; }
+.theme-close {
+  width: 28px; height: 28px; flex: 0 0 28px;
+  border-radius: 9px;
+  border: 1px solid var(--t-border);
+  background: color-mix(in srgb, var(--t-purple) 12%, transparent);
+  color: var(--t-text);
+  font-size: 19px; line-height: 1;
+  cursor: pointer;
+}
+.theme-close:hover { border-color: var(--t-border-hot); color: var(--t-pink-soft); }
+.theme-section-label {
+  margin: 14px 0 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--t-muted);
+}
+.theme-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.theme-preset {
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--t-border);
+  background: color-mix(in srgb, var(--t-purple) 8%, transparent);
+  color: var(--t-text);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.01em;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+.theme-preset:hover { border-color: var(--t-border-hot); transform: translateY(-1px); background: color-mix(in srgb, var(--t-pink) 12%, transparent); }
+.theme-preset.active { border-color: var(--t-cyan); background: color-mix(in srgb, var(--t-cyan) 12%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--t-cyan) 22%, transparent); }
+.theme-swatches { display: inline-flex; gap: 3px; flex: 0 0 auto; }
+.theme-swatch { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid color-mix(in srgb, var(--t-bg) 55%, transparent); }
+.theme-section-hint { margin-left: 6px; font-family: 'Raleway', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--t-dim); }
+
+/* Custom color rows */
+.theme-color-list { display: flex; flex-direction: column; gap: 7px; }
+.theme-color-row {
+  cursor: pointer;
+  width: 100%;
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--t-border);
+  background: color-mix(in srgb, var(--t-purple) 8%, transparent);
+  color: var(--t-text);
+  text-align: left;
+  font: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.theme-color-row:hover { border-color: var(--t-border-hot); transform: translateY(-1px); background: color-mix(in srgb, var(--t-pink) 10%, transparent); }
+.theme-color-row.active { border-color: var(--t-cyan); background: color-mix(in srgb, var(--t-cyan) 10%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--t-cyan) 18%, transparent); }
+.theme-row-swatch {
+  width: 26px; height: 26px; flex: 0 0 26px;
+  border-radius: 8px;
+  border: 1px solid var(--t-border-hot);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-bg) 32%, transparent);
+}
+.theme-row-name { flex: 1; min-width: 0; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; }
+.theme-row-hex { font-family: Consolas, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 700; color: var(--t-muted); }
+.theme-row-chevron { color: var(--t-dim); font-size: 16px; line-height: 1; }
+.theme-color-row.active .theme-row-chevron { color: var(--t-cyan-soft); transform: rotate(90deg); }
+
+/* Full-spectrum color picker */
+.theme-picker {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--t-border-hot);
+  background: color-mix(in srgb, var(--t-bg) 88%, var(--t-purple) 12%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--t-cyan) 12%, transparent);
+}
+.theme-picker[hidden] { display: none !important; }
+.theme-picker-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 9px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--t-cyan-soft);
+}
+.theme-picker-close {
+  width: 24px; height: 24px; flex: 0 0 24px;
+  border-radius: 8px;
+  border: 1px solid var(--t-border);
+  background: color-mix(in srgb, var(--t-purple) 12%, transparent);
+  color: var(--t-text);
+  font-size: 16px; line-height: 1;
+  cursor: pointer;
+}
+.theme-picker-close:hover { border-color: var(--t-border-hot); color: var(--t-pink-soft); }
+
+.t-sv {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid var(--t-border);
+  cursor: crosshair;
+  touch-action: none;
+  background-color: hsl(0, 100%, 50%);
+  background-image:
+    linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to right, #fff 0%, rgba(255, 255, 255, 0) 100%);
+  user-select: none;
+}
+.t-sv:focus-visible, .t-hue:focus-visible { outline: 2px solid var(--t-cyan); outline-offset: 2px; }
+.t-sv-cursor {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.72), 0 0 10px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.t-hue {
+  position: relative;
+  height: 16px;
+  margin-top: 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  background: linear-gradient(to right, #ff0000 0%, #ffff00 16.66%, #00ff00 33.33%, #00ffff 50%, #0000ff 66.66%, #ff00ff 83.33%, #ff0000 100%);
+  border: 1px solid var(--t-border);
+}
+.t-hue-cursor {
+  position: absolute;
+  left: 0%; top: 50%;
+  width: 12px; height: 24px;
+  border-radius: 7px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.72), 0 0 8px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.t-picker-bottom { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.t-preview {
+  width: 36px; height: 34px; flex: 0 0 36px;
+  border-radius: 9px;
+  border: 1px solid var(--t-border-hot);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-bg) 30%, transparent);
+}
+.t-hex {
+  flex: 1; min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--t-border);
+  background: color-mix(in srgb, var(--t-bg) 86%, var(--t-purple) 14%);
+  color: var(--t-text);
+  font-family: Consolas, 'SF Mono', Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.t-hex:focus { outline: none; border-color: var(--t-cyan); box-shadow: 0 0 0 2px color-mix(in srgb, var(--t-cyan) 22%, transparent); }
+.t-done {
+  cursor: pointer;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--t-border-hot);
+  background: linear-gradient(135deg, var(--t-pink), var(--t-purple));
+  color: var(--t-on-accent);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.t-done:hover { filter: brightness(1.08); }
+.t-swatch-label {
+  margin: 11px 0 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--t-dim);
+}
+.t-swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.t-swatch {
+  width: 20px; height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--t-bg) 50%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-light) 25%, transparent);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.t-swatch:hover { transform: scale(1.18); }
+.t-swatch.active { box-shadow: 0 0 0 2px var(--t-bg), 0 0 0 4px var(--t-cyan); transform: scale(1.12); }
+
+.theme-panel-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.theme-btn {
+  cursor: pointer;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--t-border-hot);
+  background: linear-gradient(135deg, var(--t-pink), var(--t-purple));
+  color: var(--t-on-accent);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.theme-btn.ghost { background: color-mix(in srgb, var(--t-purple) 10%, transparent); color: var(--t-text); border-color: var(--t-border); }
+.theme-btn:hover { filter: brightness(1.08); }
+@media (max-width: 560px) {
+  .theme-fab { right: 12px; bottom: 12px; padding: 9px 12px; }
+  .theme-panel { right: 12px; bottom: 58px; }
+}
+@media print {
+  .theme-fab, .theme-panel { display: none !important; }
+}

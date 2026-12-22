@@ -1,9 +1,11 @@
 /* Tami's Music Deep Dive - PWA service worker (offline app shell + fresh stats) */
-const CACHE_NAME = 'music-deep-dive-v3';
+const CACHE_NAME = 'music-deep-dive-v4';
 const APP_SHELL = [
   './',
   './index.html',
   './style.css',
+  './theme.css',
+  './theme.js',
   './script.js',
   './fireworks.js',
   './devices.html',

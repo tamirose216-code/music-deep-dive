@@ -72,8 +72,8 @@
     $('faves').innerHTML =
       `<span class="fave-chip"><span class="dot"></span>Favorite band: <b>${esc(favArtist)}</b></span>` +
       `<span class="fave-chip genre"><span class="dot"></span>Favorite genre: <b>${esc(favGenre)}</b></span>` +
-      (s.totalPlays > 0 ? `<span class="fave-chip"><span class="dot" style="background:#9d7bff;box-shadow:0 0 12px #9d7bff"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</span>` : '') +
-      (iphone > 0 ? `<span class="fave-chip"><span class="dot" style="background:#4fffd0;box-shadow:0 0 12px #4fffd0"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens</span>` : '');
+      (s.totalPlays > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-purple);box-shadow:0 0 12px var(--t-purple)"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</span>` : '') +
+      (iphone > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-teal);box-shadow:0 0 12px var(--t-teal)"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens</span>` : '');
   }
 
   function renderKPIs(s) {

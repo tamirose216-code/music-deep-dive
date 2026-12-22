@@ -12,7 +12,9 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>PC vs Phone · Tami's Music Deep Dive</title>
-  <style>html,body{margin:0;background:#070914;color:#c3a6ff;color-scheme:dark}</style>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
+  <style>html,body{margin:0;background:#070914;background:var(--t-bg,#070914);color:#c3a6ff;color:var(--t-text,#c3a6ff);color-scheme:dark}</style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'am'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%2362ECFF'%2F%3E%3Cstop%20offset%3D'0.55'%20stop-color%3D'%238F7BFF'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23B05CFF'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'url(%23am)'%2F%3E%3Cpath%20d%3D'M27%2042V20c7.5%202.6%2011.5%207.6%2011.5%2014'%20fill%3D'none'%20stroke%3D'%23FF2D8F'%20stroke-width%3D'4.6'%20stroke-linejoin%3D'round'%20stroke-linecap%3D'round'%2F%3E%3Cellipse%20cx%3D'20.5'%20cy%3D'44'%20rx%3D'7'%20ry%3D'5'%20transform%3D'rotate(-18%2020.5%2044)'%20fill%3D'%23FF2D8F'%2F%3E%3C%2Fsvg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +34,7 @@
         
         <span class="pill snapshot-pill" id="snapshot-badge">PUBLIC SNAPSHOT</span>
         <a class="pill nav-pill" href="./">← Full Deep Dive</a>
+        <button type="button" class="pill nav-pill theme-link" data-theme-open title="Change theme and colors">Theme</button>
       </div>
       <h1>PC <span class="vs-word">vs</span> <span class="grad">Phone</span></h1>
       <p class="sub">Where your Apple Music listening actually happens. <span id="device-tracking-since" class="since"></span></p>
