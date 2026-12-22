@@ -237,7 +237,8 @@
         '<div class="t-swatch-label">Quick picks</div><div class="t-swatches" id="md-t-swatches">' + swatchesHtml + '</div>' +
       '</div>' +
       '<div class="theme-panel-actions"><button type="button" class="theme-btn ghost" id="md-theme-reset">Reset to Neon Rose</button>' +
-      '<button type="button" class="theme-btn" id="md-theme-done">Done</button></div>';
+      '<button type="button" class="theme-btn" id="md-theme-done">Done</button></div>' +
+      '<a class="theme-studio-link" href="fireworks-studio.html"><span class="theme-studio-link-title">Fireworks Studio</span><span class="theme-studio-link-sub">Customize the milestone shows →</span></a>';
 
     document.body.appendChild(fab);
     document.body.appendChild(panel);

@@ -9,34 +9,57 @@
   const TAU = Math.PI * 2;
   const MAX_PARTICLES = 14000;
 
-  // Cyan, magenta and purple only. Each family has a few shades so bursts sparkle
-  // instead of looking flat.
-  const COLOR_FAMILIES = {
-    cyan: [[46, 236, 255], [0, 208, 255], [132, 250, 255]],
-    magenta: [[255, 72, 236], [255, 42, 190], [255, 138, 246]],
-    purple: [[172, 92, 255], [134, 62, 255], [204, 136, 255]]
+  // ===== Fireworks Studio config (saved in localStorage; editable in fireworks-studio.html) =====
+  const STORAGE_KEY = 'musicDeepDiveFireworksV1';
+  const PATTERN_KEYS = ['flower', 'willow', 'ring', 'double', 'peony'];
+  const DEFAULT_CONFIG = {
+    colors: {
+      primary: '#2eecff',
+      secondary: '#ff48ec',
+      accent: '#ac5cff'
+    },
+    effects: {
+      trail: 0.885,
+      size: 1,
+      gravity: 1,
+      glitter: 1,
+      core: 1
+    },
+    shows: {
+      // Pattern values are relative weights (normalized when a shell bursts).
+      hundred: { rate: 4.4, particles: 118, radius: 0.158, flower: 0, willow: 58, ring: 15, double: 12, peony: 15, children: 1.35, duration: 8.4, finale: 5, volley: 1 },
+      thousand: { rate: 6.2, particles: 184, radius: 0.270, flower: 0, willow: 73, ring: 14, double: 13, peony: 0, children: 2.35, duration: 13.5, finale: 14, volley: 2 }
+    }
+  };
+  const EFFECT_RANGES = {
+    trail: [0.80, 0.97],
+    size: [0.5, 2],
+    gravity: [0.4, 2],
+    glitter: [0.4, 2.5],
+    core: [0.4, 2]
+  };
+  const SHOW_RANGES = {
+    rate: [0.5, 10],
+    particles: [20, 260],
+    radius: [0.05, 0.40],
+    flower: [0, 100],
+    willow: [0, 100],
+    ring: [0, 100],
+    double: [0, 100],
+    peony: [0, 100],
+    children: [0, 4],
+    duration: [2, 20],
+    finale: [0, 24],
+    volley: [1, 4]
   };
   const CORE_COLORS = [[232, 252, 255], [255, 232, 255], [238, 224, 255]];
   const SCHEMES = [
-    ['cyan', 'magenta'], ['cyan', 'magenta'],
-    ['magenta', 'purple'], ['magenta', 'purple'],
-    ['purple', 'cyan'], ['purple', 'cyan'],
-    ['cyan', 'magenta', 'purple'], ['cyan', 'magenta', 'purple'], ['cyan', 'magenta', 'purple'],
-    ['cyan'], ['magenta'], ['purple']
+    ['primary', 'secondary'], ['primary', 'secondary'],
+    ['secondary', 'accent'], ['secondary', 'accent'],
+    ['accent', 'primary'], ['accent', 'primary'],
+    ['primary', 'secondary', 'accent'], ['primary', 'secondary', 'accent'], ['primary', 'secondary', 'accent'],
+    ['primary'], ['secondary'], ['accent']
   ];
-
-  // Two milestone shows. radius is a fraction of the screen's shorter side.
-  //   rate      launch events per second during the main show
-  //   particles sparks in a full burst
-  //   shower    chance that a shell bursts into a long-falling willow shower
-  //   children  average number of secondary bursts spawned off the main burst
-  //   duration  seconds of continuous launches
-  //   finale    rapid-fire launch events at the end
-  //   volley    shells fired at once per launch event
-  const SHOWS = {
-    hundred: { rate: 4.4, particles: 118, radius: 0.158, shower: 0.58, children: 1.35, duration: 8.4, finale: 5, volley: 1 },
-    thousand: { rate: 6.2, particles: 184, radius: 0.270, shower: 0.76, children: 2.35, duration: 13.5, finale: 14, volley: 2 }
-  };
 
   let canvas = null;
   let ctx = null;
@@ -64,6 +87,68 @@
 
   function lerp(a, b, t) {
     return a + (b - a) * t;
+  }
+
+  function isHex(v) { return typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v); }
+  function hexToRgb(hex) {
+    return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+  }
+  function mixRgb(a, b, t) {
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  }
+  function buildFamily(hex) {
+    const base = hexToRgb(hex);
+    return [base, mixRgb(base, [0, 0, 0], 0.18), mixRgb(base, [255, 255, 255], 0.34)];
+  }
+  function buildFamilies(colors) {
+    return {
+      primary: buildFamily(colors.primary),
+      secondary: buildFamily(colors.secondary),
+      accent: buildFamily(colors.accent)
+    };
+  }
+  function clampNum(v, lo, hi, fallback) {
+    const n = Number(v);
+    return Number.isFinite(n) ? clamp(n, lo, hi) : fallback;
+  }
+  function normalizeConfig(raw) {
+    raw = raw && typeof raw === 'object' ? raw : {};
+    const out = { colors: {}, effects: {}, shows: {} };
+    for (const k of ['primary', 'secondary', 'accent']) {
+      out.colors[k] = raw.colors && isHex(raw.colors[k]) ? raw.colors[k].toLowerCase() : DEFAULT_CONFIG.colors[k];
+    }
+    for (const k of Object.keys(EFFECT_RANGES)) {
+      out.effects[k] = clampNum(raw.effects && raw.effects[k], EFFECT_RANGES[k][0], EFFECT_RANGES[k][1], DEFAULT_CONFIG.effects[k]);
+    }
+    for (const type of ['hundred', 'thousand']) {
+      const def = DEFAULT_CONFIG.shows[type];
+      const src = raw.shows && raw.shows[type];
+      const one = {};
+      for (const k of Object.keys(SHOW_RANGES)) {
+        one[k] = clampNum(src && src[k], SHOW_RANGES[k][0], SHOW_RANGES[k][1], def[k]);
+      }
+      let patternTotal = 0;
+      for (const k of PATTERN_KEYS) patternTotal += one[k];
+      if (patternTotal <= 0) { for (const k of PATTERN_KEYS) one[k] = def[k]; }
+      out.shows[type] = one;
+    }
+    return out;
+  }
+  function readStoredConfig() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) return normalizeConfig(JSON.parse(raw));
+    } catch (e) {}
+    return normalizeConfig(DEFAULT_CONFIG);
+  }
+  let config = readStoredConfig();
+  let COLOR_FAMILIES = buildFamilies(config.colors);
+  let shows = config.shows;
+  function refreshConfig() {
+    config = readStoredConfig();
+    COLOR_FAMILIES = buildFamilies(config.colors);
+    shows = config.shows;
+    return config;
   }
 
   function normalizeKind(kind) {
@@ -141,11 +226,11 @@
       x: x, y: y, px: x, py: y,
       vx: vx, vy: vy,
       age: 0, life: life,
-      size: size,
+      size: size * (config.effects.size || 1),
       r: color[0], g: color[1], b: color[2],
       alpha: opt.alpha == null ? 0.95 : opt.alpha,
       fadePow: opt.fadePow == null ? 1.2 : opt.fadePow,
-      gravity: opt.gravity == null ? 175 * S : opt.gravity,
+      gravity: (opt.gravity == null ? 175 * S : opt.gravity) * (config.effects.gravity || 1),
       drag: opt.drag == null ? 2.0 : opt.drag,
       twinkle: opt.twinkle || 0,
       phase: opt.phase || 0,
@@ -155,7 +240,7 @@
 
   // White-hot centre pop plus tiny slow-twinkling glitter that hangs in the air.
   function spawnCoreAndGlitter(x, y, radius, count, colors) {
-    const cores = 12;
+    const cores = Math.max(2, Math.round(12 * (config.effects.core || 1)));
     for (let i = 0; i < cores; i++) {
       const angle = rand() * TAU;
       const speed = rand() * radius * 0.5;
@@ -169,7 +254,7 @@
       );
     }
 
-    const glitters = Math.max(14, Math.round(count * 0.3));
+    const glitters = Math.max(3, Math.round(count * 0.3 * (config.effects.glitter || 1)));
     for (let i = 0; i < glitters; i++) {
       const angle = rand() * TAU;
       const speed = radius * (0.45 + rand() * 1.45);
@@ -339,6 +424,44 @@
     }
   }
 
+  // Five-petal flower bloom: curved petal lobes + a layered inner ring.
+  function burstFlower(x, y, radius, colors, count) {
+    const K = 2.08;
+    const gravity = 152 * S;
+    const petals = 5;
+    const rot = rand() * TAU;
+
+    const outer = Math.round(count * 0.58);
+    for (let i = 0; i < outer; i++) {
+      const angle = rand() * TAU;
+      const lobe = Math.abs(Math.cos((petals / 2) * angle + rot));
+      const speed = radius * K * (0.42 + 0.58 * lobe) * (0.92 + rand() * 0.12);
+      spark(
+        x, y,
+        Math.cos(angle) * speed, Math.sin(angle) * speed,
+        1.45 + rand() * 0.75,
+        (1.7 + rand() * 1.25) * S,
+        pickColor(colors, 0.64),
+        { alpha: 0.95, fadePow: 1.15, gravity: gravity, drag: 1.95 }
+      );
+    }
+
+    const inner = Math.round(count * 0.25);
+    for (let i = 0; i < inner; i++) {
+      const angle = rand() * TAU;
+      const lobe = Math.abs(Math.cos((petals / 2) * angle + rot + 0.35));
+      const speed = radius * K * 0.58 * (0.55 + 0.45 * lobe) * (0.9 + rand() * 0.15);
+      spark(
+        x, y,
+        Math.cos(angle) * speed, Math.sin(angle) * speed,
+        1.12 + rand() * 0.55,
+        (1.5 + rand() * 1.1) * S,
+        pickColor(colors, 0.2),
+        { alpha: 0.92, fadePow: 1.25, gravity: gravity, drag: 2.1 }
+      );
+    }
+  }
+
   function spawnBurst(spec) {
     const x = spec.x;
     const y = spec.y;
@@ -347,7 +470,8 @@
     const count = spec.count;
     const pattern = spec.pattern;
 
-    if (pattern === 'ring') burstRing(x, y, radius, colors, count);
+    if (pattern === 'flower') burstFlower(x, y, radius, colors, count);
+    else if (pattern === 'ring') burstRing(x, y, radius, colors, count);
     else if (pattern === 'double') burstDouble(x, y, radius, colors, count);
     else if (pattern === 'willow') burstWillow(x, y, radius, colors, count);
     else burstPeony(x, y, radius, colors, count);
@@ -366,8 +490,7 @@
       const dist = radius * (0.55 + rand() * 0.45);
       const cx = clamp(x + Math.cos(angle) * dist, W * 0.06, W * 0.94);
       const cy = clamp(y + Math.sin(angle) * dist * 0.72, H * 0.07, H * 0.58);
-      const roll = rand();
-      const pattern = roll < 0.58 ? 'willow' : (roll < 0.8 ? 'ring' : 'peony');
+      const pattern = show ? pickPattern(show.cfg) : 'willow';
       const childColors = rand() < 0.55 ? colors : pickScheme();
       pendingBursts.push({
         at: clock + 0.3 + i * 0.13 + rand() * 0.26,
@@ -394,10 +517,14 @@
   }
 
   function pickPattern(cfg) {
-    const r = rand();
-    if (r < cfg.shower) return 'willow';
-    if (r < cfg.shower + 0.15) return 'ring';
-    if (r < cfg.shower + 0.27) return 'double';
+    let total = 0;
+    for (let i = 0; i < PATTERN_KEYS.length; i++) total += Math.max(0, Number(cfg[PATTERN_KEYS[i]]) || 0);
+    if (total <= 0) return 'peony';
+    let r = rand() * total;
+    for (let i = 0; i < PATTERN_KEYS.length; i++) {
+      r -= Math.max(0, Number(cfg[PATTERN_KEYS[i]]) || 0);
+      if (r <= 0) return PATTERN_KEYS[i];
+    }
     return 'peony';
   }
 
@@ -443,7 +570,7 @@
       drift: tilt,
       sparkTimer: 0,
       colors: colors,
-      pattern: isFinale ? (rand() < 0.7 ? 'willow' : 'double') : pickPattern(cfg),
+      pattern: pickPattern(cfg),
       radius: cfg.radius * Math.min(W, H) * show.boost * (isFinale ? 1.08 : 1) * (0.88 + rand() * 0.24),
       count: Math.round(cfg.particles * (0.9 + rand() * 0.2) * (isFinale ? 1.08 : 1)),
       children: cfg.children * (isFinale ? 0.9 : 1)
@@ -570,7 +697,7 @@
     // Fade the previous frame instead of wiping it: this is what turns moving
     // sparks and rockets into glowing, fading trails while keeping the overlay
     // background fully transparent.
-    const fade = 1 - Math.pow(0.885, dt * 60);
+    const fade = 1 - Math.pow(config.effects.trail || 0.885, dt * 60);
     ctx.save();
     ctx.globalCompositeOperation = 'destination-out';
     ctx.fillStyle = 'rgba(0,0,0,' + fade.toFixed(4) + ')';
@@ -585,14 +712,14 @@
       const r = rockets[i];
       const col = COLOR_FAMILIES[r.colors[0]][0];
       ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.95)';
-      ctx.lineWidth = 3.4 * S;
+      ctx.lineWidth = 3.4 * S * (config.effects.size || 1);
       ctx.beginPath();
       ctx.moveTo(r.px, r.py);
       ctx.lineTo(r.x, r.y);
       ctx.stroke();
 
       ctx.strokeStyle = 'rgba(255,255,255,0.95)';
-      ctx.lineWidth = 1.3 * S;
+      ctx.lineWidth = 1.3 * S * (config.effects.size || 1);
       ctx.beginPath();
       ctx.moveTo(r.px, r.py);
       ctx.lineTo(r.x, r.y);
@@ -657,6 +784,7 @@
    */
   function start(kind, milestone) {
     if (!ensureCanvas()) return null;
+    refreshConfig();
 
     const type = normalizeKind(kind);
     const huge = type === 'thousand';
@@ -666,7 +794,7 @@
       return { kind: show.kind, huge: true, level: show.level, boost: show.boost, ignored: true };
     }
 
-    const cfg = SHOWS[type];
+    const cfg = config.shows[type];
     const numeric = Number(milestone);
     const safeMilestone = Number.isFinite(numeric) && numeric > 0 ? numeric : (huge ? 1000 : 100);
     const level = huge ? 9 : 6;
@@ -715,12 +843,35 @@
     return !!show || rockets.length > 0 || pendingBursts.length > 0 || particles.length > 0;
   }
 
+  function getConfig() {
+    refreshConfig();
+    return JSON.parse(JSON.stringify(config));
+  }
+  function setConfig(next) {
+    config = normalizeConfig(next);
+    COLOR_FAMILIES = buildFamilies(config.colors);
+    shows = config.shows;
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (e) {}
+    return getConfig();
+  }
+  function resetConfig() {
+    config = normalizeConfig(DEFAULT_CONFIG);
+    COLOR_FAMILIES = buildFamilies(config.colors);
+    shows = config.shows;
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    return getConfig();
+  }
+
   window.MusicFireworks = {
     start: start,
     startHundred: startHundred,
     startThousand: startThousand,
     stop: stop,
     isActive: isActive,
-    shows: SHOWS
+    getConfig: getConfig,
+    setConfig: setConfig,
+    resetConfig: resetConfig,
+    defaults: JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
+    get shows() { return shows; }
   };
 })();

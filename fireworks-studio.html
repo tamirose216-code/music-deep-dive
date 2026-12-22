@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070914" />
+  <title>Fireworks Studio · Tami's Music Deep Dive</title>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
+  <style>html,body{margin:0;background:#070914;background:var(--t-bg,#070914);color:#c3a6ff;color:var(--t-text,#c3a6ff);color-scheme:dark}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'am'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%2362ECFF'%2F%3E%3Cstop%20offset%3D'0.55'%20stop-color%3D'%238F7BFF'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23B05CFF'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'url(%23am)'%2F%3E%3Cpath%20d%3D'M25.5%2042V19l22-4v20'%20fill%3D'none'%20stroke%3D'%23FF2D8F'%20stroke-width%3D'4.6'%20stroke-linejoin%3D'round'%20stroke-linecap%3D'round'%2F%3E%3Cellipse%20cx%3D'19.5'%20cy%3D'44'%20rx%3D'6.8'%20ry%3D'4.9'%20transform%3D'rotate(-18%2019.5%2044)'%20fill%3D'%23FF2D8F'%2F%3E%3Cellipse%20cx%3D'41.5'%20cy%3D'40'%20rx%3D'6.8'%20ry%3D'4.9'%20transform%3D'rotate(-18%2041.5%2040)'%20fill%3D'%23FF2D8F'%2F%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="fireworks-studio.css" />
+</head>
+<body class="studio-page">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+  <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <main class="wrap studio-wrap">
+    <div class="topbar">
+      <div class="eyebrow">
+        <span class="pill private-pill">FIREWORKS STUDIO</span>
+        <span class="pill mode-pill">LIVE PREVIEW</span>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topnav" aria-label="Site links">
+          <a class="topnav-link" href="index.html">← Full Deep Dive</a>
+          <a class="topnav-link" href="listenbrainz.html">Phone Setup</a>
+          <button type="button" class="topnav-link" data-theme-open title="Change the site's colors and theme">Change Theme</button>
+        </nav>
+        <a class="download-cta" href="download.html">Download App</a>
+      </div>
+    </div>
+
+    <header class="studio-hero">
+      <h1>Fireworks <span class="grad">Studio</span></h1>
+      <p class="sub">Make the 100th and 1,000th milestone shows yours. Every change applies live and saves in this browser.</p>
+    </header>
+
+    <div class="fs-preview-bar" aria-label="Preview controls">
+      <span class="fs-bar-label">Preview</span>
+      <button type="button" class="fs-play" id="fw-test-100">Test 100th</button>
+      <button type="button" class="fs-play huge" id="fw-test-1000">Test 1,000th</button>
+      <button type="button" class="fs-stop" id="fw-stop">Stop</button>
+      <span class="fs-bar-hint"><span class="fs-save-status" id="fw-save-status">Saved automatically</span> · changes save before the next test</span>
+    </div>
+
+    <article class="card fs-card" style="margin-bottom:16px">
+      <div class="fs-card-head">
+        <h2>Style presets</h2>
+        <span class="fs-card-sub" style="margin:0">Pick a vibe, then tweak anything below.</span>
+      </div>
+      <div class="fs-presets" id="fw-presets"></div>
+    </article>
+
+    <section class="fs-grid">
+      <article class="card fs-card fs-colors-card">
+        <div class="fs-card-head">
+          <h2>Firework colors</h2>
+          <button type="button" class="fs-mini-btn" id="fw-randomize-colors">Surprise me</button>
+        </div>
+        <p class="fs-card-sub">Tap a color to choose any shade from the full spectrum. These three colors mix across every burst.</p>
+        <div class="theme-color-list">
+          <button type="button" class="theme-color-row" data-fw-color="primary" aria-label="Edit primary firework color">
+            <span class="theme-row-swatch" data-fw-swatch="primary"></span>
+            <span class="theme-row-name">Primary</span>
+            <span class="theme-row-hex" data-fw-hex="primary"></span>
+            <span class="theme-row-chevron" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="theme-color-row" data-fw-color="secondary" aria-label="Edit secondary firework color">
+            <span class="theme-row-swatch" data-fw-swatch="secondary"></span>
+            <span class="theme-row-name">Secondary</span>
+            <span class="theme-row-hex" data-fw-hex="secondary"></span>
+            <span class="theme-row-chevron" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="theme-color-row" data-fw-color="accent" aria-label="Edit accent firework color">
+            <span class="theme-row-swatch" data-fw-swatch="accent"></span>
+            <span class="theme-row-name">Accent</span>
+            <span class="theme-row-hex" data-fw-hex="accent"></span>
+            <span class="theme-row-chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="theme-picker" id="fw-picker" hidden>
+          <div class="theme-picker-head"><span id="fw-picker-title">Editing color</span><button type="button" class="theme-picker-close" id="fw-picker-close" aria-label="Close color picker">×</button></div>
+          <div class="t-sv" id="fw-sv" role="slider" aria-label="Saturation and brightness" tabindex="0"><span class="t-sv-cursor" id="fw-sv-cursor"></span></div>
+          <div class="t-hue" id="fw-hue" role="slider" aria-label="Hue" tabindex="0"><span class="t-hue-cursor" id="fw-hue-cursor"></span></div>
+          <div class="t-picker-bottom">
+            <span class="t-preview" id="fw-preview"></span>
+            <input type="text" class="t-hex" id="fw-hex" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Hex color value" />
+            <button type="button" class="t-done" id="fw-picker-done">Done</button>
+          </div>
+          <div class="t-swatch-label">Quick picks</div>
+          <div class="t-swatches" id="fw-swatches"></div>
+        </div>
+      </article>
+
+      <article class="card fs-card">
+        <div class="fs-card-head">
+          <h2>Effect controls</h2>
+        </div>
+        <p class="fs-card-sub">Global feel — trails, spark size, fall speed, glitter and the bright core pop.</p>
+        <div class="fs-controls" id="fw-effects"></div>
+      </article>
+    </section>
+
+    <article class="card fs-card">
+      <div class="fs-card-head">
+        <h2>Milestone show</h2>
+        <button type="button" class="fs-mini-btn" id="fw-copy-other">Copy 1,000th → 100th</button>
+      </div>
+      <div class="fs-target-tabs" role="tablist" aria-label="Which milestone to edit">
+        <button type="button" class="fs-target-tab active" id="fw-tab-hundred" data-show="hundred" role="tab" aria-selected="true">100th milestone</button>
+        <button type="button" class="fs-target-tab" id="fw-tab-thousand" data-show="thousand" role="tab" aria-selected="false">1,000th milestone</button>
+      </div>
+      <p class="fs-card-sub" id="fw-show-sub">Editing the regular 100th-song show.</p>
+      <div class="fs-controls" id="fw-show-controls"></div>
+      <div class="fs-pattern-note"><b>Pattern mix:</b> Flower, Willow, Ring, Double and Peony weights are normalized automatically — dragging one slider changes everyone’s share. Mix values are shown as the final share.</div>
+      <div class="fs-footer-actions">
+        <button type="button" class="fs-reset" id="fw-reset">Reset everything to Neon Rose</button>
+        <span class="fs-note">These settings power the real 100th / 1,000th milestone fireworks on the dashboard (and the public snapshot).</span>
+      </div>
+    </article>
+  </main>
+
+  <script src="fireworks.js"></script>
+  <script src="fireworks-studio.js"></script>
+</body>
+</html>
