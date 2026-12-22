@@ -14,7 +14,8 @@
     { id: 'midnight-ocean', name: 'Midnight Ocean', bg: '#04111c', pink: '#ff5c8a', purple: '#4d8dff', cyan: '#38e8ff', teal: '#44ffd2', light: '#d6efff' },
     { id: 'grape-soda', name: 'Grape Soda', bg: '#0c0718', pink: '#ff5ccf', purple: '#b06bff', cyan: '#8cecff', teal: '#62ffd0', light: '#e3d4ff' },
     { id: 'sunset-ember', name: 'Sunset Ember', bg: '#160b10', pink: '#ff3d7f', purple: '#c05cff', cyan: '#ff9f43', teal: '#ffd166', light: '#ffe0cc' },
-    { id: 'emerald-grove', name: 'Emerald Grove', bg: '#04140f', pink: '#ff5cc8', purple: '#6f8cff', cyan: '#3ff0b0', teal: '#a7ff5c', light: '#d8ffe8' }
+    { id: 'emerald-grove', name: 'Emerald Grove', bg: '#04140f', pink: '#ff5cc8', purple: '#6f8cff', cyan: '#3ff0b0', teal: '#a7ff5c', light: '#d8ffe8' },
+    { id: 'spotify-cyan', name: 'Spotify Cyan', bg: '#031019', pink: '#18e2ff', purple: '#2f8cff', cyan: '#7df9ff', teal: '#3cffd0', light: '#d8f7ff' }
   ];
   var DEFAULT_THEME = PRESETS[0];
   var COLOR_KEYS = ['bg', 'pink', 'purple', 'cyan', 'teal', 'light'];
@@ -126,6 +127,7 @@
   }
 
   function loadTheme() {
+    var savedFound = false;
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -135,9 +137,22 @@
             if (sameColors(PRESETS[i], saved)) { saved = cloneTheme(PRESETS[i]); break; }
           }
           state = saved;
+          savedFound = true;
         }
       }
     } catch (e) {}
+    // Pages can ask for their own preset (e.g. the Spotify page uses cyan instead of rose)
+    // unless the visitor already saved a different custom theme in this browser.
+    var pagePresetId = document.documentElement.getAttribute('data-page-theme');
+    if (pagePresetId) {
+      for (var p = 0; p < PRESETS.length; p++) {
+        if (PRESETS[p].id === pagePresetId) {
+          var usingDefaultRose = savedFound && (state.id === DEFAULT_THEME.id || sameColors(state, DEFAULT_THEME));
+          if (!savedFound || usingDefaultRose) state = cloneTheme(PRESETS[p]);
+          break;
+        }
+      }
+    }
     applyTheme(state);
   }
 

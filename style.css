@@ -672,3 +672,41 @@ body[data-stats-mode="offstream"] .offstream-btn {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
+
+/* ---------- Spotify switch callout (links to the cyan Spotify page) ---------- */
+.spotify-invite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--t-cyan) 42%, transparent);
+  background: linear-gradient(115deg, color-mix(in srgb, var(--t-cyan) 17%, transparent), color-mix(in srgb, var(--t-teal) 10%, transparent) 62%, color-mix(in srgb, var(--t-purple) 12%, transparent));
+  color: var(--t-cyan-soft);
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--t-bg) 38%, transparent), 0 0 26px color-mix(in srgb, var(--t-cyan) 10%, transparent);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.spotify-invite:hover {
+  transform: translateY(-2px);
+  border-color: var(--t-cyan);
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--t-bg) 42%, transparent), 0 0 32px color-mix(in srgb, var(--t-cyan) 20%, transparent);
+}
+.spotify-invite .si-left { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.spotify-invite .si-icon {
+  flex: 0 0 28px;
+  width: 28px; height: 28px;
+  border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--t-cyan), var(--t-teal));
+  color: var(--t-on-accent);
+  font-size: 15px;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--t-cyan) 34%, transparent);
+}
+.spotify-invite .si-arrow { flex: 0 0 auto; color: var(--t-cyan); font-size: 18px; line-height: 1; }

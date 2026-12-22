@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-page-theme="spotify-cyan">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#031019" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Music Dive" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>Spotify · Tami's Music Deep Dive</title>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
+  <style>html,body{margin:0;background:#031019;background:var(--t-bg,#031019);color:#c3a6ff;color:var(--t-text,#c3a6ff);color-scheme:dark}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'am'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%2362ECFF'%2F%3E%3Cstop%20offset%3D'0.55'%20stop-color%3D'%238F7BFF'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23B05CFF'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'url(%23am)'%2F%3E%3Cpath%20d%3D'M27%2042V20c7.5%202.6%2011.5%207.6%2011.5%2014'%20fill%3D'none'%20stroke%3D'%23FF2D8F'%20stroke-width%3D'4.6'%20stroke-linejoin%3D'round'%20stroke-linecap%3D'round'%2F%3E%3Cellipse%20cx%3D'20.5'%20cy%3D'44'%20rx%3D'7'%20ry%3D'5'%20transform%3D'rotate(-18%2020.5%2044)'%20fill%3D'%23FF2D8F'%2F%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="spotify.css" />
+</head>
+<body class="spotify-page">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <main class="wrap spotify-wrap">
+    <div class="topbar">
+      <div class="eyebrow">
+        
+        <span class="pill snapshot-pill" id="snapshot-badge">PUBLIC SNAPSHOT</span>
+        <span class="pill local-pill">SPOTIFY</span>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topnav" aria-label="Site links">
+          <a class="topnav-link" href="./">← Full Deep Dive</a>
+          <a class="topnav-link" href="devices.html" title="Compare plays from PC and iPhone">PC vs Phone Stats</a>
+          <a class="topnav-link" href="listenbrainz.html" title="How to send iPhone Apple Music plays here">Phone Setup</a>
+          <button type="button" class="topnav-link" data-theme-open title="Change the site's colors and theme">Change Theme</button>
+        </nav>
+        <a class="download-cta" href="download.html">Download App</a>
+      </div>
+    </div>
+
+    <header class="spot-hero">
+      <h1>Spotify <span class="grad">Deep Dive</span></h1>
+      <p class="sub">Your top tracks, top artists, recently played and what's on right now — pulled straight from Spotify.</p>
+      <div class="spot-updated" id="spotify-updated"></div>
+    </header>
+
+    <div class="spot-alert hidden" id="spotify-alert" role="status"></div>
+
+    <section class="spot-status-card" id="spotify-status" hidden></section>
+
+    <div id="spotify-live" class="hidden">
+      <section class="spot-top-grid" aria-label="Now playing and Spotify profile">
+        <article class="card np-card" id="np-card"></article>
+        <article class="card profile-card" id="profile-card"></article>
+      </section>
+
+      <section class="card top-card" aria-label="Spotify top tracks and artists">
+        <div class="card-head top-head">
+          <h2>Spotify Favorites</h2>
+          <div class="range-tabs" id="range-tabs" role="tablist" aria-label="Time range">
+            <button type="button" class="range-tab active" data-range="short_term" role="tab" aria-selected="true">Last 4 Weeks</button>
+            <button type="button" class="range-tab" data-range="medium_term" role="tab" aria-selected="false">Last 6 Months</button>
+            <button type="button" class="range-tab" data-range="long_term" role="tab" aria-selected="false">All Time</button>
+          </div>
+        </div>
+        <div class="spot-columns">
+          <div class="spot-col">
+            <div class="spot-col-head">
+              <span class="spot-col-label">Top Tracks</span>
+              <span class="card-hint" id="tracks-hint">ranked by Spotify</span>
+            </div>
+            <div id="top-tracks" class="spot-list"></div>
+          </div>
+          <div class="spot-col">
+            <div class="spot-col-head">
+              <span class="spot-col-label alt">Top Artists</span>
+              <span class="card-hint" id="artists-hint">ranked by Spotify</span>
+            </div>
+            <div id="top-artists" class="spot-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card recent-card" aria-label="Recently played on Spotify">
+        <div class="card-head">
+          <h2>Recently Played</h2>
+          <span class="card-hint" id="recent-hint">latest first</span>
+        </div>
+        <div id="recent-list" class="recent-scroll spot-list"></div>
+      </section>
+
+      <div class="spot-live-tools local-only">
+        <button type="button" class="spot-btn ghost small" id="spotify-refresh">Refresh now</button>
+        <button type="button" class="spot-link-btn" id="spotify-disconnect">Disconnect Spotify</button>
+      </div>
+    </div>
+
+    <section class="spot-setup local-only" id="setup">
+      <details class="setup-details" id="setup-details">
+        <summary><span class="setup-summary-title">Spotify Setup</span><span class="setup-summary-sub">one-time setup · open if Spotify isn't connected yet</span></summary>
+        <div class="simple-steps">
+          <article class="card guide-step">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <h2>Make a Spotify developer app</h2>
+            </div>
+            <div class="step-body">
+              <p>Open the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a>, log in with your Spotify account, and click <b>Create app</b>.</p>
+              <ol class="step-list">
+                <li>App name: <span class="inline-code">Music Deep Dive</span> (anything you like).</li>
+                <li>Redirect URI: paste <span class="inline-code">http://127.0.0.1:8790/spotify-callback</span> (copy box below).</li>
+                <li>Select <b>Web API</b>, accept the terms, and save.</li>
+              </ol>
+              <div class="code-card">
+                <div class="code-head"><span>Redirect URI</span><button type="button" class="copy-btn" data-copy-target="spot-redirect">Copy</button></div>
+                <pre id="spot-redirect">http://127.0.0.1:8790/spotify-callback</pre>
+              </div>
+              <p class="mini-note">Spotify's Personal tier is for your own use (owner + up to 5 people) and needs Spotify Premium on the app owner's account.</p>
+            </div>
+          </article>
+
+          <article class="card guide-step">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <h2>Copy your Client ID + Client Secret</h2>
+            </div>
+            <div class="step-body">
+              <p>Open your new app in the dashboard → <b>Settings</b>. Copy the <b>Client ID</b> and <b>Client Secret</b>.</p>
+              <p>Come back to this page and paste them into the Spotify setup box. They are saved only on this PC in <span class="inline-code">spotify-config.json</span>.</p>
+            </div>
+          </article>
+
+          <article class="card guide-step">
+            <div class="step-head">
+              <span class="step-num">3</span>
+              <h2>Sign in and approve</h2>
+            </div>
+            <div class="step-body">
+              <p>Click <b>Sign in with Spotify</b> on this page, log in, and approve the read-only permissions:</p>
+              <div class="code-card">
+                <div class="code-head"><span>Permissions requested</span><button type="button" class="copy-btn" data-copy-target="spot-scopes">Copy</button></div>
+                <pre id="spot-scopes">user-read-private user-top-read user-read-recently-played user-read-currently-playing</pre>
+              </div>
+              <p>Spotify sends you straight back here. Play something on Spotify and your stats will appear.</p>
+            </div>
+          </article>
+
+          <article class="card guide-step">
+            <div class="step-head">
+              <span class="step-num">4</span>
+              <h2>Public page snapshot</h2>
+            </div>
+            <div class="step-body">
+              <p>The public page shows a read-only snapshot saved in <span class="inline-code">spotify.json</span> — visitors never need to log in.</p>
+              <p>The auto-publisher refreshes it with the rest of the Music Deep Dive snapshot. To update it right away, run <span class="inline-code">Publish-MusicStats.ps1 -Force</span>.</p>
+            </div>
+          </article>
+        </div>
+        <div class="simple-foot">
+          <div class="guide-callout cyan"><b>Good to know:</b> Spotify shares your top items and your last 50 plays — not exact play counts. Think of this page as Spotify's own view of your taste.</div>
+          <div class="guide-callout"><b>Privacy:</b> your Client Secret and login tokens never leave this PC and are never published. Only the stats snapshot goes to the public page.</div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="spot-footer">
+      <span id="spotify-footer-note">Private dashboard · local data only</span>
+      <span id="spotify-footer-links"><a href="./">Full Deep Dive</a> · <a href="?demo=1">Demo preview</a></span>
+    </footer>
+  </main>
+
+  <script>window.MUSIC_STATS_SPOTIFY_SNAPSHOT = true;</script>
+  <script src="spotify.js"></script>
+</body>
+</html>
