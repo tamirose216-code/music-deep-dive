@@ -736,7 +736,7 @@ body.rr-celebrate-lock { overflow: hidden !important; }
   justify-content: center;
   padding: 18px;
 }
-.rr-celebrate-modal[hidden], .rr-celebrate-step[hidden] { display: none !important; }
+.rr-celebrate-modal[hidden], .rr-celebrate-step[hidden], .rr-celebrate-how[hidden] { display: none !important; }
 .rr-celebrate-backdrop {
   position: absolute;
   inset: 0;
@@ -818,6 +818,25 @@ body.rr-celebrate-lock { overflow: hidden !important; }
   font-weight: 800;
   line-height: 1.45;
 }
+.rr-celebrate-howlink {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0 0 0 3px;
+  background: none;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.92em;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t-pink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: filter 0.15s ease;
+}
+.rr-celebrate-howlink:hover { filter: brightness(1.18); }
 .rr-celebrate-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .rr-celebrate-btn {
   width: 100%;
@@ -842,6 +861,13 @@ body.rr-celebrate-lock { overflow: hidden !important; }
   box-shadow: 0 12px 28px color-mix(in srgb, var(--t-pink) 28%, transparent);
 }
 .rr-celebrate-btn.primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, var(--t-pink), var(--t-purple)); }
+.rr-celebrate-btn.party {
+  border-color: color-mix(in srgb, var(--t-purple) 68%, transparent);
+  background: color-mix(in srgb, var(--t-purple) 22%, transparent);
+  color: var(--t-purple-soft);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--t-purple) 18%, transparent);
+}
+.rr-celebrate-btn.party:hover { background: color-mix(in srgb, var(--t-purple) 34%, transparent); }
 .rr-celebrate-note { margin: 12px 0 0; color: var(--dim); font-size: 12px; font-weight: 600; }
 .rr-celebrate-how {
   margin: 14px 0 0;

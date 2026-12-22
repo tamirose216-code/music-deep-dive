@@ -54,7 +54,7 @@
     document.body.classList.remove('rr-celebrate-lock');
   }
 
-  function choose(off) {
+  function choose(off, party) {
     markPrompted();
     setOff(off);
     if (off) {
@@ -68,6 +68,7 @@
       return;
     }
     closeModal();
+    if (party) toast('Celebrations stay on — let\'s celebrate! 🎉');
   }
 
   function buildModal() {
@@ -88,10 +89,21 @@
           '<h2 id="rr-celebrate-title">Not a <span class="grad">streamer</span>?</h2>' +
           '<p class="rr-celebrate-lead">Rose Rewind celebrates every 100th and 1,000th song with fireworks and a milestone pop-up.</p>' +
           '<p class="rr-celebrate-sub">Want a calmer dashboard? Switch the celebrations off — nothing else changes, and it only takes one click to bring them back.</p>' +
-          '<p class="rr-celebrate-reassure">Don\'t worry — you can always turn this back on easily later.</p>' +
+          '<p class="rr-celebrate-reassure">Don\'t worry — you can always turn this back on easily later. ' +
+            '<button type="button" class="rr-celebrate-howlink" id="rr-celebrate-howtoggle" aria-expanded="false" aria-controls="rr-celebrate-how1">Here\'s how.</button>' +
+          '</p>' +
+          '<div class="rr-celebrate-how" id="rr-celebrate-how1" hidden>' +
+            '<b>How to turn celebrations back on:</b>' +
+            '<ol>' +
+              '<li>Click <strong>Change Theme</strong> in the bottom-right corner.</li>' +
+              '<li>Click <strong>Fireworks Studio</strong> at the top of the panel.</li>' +
+              '<li>Click <strong>Turn celebrations / fireworks back on</strong>.</li>' +
+            '</ol>' +
+          '</div>' +
           '<div class="rr-celebrate-actions">' +
             '<button type="button" class="rr-celebrate-btn primary" id="rr-celebrate-off">Not a streamer? Turn off celebrations</button>' +
             '<button type="button" class="rr-celebrate-btn" id="rr-celebrate-keep">I\'m a streamer — keep celebrations on</button>' +
+            '<button type="button" class="rr-celebrate-btn party" id="rr-celebrate-party">I\'m not a streamer and I want to celebrate!</button>' +
           '</div>' +
           '<p class="rr-celebrate-note">You can change this anytime in Fireworks Studio.</p>' +
         '</div>' +
@@ -116,6 +128,14 @@
     document.body.appendChild(modal);
     modal.querySelector('#rr-celebrate-off').addEventListener('click', function () { choose(true); });
     modal.querySelector('#rr-celebrate-keep').addEventListener('click', function () { choose(false); });
+    modal.querySelector('#rr-celebrate-party').addEventListener('click', function () { choose(false, true); });
+    modal.querySelector('#rr-celebrate-howtoggle').addEventListener('click', function () {
+      var box = modal.querySelector('#rr-celebrate-how1');
+      var btn = modal.querySelector('#rr-celebrate-howtoggle');
+      var open = box ? box.hidden : false;
+      if (box) box.hidden = !open;
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
     modal.querySelector('#rr-celebrate-gotit').addEventListener('click', closeModal);
     modal.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') { ev.preventDefault(); if (modal.querySelector('#rr-celebrate-step2').hidden) choose(false); else closeModal(); }
@@ -129,6 +149,10 @@
     var step2 = modal.querySelector('#rr-celebrate-step2');
     if (step1) step1.hidden = false;
     if (step2) step2.hidden = true;
+    var howBox = modal.querySelector('#rr-celebrate-how1');
+    var howBtn = modal.querySelector('#rr-celebrate-howtoggle');
+    if (howBox) howBox.hidden = true;
+    if (howBtn) howBtn.setAttribute('aria-expanded', 'false');
     modal.hidden = false;
     document.body.classList.add('rr-celebrate-lock');
     var focusBtn = modal.querySelector('#rr-celebrate-off');
