@@ -193,8 +193,8 @@
     fab.className = 'theme-fab';
     fab.setAttribute('aria-expanded', 'false');
     fab.setAttribute('aria-controls', 'md-theme-panel');
-    fab.title = 'Change theme and colors';
-    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18h1.5a2.5 2.5 0 0 0 0-5H13a2 2 0 0 1 0-4h3.4A4.6 4.6 0 0 0 21 7.4C21 5 16.8 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8.5" r="1"/></svg><span>Theme</span>';
+    fab.title = 'Change the site colors and theme';
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18h1.5a2.5 2.5 0 0 0 0-5H13a2 2 0 0 1 0-4h3.4A4.6 4.6 0 0 0 21 7.4C21 5 16.8 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8.5" r="1"/></svg><span>Change Theme</span>';
 
     var panel = document.createElement('div');
     panel.id = 'md-theme-panel';
