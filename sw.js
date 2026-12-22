@@ -1,5 +1,5 @@
 /* Tami's Rose Rewind - PWA service worker (offline app shell + fresh stats) */
-const CACHE_NAME = 'rose-rewind-v9';
+const CACHE_NAME = 'rose-rewind-v10';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const APP_SHELL = [
   './theme.js',
   './script.js',
   './fireworks.js',
+  './celebrations.js',
   './fireworks-studio.html',
   './fireworks-studio.css',
   './fireworks-studio.js',

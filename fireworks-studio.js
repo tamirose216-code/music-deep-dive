@@ -454,6 +454,42 @@
     setTimeout(function () { setSaveStatus('Saved automatically'); }, 1800);
   }
 
+  function syncCelebrationsUI() {
+    var celebs = window.RoseRewindCelebrations;
+    var off = !!(celebs && celebs.isOff());
+    var card = $('fw-celebrations-card');
+    var btn = $('fw-toggle-celebrations');
+    var state = $('fw-celebrations-state');
+    var hint = $('fw-celebrations-hint');
+    if (card) card.classList.toggle('is-off', off);
+    if (btn) {
+      btn.textContent = off ? 'Turn celebrations / fireworks back on' : 'Turn off celebrations / fireworks';
+      btn.classList.toggle('is-off', off);
+      btn.setAttribute('aria-pressed', off ? 'true' : 'false');
+    }
+    if (state) {
+      state.textContent = off ? 'OFF' : 'ON';
+      state.classList.toggle('off', off);
+    }
+    if (hint) {
+      hint.textContent = off
+        ? 'Fireworks and milestone pop-ups are OFF on the dashboard. Test previews below still work.'
+        : 'Fireworks and milestone pop-ups are ON for the dashboard.';
+    }
+  }
+
+  function toggleCelebrations() {
+    var celebs = window.RoseRewindCelebrations;
+    if (!celebs) return;
+    var turnOff = !celebs.isOff();
+    celebs.markPrompted();
+    celebs.setOff(turnOff);
+    if (turnOff) FW.stop();
+    syncCelebrationsUI();
+    setSaveStatus(turnOff ? 'Celebrations turned off' : 'Celebrations turned back on');
+    setTimeout(function () { setSaveStatus('Saved automatically'); }, 1800);
+  }
+
   function init() {
     els = {
       presets: $('fw-presets'),
@@ -484,6 +520,12 @@
     $('fw-test-100').addEventListener('click', function () { playShow('hundred'); });
     $('fw-test-1000').addEventListener('click', function () { playShow('thousand'); });
     $('fw-stop').addEventListener('click', function () { FW.stop(); setSaveStatus('Stopped'); setTimeout(function () { setSaveStatus('Saved automatically'); }, 1200); });
+    $('fw-toggle-celebrations').addEventListener('click', toggleCelebrations);
+    window.addEventListener('rose:celebrations', syncCelebrationsUI);
+    window.addEventListener('storage', function (ev) {
+      if (ev.key === (window.RoseRewindCelebrations && window.RoseRewindCelebrations.OFF_KEY)) syncCelebrationsUI();
+    });
+    syncCelebrationsUI();
     $('fw-reset').addEventListener('click', resetAll);
     $('fw-copy-other').addEventListener('click', function () {
       var other = activeShow === 'hundred' ? 'thousand' : 'hundred';

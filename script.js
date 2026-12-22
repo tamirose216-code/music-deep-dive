@@ -640,6 +640,7 @@
 
   function celebrateMilestone(milestone) {
     if (!milestone) return;
+    if (window.RoseRewindCelebrations && window.RoseRewindCelebrations.isOff()) return;
     const fw = window.MusicFireworks;
     if (fw) {
       if (milestone.huge) fw.startThousand(milestone.count);
