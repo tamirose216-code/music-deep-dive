@@ -351,12 +351,16 @@
         card.classList.add('is-paused');
         $('now-label-text').textContent = SNAPSHOT ? 'PAUSED AT SNAPSHOT' : 'PAUSED';
       }
+      $('now-genre').textContent = [cur.genre, cur.source].filter(Boolean).join(' · ');
+      const extras = Array.isArray(data && data.nowPlaying) ? data.nowPlaying.slice(1) : [];
+      $('now-more').innerHTML = extras.map((x) => `<div class="now-more-row"><span class="now-more-src">${esc(x.source || 'Apple Music')}</span> ${esc(x.title || 'Unknown title')}${x.artist ? ' — ' + esc(x.artist) : ''}${x.playing ? '' : ' <em>(paused)</em>'}</div>`).join('');
     } else {
       $('now-art').innerHTML = artBox('');
       $('now-label-text').textContent = 'IDLE';
       $('now-title').textContent = 'Nothing playing';
-      $('now-artist').textContent = 'Start Apple Music in Opera GX';
+      $('now-artist').textContent = 'Play Apple Music in any browser or the desktop app';
       $('now-genre').textContent = '';
+      $('now-more').innerHTML = '';
     }
   }
 
