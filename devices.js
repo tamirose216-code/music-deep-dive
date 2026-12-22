@@ -38,6 +38,9 @@
   function fmtDate(d) {
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
+  function dateKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
   function fmtDateTime(iso) {
     if (!iso) return '';
     try {
@@ -229,7 +232,7 @@
       el.innerHTML = '<div class="empty-line" style="min-width:0">No plays in the last 14 days yet.</div>';
       return;
     }
-    const todayKey = new Date().toLocaleDateString('en-CA');
+    const todayKey = dateKey(new Date());
     el.innerHTML = days.map((d) => {
       const total = d.pc + d.phone;
       const labelDate = new Date(`${d.date}T12:00:00`);
@@ -253,7 +256,7 @@
       const now = new Date();
       for (let i = 29; i >= 0; i--) {
         const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i, 12);
-        const date = dt.toLocaleDateString('en-CA');
+        const date = dateKey(dt);
         const wave = Math.max(0, Math.round((Math.sin((29 - i) * 0.7) + 1) * 0.5));
         const pc = Math.round((pcBase * wave + (i % 5 === 0 ? 6 : 0)) * mult);
         const phone = Math.round((phoneBase * (1 - wave * 0.5) + (i % 3 === 0 ? 4 : 0)) * mult);
