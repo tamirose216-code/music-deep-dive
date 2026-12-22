@@ -64,14 +64,16 @@
   const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const WEEKDAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-  function renderFaves(s) {
+  function renderFaves(s, data) {
     const p = s.profile || {};
     const favArtist = p.favoriteArtist || '—';
     const favGenre = p.favoriteGenre || '—';
+    const iphone = data && data.sources && data.sources.iphone ? Number(data.sources.iphone.plays) || 0 : 0;
     $('faves').innerHTML =
       `<span class="fave-chip"><span class="dot"></span>Favorite band: <b>${esc(favArtist)}</b></span>` +
       `<span class="fave-chip genre"><span class="dot"></span>Favorite genre: <b>${esc(favGenre)}</b></span>` +
-      (s.totalPlays > 0 ? `<span class="fave-chip"><span class="dot" style="background:#9d7bff;box-shadow:0 0 12px #9d7bff"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</span>` : '');
+      (s.totalPlays > 0 ? `<span class="fave-chip"><span class="dot" style="background:#9d7bff;box-shadow:0 0 12px #9d7bff"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</span>` : '') +
+      (iphone > 0 ? `<span class="fave-chip"><span class="dot" style="background:#4fffd0;box-shadow:0 0 12px #4fffd0"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens</span>` : '');
   }
 
   function renderKPIs(s) {
@@ -326,7 +328,7 @@
       ${artBox(r.artUrl)}
       <div class="tl-info">
         <div class="tl-title">${esc(r.title || 'Unknown title')}</div>
-        <div class="tl-sub">${esc(r.artist || '')}${r.genre ? ' · ' + esc(r.genre) : ''}</div>
+        <div class="tl-sub">${esc(r.artist || '')}${r.genre ? ' · ' + esc(r.genre) : ''}${r.source ? ' · ' + esc(r.source) : ''}</div>
       </div>
       <div class="tl-time">${esc(r.ago || fmtDate(r.at))}</div>
     </div>`).join('');
@@ -465,7 +467,7 @@
     const isEmpty = (Number(data.totalPlays) || 0) <= 0;
     $('empty-banner').classList.toggle('hidden', DEMO || !isEmpty);
 
-    renderFaves(s);
+    renderFaves(s, data);
     renderKPIs(s);
     renderSpotlights(s);
     renderTopArtists(s);
@@ -695,4 +697,11 @@
   initModeControls();
   refresh();
   setInterval(refresh, SNAPSHOT ? 60000 : 4000);
+
+  // Installable phone app (PWA). Works on GitHub Pages (HTTPS) and localhost.
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch((e) => console.warn('[music-stats] service worker registration failed:', e));
+    });
+  }
 })();
