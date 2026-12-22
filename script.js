@@ -341,10 +341,10 @@
       $('now-genre').textContent = cur.genre || '';
       if (cur.playing) {
         card.classList.add('is-playing');
-        $('now-label-text').textContent = 'LISTENING NOW';
+        $('now-label-text').textContent = SNAPSHOT ? 'PLAYING AT SNAPSHOT' : 'LISTENING NOW';
       } else {
         card.classList.add('is-paused');
-        $('now-label-text').textContent = 'PAUSED';
+        $('now-label-text').textContent = SNAPSHOT ? 'PAUSED AT SNAPSHOT' : 'PAUSED';
       }
     } else {
       $('now-art').innerHTML = artBox('');
