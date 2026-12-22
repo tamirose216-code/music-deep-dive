@@ -224,6 +224,7 @@
     panel.innerHTML =
       '<div class="theme-panel-head"><div><strong>Theme studio</strong><span class="theme-panel-sub">Pick a preset, or tap any color to choose from the full spectrum. Saves in this browser.</span></div>' +
       '<button type="button" class="theme-close" id="md-theme-close" aria-label="Close theme panel">×</button></div>' +
+      '<a class="theme-studio-link" href="fireworks-studio.html"><span class="theme-studio-link-title">Fireworks Studio</span><span class="theme-studio-link-sub">Customize the milestone shows →</span></a>' +
       '<div class="theme-section-label">Presets</div><div class="theme-presets" id="md-theme-presets">' + presetsHtml + '</div>' +
       '<div class="theme-section-label">Custom colors <span class="theme-section-hint">tap a color to open its picker</span></div>' +
       '<div class="theme-color-list" id="md-theme-colors">' + rowsHtml + '</div>' +
@@ -237,8 +238,7 @@
         '<div class="t-swatch-label">Quick picks</div><div class="t-swatches" id="md-t-swatches">' + swatchesHtml + '</div>' +
       '</div>' +
       '<div class="theme-panel-actions"><button type="button" class="theme-btn ghost" id="md-theme-reset">Reset to Neon Rose</button>' +
-      '<button type="button" class="theme-btn" id="md-theme-done">Done</button></div>' +
-      '<a class="theme-studio-link" href="fireworks-studio.html"><span class="theme-studio-link-title">Fireworks Studio</span><span class="theme-studio-link-sub">Customize the milestone shows →</span></a>';
+      '<button type="button" class="theme-btn" id="md-theme-done">Done</button></div>';
 
     document.body.appendChild(fab);
     document.body.appendChild(panel);
