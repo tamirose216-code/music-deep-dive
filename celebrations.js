@@ -102,7 +102,7 @@
           '<div class="rr-celebrate-actions">' +
             '<button type="button" class="rr-celebrate-btn primary" id="rr-celebrate-off">No — turn fireworks off</button>' +
             '<button type="button" class="rr-celebrate-btn" id="rr-celebrate-keep">Yes — keep fireworks on</button>' +
-            '<button type="button" class="rr-celebrate-btn party" id="rr-celebrate-party">I\'m not a streamer and I want to celebrate!</button>' +
+            '<button type="button" class="rr-celebrate-btn party" id="rr-celebrate-party">I\'m not a streamer but I want to celebrate!</button>' +
           '</div>' +
           '<p class="rr-celebrate-note">You can change this anytime in Fireworks Studio.</p>' +
         '</div>' +
