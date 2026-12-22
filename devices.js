@@ -77,7 +77,7 @@
     const el = $(id === 'iphone' ? 'device-phone' : 'device-pc');
     const emptyNote = d.plays === 0
       ? (id === 'iphone'
-        ? '<div class="device-empty-note">No phone plays yet. Once FastScrobbler sends iPhone Apple Music plays to ListenBrainz, they will appear here automatically.</div>'
+        ? '<div class="device-empty-note">No phone plays yet. Once FastScrobbler (iPhone) or Pano Scrobbler (Android) sends plays to ListenBrainz, they will appear here automatically.</div>'
         : '<div class="device-empty-note">No PC plays tracked yet.</div>')
       : '';
     const fillPct = d.plays > 0 ? Math.max(2, Math.min(100, d.sharePlaysPct)) : 0;
@@ -336,12 +336,12 @@
     renderSplit(data, pc, phone);
     renderCompare(data, pc, phone);
     renderBars('pc-artists', pc.artists, 'artist', 'No PC plays yet.');
-    renderBars('phone-artists', phone.artists, 'artist', 'No phone plays yet. Connect FastScrobbler to ListenBrainz and they will show up here.');
+    renderBars('phone-artists', phone.artists, 'artist', 'No phone plays yet. Connect FastScrobbler (iPhone) or Pano Scrobbler (Android) to ListenBrainz and they will show up here.');
     renderBars('pc-songs', pc.songs, 'song', 'No PC plays yet.');
     renderBars('phone-songs', phone.songs, 'song', 'No phone plays yet.');
     renderDaily(pc, phone);
     renderRecent('pc-recent', pc.recent, 'No PC plays yet.');
-    renderRecent('phone-recent', phone.recent, 'No phone plays yet. Connect FastScrobbler to ListenBrainz and plays will show up here automatically.');
+    renderRecent('phone-recent', phone.recent, 'No phone plays yet. Connect FastScrobbler (iPhone) or Pano Scrobbler (Android) to ListenBrainz and plays will show up here automatically.');
   }
 
   async function refresh() {

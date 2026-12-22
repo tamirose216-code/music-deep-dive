@@ -1,5 +1,5 @@
 /* Tami's Music Deep Dive - PWA service worker (offline app shell + fresh stats) */
-const CACHE_NAME = 'music-deep-dive-v6';
+const CACHE_NAME = 'music-deep-dive-v7';
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,6 +17,9 @@ const APP_SHELL = [
   './spotify.html',
   './spotify.css',
   './spotify.js',
+  './listenbrainz.html',
+  './listenbrainz.css',
+  './android.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

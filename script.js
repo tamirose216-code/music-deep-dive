@@ -69,11 +69,13 @@
     const favArtist = p.favoriteArtist || '—';
     const favGenre = p.favoriteGenre || '—';
     const iphone = data && data.sources && data.sources.iphone ? Number(data.sources.iphone.plays) || 0 : 0;
+    const android = data && data.sources && data.sources.android ? Number(data.sources.android.plays) || 0 : 0;
     $('faves').innerHTML =
       `<span class="fave-chip"><span class="dot"></span>Favorite band: <b>${esc(favArtist)}</b></span>` +
       `<span class="fave-chip genre"><span class="dot"></span>Favorite genre: <b>${esc(favGenre)}</b></span>` +
       (s.totalPlays > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-purple);box-shadow:0 0 12px var(--t-purple)"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</span>` : '') +
-      (iphone > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-teal);box-shadow:0 0 12px var(--t-teal)"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens</span>` : '');
+      (iphone > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-teal);box-shadow:0 0 12px var(--t-teal)"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens</span>` : '') +
+      (android > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-cyan);box-shadow:0 0 12px var(--t-cyan)"></span>From Android: <b>${fmtNum(android)}</b> listens</span>` : '');
   }
 
   function renderKPIs(s) {

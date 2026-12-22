@@ -626,6 +626,8 @@ body.premium-lock { overflow: hidden !important; }
   font-size: 13.5px !important;
   font-weight: 700 !important;
 }
+.premium-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.premium-note a:hover { color: #eefcff; }
 .premium-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
 .premium-actions.hidden { display: none !important; }
 .premium-actions .spot-btn { width: 100%; padding: 15px 22px; font-size: 13.5px; }
