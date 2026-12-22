@@ -179,7 +179,7 @@
     const legend = $('genre-legend');
     const total = Number(s.totalPlays) || 0;
     if (!list.length || total <= 0) {
-      donut.style.background = 'conic-gradient(rgba(255,255,255,0.08) 0 100%)';
+      donut.style.background = 'conic-gradient(rgba(157,123,255,0.18) 0 100%)';
       $('donut-top').textContent = '—';
       legend.innerHTML = '<div class="empty-line">Your genre breakdown appears after your first plays.</div>';
       return;
@@ -194,7 +194,7 @@
       acc += pct;
     });
     if (topPlays < total) {
-      stops.push(`rgba(255,255,255,0.10) ${acc.toFixed(2)}% 100%`);
+      stops.push(`rgba(157,123,255,0.22) ${acc.toFixed(2)}% 100%`);
     }
     donut.style.background = `conic-gradient(${stops.join(', ')})`;
     $('donut-top').textContent = list[0].name;
