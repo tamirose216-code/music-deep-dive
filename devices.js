@@ -3,7 +3,7 @@
   'use strict';
 
   const DEMO = new URLSearchParams(window.location.search).get('demo') === '1';
-  const SNAPSHOT = window.MUSIC_STATS_DEVICE_SNAPSHOT === true && !DEMO;
+  const SNAPSHOT = window.ROSE_REWIND_DEVICE_SNAPSHOT === true && !DEMO;
   const STATS_URL = DEMO ? '' : (SNAPSHOT ? 'devices.json' : '/device-stats');
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -326,7 +326,7 @@
     if (SNAPSHOT) {
       $('device-updated').textContent = `Public snapshot${stamp ? ' · updated ' + stamp : ''}`;
       $('device-footer-note').textContent = `Public snapshot${stamp ? ' · updated ' + stamp : ''}`;
-      $('device-footer-links').innerHTML = '<a href="./">Full Deep Dive</a> · <a href="./devices.html">Reload page</a> · <a href="?demo=1">Demo preview</a>';
+      $('device-footer-links').innerHTML = '<a href="./">Full Rose Rewind</a> · <a href="./devices.html">Reload page</a> · <a href="?demo=1">Demo preview</a>';
     } else {
       $('device-updated').textContent = `Live local tracker${stamp ? ' · updated ' + stamp : ''}`;
     }

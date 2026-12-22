@@ -1,5 +1,5 @@
-/* Tami's Music Deep Dive - PWA service worker (offline app shell + fresh stats) */
-const CACHE_NAME = 'music-deep-dive-v7';
+/* Tami's Rose Rewind - PWA service worker (offline app shell + fresh stats) */
+const CACHE_NAME = 'rose-rewind-v8';
 const APP_SHELL = [
   './',
   './index.html',

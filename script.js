@@ -1,11 +1,11 @@
-/* Twitch Music Stats Widget - private personal dashboard */
+/* Rose Rewind - private personal dashboard */
 (function () {
   'use strict';
 
   const DEMO = new URLSearchParams(window.location.search).get('demo') === '1';
-  // Public GitHub Pages copies set window.MUSIC_STATS_SNAPSHOT = true and read
+  // Public GitHub Pages copies set window.ROSE_REWIND_SNAPSHOT = true and read
   // stats.json next to the page instead of hitting the private local /stats API.
-  const SNAPSHOT = window.MUSIC_STATS_SNAPSHOT === true && !DEMO;
+  const SNAPSHOT = window.ROSE_REWIND_SNAPSHOT === true && !DEMO;
   const STATS_URL = SNAPSHOT ? 'stats.json' : '/stats';
   const $ = (id) => document.getElementById(id);
   const PALETTE = ['#ff4fc4', '#62ecff', '#9d7bff', '#ff8f5c', '#4fffd0', '#6e8bff', '#ffd35c', '#ff6b8b', '#b6ff6b', '#c38bff'];

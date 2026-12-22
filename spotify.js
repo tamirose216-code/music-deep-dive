@@ -4,7 +4,7 @@
 
   const PARAMS = new URLSearchParams(window.location.search);
   const DEMO = PARAMS.get('demo') === '1';
-  const SNAPSHOT = window.MUSIC_STATS_SPOTIFY_SNAPSHOT === true && !DEMO;
+  const SNAPSHOT = window.ROSE_REWIND_SPOTIFY_SNAPSHOT === true && !DEMO;
   const STATS_URL = DEMO ? '' : (SNAPSHOT ? 'spotify.json' : '/spotify-stats');
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -29,7 +29,7 @@
   };
 
   const NOTE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><ellipse cx="6.5" cy="18" rx="2.6" ry="2"/><ellipse cx="16.5" cy="16" rx="2.6" ry="2"/></svg>';
-  const PREMIUM_ACK_KEY = 'musicDeepDiveSpotifyPremiumAck';
+  const PREMIUM_ACK_KEY = 'roseRewindSpotifyPremiumAck';
 
   function fmtDuration(ms) {
     const total = Math.round((Number(ms) || 0) / 1000);
@@ -175,7 +175,7 @@
         } catch (e) {
           saveBtn.disabled = false;
           saveBtn.textContent = 'Save & Sign in with Spotify Premium';
-          errEl.textContent = 'Could not save those keys. Is the local Music Stats server running?';
+          errEl.textContent = 'Could not save those keys. Is the local Rose Rewind server running?';
           errEl.classList.remove('hidden');
         }
       });
@@ -347,7 +347,7 @@
       $('snapshot-badge').classList.remove('hidden');
       $('spotify-updated').innerHTML = `Public snapshot${stamp ? ' · updated <b>' + esc(stamp) + '</b>' : ''}`;
       $('spotify-footer-note').textContent = `Public snapshot${stamp ? ' · updated ' + stamp : ''}`;
-      $('spotify-footer-links').innerHTML = '<a href="./">Full Deep Dive</a> · <a href="./spotify.html">Reload page</a> · <a href="?demo=1">Demo preview</a>';
+      $('spotify-footer-links').innerHTML = '<a href="./">Full Rose Rewind</a> · <a href="./spotify.html">Reload page</a> · <a href="?demo=1">Demo preview</a>';
     } else {
       $('snapshot-badge').classList.add('hidden');
       if (live) {
@@ -478,7 +478,7 @@
       render(data);
     } catch (e) {
       console.warn('[music-spotify] refresh failed:', e);
-      if (!currentData) showAlert('Could not load Spotify Premium stats right now. Check that the Music Stats server is running and try again.', 'warn');
+      if (!currentData) showAlert('Could not load Spotify Premium stats right now. Check that the Rose Rewind server is running and try again.', 'warn');
     }
   }
 
@@ -514,7 +514,7 @@
   const disconnectBtn = $('spotify-disconnect');
   if (disconnectBtn) {
     disconnectBtn.addEventListener('click', async () => {
-      if (!window.confirm('Disconnect Spotify Premium from Music Deep Dive? You can sign in again anytime.')) return;
+      if (!window.confirm('Disconnect Spotify Premium from Rose Rewind? You can sign in again anytime.')) return;
       try { await fetch('/spotify-disconnect', { method: 'POST' }); } catch (e) {}
       currentData = null;
       refresh(true);

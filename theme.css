@@ -1,4 +1,4 @@
-/* Music Deep Dive — theme tokens + theme picker UI.
+/* Rose Rewind — theme tokens + theme picker UI.
    Change colors from the "Theme" button in the corner; theme.js saves your
    choices in localStorage and updates these custom properties live. */
 :root {

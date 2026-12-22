@@ -1,4 +1,4 @@
-// Milestone fireworks for the Music Stats dashboard.
+// Milestone fireworks for the Rose Rewind dashboard.
 //
 // Every 100th tracked song launches a show of cyan, magenta and purple fireworks.
 // Every 1,000th launches a BIG TIME HUGE show: bigger shells, double volleys,
@@ -10,7 +10,7 @@
   const MAX_PARTICLES = 14000;
 
   // ===== Fireworks Studio config (saved in localStorage; editable in fireworks-studio.html) =====
-  const STORAGE_KEY = 'musicDeepDiveFireworksV1';
+  const STORAGE_KEY = 'roseRewindFireworksV1';
   const PATTERN_KEYS = ['flower', 'willow', 'ring', 'double', 'peony'];
   const DEFAULT_CONFIG = {
     colors: {

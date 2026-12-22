@@ -1,4 +1,4 @@
-/* Music Deep Dive — highly customizable theme studio.
+/* Rose Rewind — highly customizable theme studio.
    Loaded in <head> so the saved theme applies before the page paints.
    - 6 theme presets
    - 6 custom color slots, each with a full-spectrum HSV picker (2D saturation/brightness
@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'musicDeepDiveThemeV1';
+  var STORAGE_KEY = 'roseRewindThemeV1';
   var PRESETS = [
     { id: 'neon-rose', name: 'Neon Rose', bg: '#070914', pink: '#ff3ea5', purple: '#9d7bff', cyan: '#62ecff', teal: '#4fffd0', light: '#d8ccff' },
     { id: 'cotton-candy', name: 'Cotton Candy', bg: '#130a1f', pink: '#ff6fcf', purple: '#c38bff', cyan: '#7be7ff', teal: '#7fffe0', light: '#ffe0f7' },
@@ -495,7 +495,7 @@
     buildUI();
   }
 
-  window.MusicDeepDiveTheme = {
+  window.RoseRewindTheme = {
     presets: PRESETS,
     get: function () { return cloneTheme(state); },
     set: function (t) { var n = normalizeTheme(t, 'custom'); if (n) setTheme(n); },

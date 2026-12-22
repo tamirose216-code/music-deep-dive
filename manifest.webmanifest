@@ -1,6 +1,6 @@
 {
-  "name": "Tami's Music Deep Dive",
-  "short_name": "Music Dive",
+  "name": "Tami's Rose Rewind",
+  "short_name": "Rose Rewind",
   "description": "Tami's personal Apple Music listening stats, on stream and off.",
   "start_url": "./",
   "scope": "./",
