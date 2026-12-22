@@ -30,23 +30,28 @@
   <div id="milestone-banner" class="milestone-banner" aria-live="polite" aria-atomic="true"></div>
 
   <main class="wrap">
+    <div class="topbar">
+      <div class="eyebrow">
+        
+        <span class="pill snapshot-pill" id="snapshot-badge">PUBLIC SNAPSHOT</span>
+        <span class="pill mode-pill" id="mode-badge">ON STREAM</span>
+        <span class="pill demo-pill hidden" id="demo-badge">DEMO PREVIEW</span>
+        <span class="demo-controls hidden" id="demo-controls">
+          <button type="button" class="demo-firework-btn" id="preview-100">Test 100th</button>
+          <button type="button" class="demo-firework-btn huge" id="preview-1000">Test 1,000th</button>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topnav" aria-label="Site links">
+          <a class="topnav-link" href="devices.html">PC vs Phone</a>
+          <a class="topnav-link" href="listenbrainz.html">ListenBrainz</a>
+          <button type="button" class="topnav-link" data-theme-open title="Change theme and colors">Theme</button>
+        </nav>
+        <a class="download-cta" href="download.html">Download App</a>
+      </div>
+    </div>
     <header class="hero">
       <div class="hero-left">
-        <div class="eyebrow">
-          
-          
-          <span class="pill snapshot-pill" id="snapshot-badge">PUBLIC SNAPSHOT</span>
-          <span class="pill mode-pill" id="mode-badge">ON STREAM</span>
-          <span class="pill demo-pill hidden" id="demo-badge">DEMO PREVIEW</span>
-          <span class="demo-controls hidden" id="demo-controls">
-            <button type="button" class="demo-firework-btn" id="preview-100">Test 100th</button>
-            <button type="button" class="demo-firework-btn huge" id="preview-1000">Test 1,000th</button>
-          </span>
-          <a class="pill nav-pill" href="devices.html">PC vs Phone →</a>
-          <a class="pill nav-pill" href="listenbrainz.html">ListenBrainz Setup</a>
-          <button type="button" class="pill nav-pill theme-link" data-theme-open title="Change theme and colors">Theme</button>
-          <a class="pill nav-pill download-pill" href="download.html">Download App</a>
-        </div>
         <h1>My Music <span class="grad">Deep Dive</span></h1>
         <p class="sub">Personal Apple Music listening stats — actually yours, not Apple's. <span id="tracking-since" class="since"></span></p>
         <div class="faves" id="faves"></div>
