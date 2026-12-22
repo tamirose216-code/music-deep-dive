@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Music Dive" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>ListenBrainz Setup · Tami's Music Deep Dive</title>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
+  <style>html,body{margin:0;background:#070914;background:var(--t-bg,#070914);color:#c3a6ff;color:var(--t-text,#c3a6ff);color-scheme:dark}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="listenbrainz.css" />
+</head>
+<body class="guide-page">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <main class="wrap guide-wrap">
+    <header class="guide-hero">
+      <div class="eyebrow">
+        <span class="pill private-pill">SIMPLE SETUP</span>
+        <span class="pill local-pill">4 EASY STEPS</span>
+        <a class="pill nav-pill" href="index.html">← Full Deep Dive</a>
+        <a class="pill nav-pill" href="devices.html">PC vs Phone →</a>
+        <button type="button" class="pill nav-pill theme-link" data-theme-open title="Change theme and colors">Theme</button>
+        <a class="pill nav-pill download-pill" href="download.html">Download App</a>
+      </div>
+      <h1>ListenBrainz <span class="grad">Setup</span></h1>
+      <p class="sub">Play music on your iPhone. See it here. Easy.</p>
+    </header>
+
+    <section class="simple-steps">
+      <article class="card guide-step">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h2>Make a ListenBrainz account</h2>
+        </div>
+        <div class="step-body">
+          <p>Go to <a href="https://listenbrainz.org/" target="_blank" rel="noopener">listenbrainz.org</a> and sign up. It’s free.</p>
+          <p>Then open <a href="https://listenbrainz.org/settings/" target="_blank" rel="noopener">listenbrainz.org/settings</a> and copy your <b>Username</b> and <b>User Token</b>.</p>
+          <p class="mini-note">Keep the token secret. It works like a password.</p>
+        </div>
+      </article>
+
+      <article class="card guide-step">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <h2>Connect your iPhone</h2>
+        </div>
+        <div class="step-body">
+          <ol class="step-list">
+            <li>Install <a href="https://apps.apple.com/us/app/fastscrobbler-for-last-fm/id6759501541" target="_blank" rel="noopener">FastScrobbler</a> from the App Store.</li>
+            <li>Open it and allow <b>Apple Music</b> access.</li>
+            <li>Go to <b>Settings → ListenBrainz</b> and paste your <b>User Token</b>.</li>
+            <li>Turn <b>Auto-Scrobble ON</b>.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="card guide-step">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <h2>Tell Music Deep Dive your token</h2>
+        </div>
+        <div class="step-body">
+          <p>On the PC, open <span class="inline-code">listenbrainz-config.json</span> and paste your Username and User Token:</p>
+          <div class="code-card">
+            <div class="code-head"><span>listenbrainz-config.json</span><button type="button" class="copy-btn" data-copy-target="lb-config">Copy</button></div>
+            <pre id="lb-config">{
+  "enabled": true,
+  "username": "YOUR_USERNAME",
+  "userToken": "YOUR_USER_TOKEN",
+  "sourceLabel": "iPhone (ListenBrainz)",
+  "pollSeconds": 60
+}</pre>
+          </div>
+          <p>Save the file. It starts by itself.</p>
+          <p class="mini-note">Only new plays count. Old phone plays are not added.</p>
+        </div>
+      </article>
+
+      <article class="card guide-step">
+        <div class="step-head">
+          <span class="step-num">4</span>
+          <h2>Test it</h2>
+        </div>
+        <div class="step-body">
+          <ol class="step-list">
+            <li>Play a song on your iPhone for 30+ seconds.</li>
+            <li>Wait 1 minute.</li>
+            <li>Open <a href="index.html">Music Deep Dive</a> and click <b>All Plays</b>.</li>
+          </ol>
+          <p>You should see <b>From iPhone</b>. 🎉</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="simple-foot">
+      <div class="guide-callout cyan"><b>Good to know:</b> iPhones don’t let apps watch Apple Music all the time. It catches most plays, not every single one.</div>
+      <div class="guide-callout"><b>Home Screen app:</b> On iPhone Safari, open <a href="https://tamirose216-code.github.io/music-deep-dive/" target="_blank" rel="noopener">the public page</a> → Share → Add to Home Screen.</div>
+    </div>
+
+    <footer class="guide-footer">
+      <a href="index.html">← Back to Full Deep Dive</a>
+      <span>Private setup guide · local only</span>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!el) return;
+        var text = el.textContent;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else { fallback(); }
+      });
+    });
+  </script>
+</body>
+</html>

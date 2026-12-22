@@ -27,8 +27,10 @@
 }
 
 /* ---------- Theme button + panel ---------- */
-.theme-link { cursor: pointer; font: inherit; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; background: color-mix(in srgb, var(--t-pink) 14%, transparent); border-color: var(--t-border-hot); color: var(--t-pink-soft); }
-.theme-link:hover { background: color-mix(in srgb, var(--t-pink) 26%, transparent); }
+.pill.nav-pill.theme-link { cursor: pointer; font: inherit; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; background: color-mix(in srgb, var(--t-pink) 14%, transparent); border-color: var(--t-border-hot); color: var(--t-pink-soft); }
+.pill.nav-pill.theme-link:hover { background: color-mix(in srgb, var(--t-pink) 26%, transparent); }
+.pill.nav-pill.download-pill { background: linear-gradient(135deg, var(--t-cyan), var(--t-teal)); border-color: color-mix(in srgb, var(--t-cyan) 72%, transparent); color: var(--t-on-accent); font-weight: 900; box-shadow: 0 6px 18px color-mix(in srgb, var(--t-cyan) 22%, transparent); }
+.pill.nav-pill.download-pill:hover { background: linear-gradient(135deg, var(--t-cyan), var(--t-teal)); filter: brightness(1.06); transform: translateY(-1px); }
 .theme-fab {
   position: fixed;
   right: 18px;
