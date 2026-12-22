@@ -23,10 +23,13 @@
 
 * { box-sizing: border-box; }
 
+html { background: #070914; color-scheme: dark; }
 html, body { margin: 0; padding: 0; }
 
 body {
   min-height: 100vh;
+  background-color: #070914;
+  overscroll-behavior: none;
   color: var(--text);
   background:
     radial-gradient(1200px 700px at 8% -5%, rgba(124, 78, 255, 0.22), transparent 60%),
