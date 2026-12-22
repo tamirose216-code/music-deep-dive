@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tami's Music Deep Dive</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120f2e'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23ff5bd6'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+  <div id="milestone-banner" class="milestone-banner" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">
+          <span class="pill private-pill">PRIVATE</span>
+          <span class="pill local-pill">LOCAL ONLY</span>
+          <span class="pill snapshot-pill hidden" id="snapshot-badge">PUBLIC SNAPSHOT</span>
+          <span class="pill demo-pill hidden" id="demo-badge">DEMO PREVIEW</span>
+          <span class="demo-controls hidden" id="demo-controls">
+            <button type="button" class="demo-firework-btn" id="preview-100">Test 100th</button>
+            <button type="button" class="demo-firework-btn huge" id="preview-1000">Test 1,000th</button>
+          </span>
+        </div>
+        <h1>My Music <span class="grad">Deep Dive</span></h1>
+        <p class="sub">Personal Apple Music listening stats — actually yours, not Apple's. <span id="tracking-since" class="since"></span></p>
+        <div class="faves" id="faves"></div>
+      </div>
+      <div class="now-card" id="now-card">
+        <div id="now-art"></div>
+        <div class="now-meta">
+          <div class="now-label" id="now-label"><span class="status-dot"></span><span id="now-label-text">IDLE</span></div>
+          <div class="now-title" id="now-title">Nothing playing</div>
+          <div class="now-artist" id="now-artist">Start Apple Music in Opera GX</div>
+          <div class="now-genre" id="now-genre"></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="empty-banner" class="empty-banner hidden">
+      <span class="empty-icon">♪</span>
+      <div>
+        <strong>Your deep dive starts now.</strong>
+        <span>Nothing counted yet — just play music in Apple Music (Opera GX) on this PC. Every song, artist, genre and minute will fill in here automatically, whether you're live or not. <a href="?demo=1">Preview what it looks like with demo data →</a></span>
+      </div>
+    </div>
+
+    <section class="kpis" aria-label="Headline stats">
+      <div class="kpi kpi-pink">
+        <div class="kpi-label">Songs Listened</div>
+        <div class="kpi-value" id="kpi-songs">0</div>
+        <div class="kpi-sub" id="kpi-songs-sub">total plays tracked</div>
+      </div>
+      <div class="kpi kpi-cyan">
+        <div class="kpi-label">Listening Time</div>
+        <div class="kpi-value" id="kpi-time">0m</div>
+        <div class="kpi-sub" id="kpi-time-sub">with your music</div>
+      </div>
+      <div class="kpi kpi-violet">
+        <div class="kpi-label">Favorite Artist</div>
+        <div class="kpi-value kpi-name" id="kpi-fav-artist">—</div>
+        <div class="kpi-sub" id="kpi-fav-artist-sub">top artist so far</div>
+      </div>
+      <div class="kpi kpi-blue">
+        <div class="kpi-label">Favorite Genre</div>
+        <div class="kpi-value kpi-name" id="kpi-fav-genre">—</div>
+        <div class="kpi-sub" id="kpi-fav-genre-sub">top genre so far</div>
+      </div>
+      <div class="kpi kpi-magenta">
+        <div class="kpi-label">Unique Artists</div>
+        <div class="kpi-value" id="kpi-artists">0</div>
+        <div class="kpi-sub" id="kpi-artists-sub">artists discovered</div>
+      </div>
+      <div class="kpi kpi-teal">
+        <div class="kpi-label">Library</div>
+        <div class="kpi-value" id="kpi-library">0</div>
+        <div class="kpi-sub" id="kpi-library-sub">unique songs</div>
+      </div>
+    </section>
+
+    <section class="spotlight" aria-label="Your favorites">
+      <article class="card spotlight-card artist-spot">
+        <div class="spot-kicker">TOP ARTIST</div>
+        <div class="spot-name" id="spot-artist">—</div>
+        <div class="spot-meta" id="spot-artist-meta">No plays yet</div>
+        <div class="share-bar"><div class="share-fill pink" id="spot-artist-bar"></div></div>
+        <div class="spot-foot" id="spot-artist-foot"></div>
+      </article>
+      <article class="card spotlight-card genre-spot">
+        <div class="spot-kicker">TOP GENRE</div>
+        <div class="spot-name" id="spot-genre">—</div>
+        <div class="spot-meta" id="spot-genre-meta">No plays yet</div>
+        <div class="share-bar"><div class="share-fill cyan" id="spot-genre-bar"></div></div>
+        <div class="spot-foot" id="spot-genre-foot"></div>
+      </article>
+      <article class="card spotlight-card song-spot">
+        <div class="spot-kicker">MOST PLAYED SONG</div>
+        <div class="song-spot-body">
+          <div id="spot-song-art"></div>
+          <div class="song-spot-copy">
+            <div class="spot-name small" id="spot-song">—</div>
+            <div class="spot-meta" id="spot-song-meta">No plays yet</div>
+            <div class="spot-foot" id="spot-song-foot"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <h2>Top Artists</h2>
+          <span class="card-hint">by plays</span>
+        </div>
+        <div id="top-artists" class="bar-list"><div class="empty-line">Play some music to see your top artists.</div></div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>Genre Mix</h2>
+          <span class="card-hint">what you actually listen to</span>
+        </div>
+        <div class="genre-wrap">
+          <div class="donut" id="genre-donut"><div class="donut-hole"><span id="donut-top">—</span><small>top genre</small></div></div>
+          <div id="genre-legend" class="genre-legend"><div class="empty-line">Your genre breakdown appears after your first plays.</div></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <h2>When You Listen</h2>
+          <span class="card-hint">plays by hour of day</span>
+        </div>
+        <div id="hour-chart" class="vchart"></div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>Your Week in Music</h2>
+          <span class="card-hint">plays by day</span>
+        </div>
+        <div id="weekday-chart" class="vchart weekday-chart"></div>
+      </article>
+    </section>
+
+    <section class="grid-2 top-songs-grid">
+      <article class="card">
+        <div class="card-head">
+          <h2>Most Played Songs</h2>
+          <span class="card-hint">your personal charts</span>
+        </div>
+        <div id="top-songs" class="songs-table"><div class="empty-line">No songs yet — go play something good.</div></div>
+      </article>
+      <article class="card facts-card">
+        <div class="card-head">
+          <h2>Fun Facts</h2>
+          <span class="card-hint">from your listening</span>
+        </div>
+        <div id="fun-facts" class="facts"><div class="empty-line">Your fun facts will show up here.</div></div>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <h2>Top Albums</h2>
+          <span class="card-hint">the full-record rotation</span>
+        </div>
+        <div id="top-albums" class="albums-grid"><div class="empty-line">Albums you play will collect here.</div></div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>Recent Plays</h2>
+          <span class="card-hint">latest first</span>
+        </div>
+        <div id="recent-plays" class="timeline"><div class="empty-line">Your listening history will appear here.</div></div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span id="footer-note">Private &amp; local · data saved in <code>music-stats.json</code></span>
+      <span id="footer-links"><a href="/">Live stats</a> · <a href="?demo=1">Demo preview</a></span>
+    </footer>
+  </main>
+
+  <script>window.MUSIC_STATS_SNAPSHOT = true;</script>
+  <script src="fireworks.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
