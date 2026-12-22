@@ -645,3 +645,11 @@ body[data-stats-mode="offstream"] .offstream-btn {
   .offstream-invite { padding: 16px; }
   .offstream-btn { width: 100%; }
 }
+
+/* Installed iPhone PWA: keep content clear of the notch / home indicator. */
+@supports (padding: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
