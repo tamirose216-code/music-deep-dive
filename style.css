@@ -714,9 +714,9 @@ body[data-stats-mode="offstream"] .offstream-btn {
   flex: 0 1 auto;
   padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 209, 102, 0.6);
-  background: rgba(255, 209, 102, 0.14);
-  color: #ffd166;
+  border: 1px solid rgba(125, 249, 255, 0.6);
+  background: rgba(125, 249, 255, 0.14);
+  color: #7df9ff;
   font-family: 'Montserrat', sans-serif;
   font-size: 9.5px;
   font-weight: 900;

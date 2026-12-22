@@ -487,53 +487,53 @@ a.spot-row:hover .spot-open { color: var(--t-cyan); }
   margin: 0 0 14px;
   padding: 11px 14px;
   border-radius: 14px;
-  border: 1.5px solid rgba(255, 209, 102, 0.62);
-  background: linear-gradient(115deg, rgba(255, 209, 102, 0.16), rgba(255, 77, 141, 0.11));
-  color: #ffe9b8;
+  border: 1.5px solid rgba(125, 249, 255, 0.62);
+  background: linear-gradient(115deg, rgba(125, 249, 255, 0.16), rgba(47, 140, 255, 0.14));
+  color: #d9fbff;
   font-size: 13.5px;
   font-weight: 700;
   line-height: 1.42;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25), 0 0 24px rgba(255, 184, 0, 0.10);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25), 0 0 24px rgba(24, 226, 255, 0.10);
 }
 .spot-premium-ribbon .pr-icon {
   flex: 0 0 26px;
   width: 26px; height: 26px;
   border-radius: 9px;
   display: inline-flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #ffd166, #ff9f1c);
-  color: #1a0b05;
+  background: linear-gradient(135deg, #7df9ff, #18e2ff);
+  color: #031019;
   font-family: 'Montserrat', sans-serif;
   font-size: 17px; font-weight: 900;
-  box-shadow: 0 0 14px rgba(255, 184, 0, 0.45);
+  box-shadow: 0 0 14px rgba(24, 226, 255, 0.45);
 }
 .spot-premium-ribbon .pr-text { flex: 1 1 auto; min-width: 0; }
-.spot-premium-ribbon b { color: #ffd166; }
+.spot-premium-ribbon b { color: #7df9ff; }
 .spot-premium-ribbon .pr-more {
   flex: 0 0 auto;
   appearance: none;
   cursor: pointer;
-  border: 1px solid rgba(255, 209, 102, 0.55);
-  background: rgba(255, 209, 102, 0.12);
-  color: #ffe3a3;
+  border: 1px solid rgba(125, 249, 255, 0.55);
+  background: rgba(125, 249, 255, 0.12);
+  color: #c9f8ff;
   border-radius: 999px;
   padding: 6px 12px;
   font-family: 'Montserrat', sans-serif;
   font-size: 10px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
 }
-.spot-premium-ribbon .pr-more:hover { background: rgba(255, 209, 102, 0.26); }
+.spot-premium-ribbon .pr-more:hover { background: rgba(125, 249, 255, 0.26); }
 
 .premium-warning {
   margin: 12px 0 4px;
   padding: 12px 14px;
   border-radius: 14px;
-  border: 1.5px solid rgba(255, 209, 102, 0.65);
-  background: rgba(255, 209, 102, 0.13);
-  color: #ffe9b8;
+  border: 1.5px solid rgba(125, 249, 255, 0.65);
+  background: rgba(125, 249, 255, 0.13);
+  color: #d9fbff;
   font-size: 14px;
   line-height: 1.5;
   font-weight: 600;
 }
-.premium-warning b { color: #ffd166; font-family: 'Montserrat', sans-serif; font-weight: 900; }
+.premium-warning b { color: #7df9ff; font-family: 'Montserrat', sans-serif; font-weight: 900; }
 
 body.premium-lock { overflow: hidden !important; }
 .premium-modal {
@@ -562,12 +562,12 @@ body.premium-lock { overflow: hidden !important; }
   padding: 30px 30px 26px;
   border-radius: 28px;
   text-align: center;
-  border: 2px solid rgba(255, 209, 102, 0.78);
+  border: 2px solid rgba(125, 249, 255, 0.78);
   background:
-    radial-gradient(460px 220px at 50% 0%, rgba(255, 184, 0, 0.18), transparent 72%),
-    linear-gradient(160deg, #0b1420 0%, #0a0e1a 55%, #150b18 100%);
+    radial-gradient(460px 220px at 50% 0%, rgba(24, 226, 255, 0.18), transparent 72%),
+    linear-gradient(160deg, #06141f 0%, #04101a 55%, #081426 100%);
   color: #f4ead2;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(255, 209, 102, 0.08), 0 0 70px rgba(255, 159, 28, 0.22);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(125, 249, 255, 0.08), 0 0 70px rgba(24, 226, 255, 0.22);
   animation: premiumPop 0.22s ease-out;
 }
 @keyframes premiumPop { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
@@ -578,14 +578,14 @@ body.premium-lock { overflow: hidden !important; }
   display: flex; align-items: center; justify-content: center;
   font-family: 'Montserrat', sans-serif;
   font-size: 46px; font-weight: 900; line-height: 1;
-  color: #1a0b05;
-  background: linear-gradient(135deg, #ffd166, #ff9f1c);
-  box-shadow: 0 0 38px rgba(255, 184, 0, 0.58), inset 0 -4px 0 rgba(0, 0, 0, 0.15);
+  color: #031019;
+  background: linear-gradient(135deg, #7df9ff, #18e2ff);
+  box-shadow: 0 0 38px rgba(24, 226, 255, 0.58), inset 0 -4px 0 rgba(0, 0, 0, 0.15);
 }
 .premium-kicker {
   font-family: 'Montserrat', sans-serif;
   font-size: 14px; font-weight: 900; letter-spacing: 0.28em; text-transform: uppercase;
-  color: #ffd166;
+  color: #7df9ff;
 }
 .premium-dialog h2 {
   margin: 6px 0 0;
@@ -594,10 +594,10 @@ body.premium-lock { overflow: hidden !important; }
   font-weight: 900;
   line-height: 1.04;
   letter-spacing: -0.025em;
-  color: #fff5dc;
+  color: #eefcff;
   text-shadow: none;
 }
-.premium-dialog h2 .premium-hl { color: #ffd166; }
+.premium-dialog h2 .premium-hl { color: #7df9ff; }
 .premium-big {
   margin: 10px 0 16px;
   font-family: 'Montserrat', sans-serif;
@@ -614,15 +614,15 @@ body.premium-lock { overflow: hidden !important; }
   font-weight: 600;
   line-height: 1.55;
 }
-.premium-body b, .premium-alt b { color: #ffd166; }
+.premium-body b, .premium-alt b { color: #7df9ff; }
 .premium-note {
   display: block;
   margin: 12px 0 0 !important;
   padding: 10px 13px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 209, 102, 0.42);
-  background: rgba(255, 209, 102, 0.11);
-  color: #ffe3a3 !important;
+  border: 1px solid rgba(125, 249, 255, 0.42);
+  background: rgba(125, 249, 255, 0.11);
+  color: #c9f8ff !important;
   font-size: 13.5px !important;
   font-weight: 700 !important;
 }
@@ -630,19 +630,19 @@ body.premium-lock { overflow: hidden !important; }
 .premium-actions.hidden { display: none !important; }
 .premium-actions .spot-btn { width: 100%; padding: 15px 22px; font-size: 13.5px; }
 .premium-actions .premium-yes {
-  background: linear-gradient(135deg, #ffd166, #ff9f1c 46%, #ff4d8d);
-  color: #1a0b05;
-  border-color: #ffe3a3;
-  box-shadow: 0 12px 30px rgba(255, 159, 28, 0.36);
+  background: linear-gradient(135deg, #7df9ff, #18e2ff 46%, #2f8cff);
+  color: #031019;
+  border-color: #c9f8ff;
+  box-shadow: 0 12px 30px rgba(24, 226, 255, 0.36);
   text-shadow: none;
 }
 .premium-actions .premium-no {
-  background: rgba(255, 209, 102, 0.08) !important;
-  border-color: rgba(255, 209, 102, 0.46) !important;
-  color: #ffe3a3 !important;
+  background: rgba(125, 249, 255, 0.08) !important;
+  border-color: rgba(125, 249, 255, 0.46) !important;
+  color: #c9f8ff !important;
   box-shadow: none;
 }
-.premium-actions .premium-no:hover { background: rgba(255, 209, 102, 0.18) !important; }
+.premium-actions .premium-no:hover { background: rgba(125, 249, 255, 0.18) !important; }
 
 @media (max-width: 900px) {
   .spot-top-grid, .spot-columns { grid-template-columns: 1fr; }
