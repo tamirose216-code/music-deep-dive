@@ -383,6 +383,10 @@
   function pctText(n) {
     return `${(Number(n) || 0).toFixed(1)}%`;
   }
+  function withArticle(label) {
+    const text = String(label || '').toLowerCase();
+    return `${/^[aeiou]/i.test(text) ? 'an' : 'a'} ${text}`;
+  }
   function miniStat(label, value, sub) {
     return `<div class="mini-stat">
       <div class="mini-stat-label">${esc(label)}</div>
@@ -471,9 +475,9 @@
     archetypeEl.textContent = `${timeLabel} · ${tasteLabel}`;
     if (pillEl) pillEl.textContent = habitLabel;
     if (copyEl) {
-      copyEl.textContent = `You listen most like a ${timeLabel.toLowerCase()} with ${genres.length} genre${genres.length === 1 ? '' : 's'} in rotation` +
+      copyEl.textContent = `You listen most like ${withArticle(timeLabel)} with ${genres.length} genre${genres.length === 1 ? '' : 's'} in rotation` +
         (topGenre ? ` (${topGenre.name} leads at ${topGenreShare.toFixed(1)}%)` : '') +
-        `. ${repeatRate.toFixed(1)}% of plays are repeats, so you're a ${habitLabel.toLowerCase()}.`;
+        `. ${repeatRate.toFixed(1)}% of plays are repeats, so you're ${withArticle(habitLabel)}.`;
     }
     if (metersEl) {
       const meters = [
