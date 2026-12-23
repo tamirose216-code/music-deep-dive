@@ -1,6 +1,7 @@
 /* Rose Rewind — Rewind of the Day (ROTD) slideshow widget.
-   Cycles through today's listening recap: cover, top song, top artist, top genre + album,
-   numbers, and top 3 songs. Works as an OBS browser source or a standalone page. */
+   Cycles through today's listening recap: cover, day vs day, top song, top 5 artists,
+   top genre + album, top 5 songs, listening clock, day's vibe, and outro.
+   Works as an OBS browser source or a standalone page. */
 (function () {
   'use strict';
 
@@ -14,6 +15,7 @@
   var rawInterval = parseInt(params.get('interval'), 10);
   var INTERVAL = (isFinite(rawInterval) && rawInterval >= 1500) ? Math.min(60000, rawInterval) : 7000;
   var rawSlide = parseInt(params.get('slide'), 10);
+  var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('rotd-slides');
@@ -22,6 +24,7 @@
   var progressFill = $('rotd-progress-fill');
   var pauseBtn = $('rotd-pause');
   var modeEl = $('rotd-mode');
+  var glowEl = $('rotd-glow');
 
   var slides = [];
   var current = 0;
@@ -50,9 +53,38 @@
     }
     return m + 'm';
   }
+  function fmtTrackDuration(sec) {
+    var s = Math.round(Number(sec) || 0);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function hourShort(h) {
+    if (h === 0) return '12a';
+    if (h < 12) return h + 'a';
+    if (h === 12) return '12p';
+    return (h - 12) + 'p';
+  }
   function art(url, cls) {
     var img = url ? '<img src="' + esc(url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
     return '<div class="' + cls + '">' + img + '</div>';
+  }
+  function signed(n) {
+    var v = Number(n) || 0;
+    return (v > 0 ? '+' : '') + fmtNum(v);
+  }
+  function vibeLabel(d) {
+    var plays = Number(d.totalPlays) || 0;
+    var ts = d.topSong;
+    var tg = d.topGenre;
+    var bh = Number(d.busiestHour);
+    var artists = Number(d.uniqueArtists) || 0;
+    if (ts && Number(ts.plays) >= 3 && plays > 0 && Number(ts.plays) / plays >= 0.05) return 'On Repeat';
+    if (bh >= 21 || (bh >= 0 && bh <= 3 && d.busiestHourLabel)) return 'Night Owl';
+    if (tg && Number(tg.sharePct) >= 50) return 'Creature of Habit';
+    if (artists >= 30 || (tg && Number(tg.sharePct) < 20 && artists > 15)) return 'Genre Hopper';
+    if (bh >= 4 && bh <= 8 && d.busiestHourLabel) return 'Early Bird';
+    return 'Daily Mixer';
   }
 
   function buildDemoData() {
@@ -75,12 +107,16 @@
       topSongs: [
         { title: 'I Love You', artist: 'Loote', album: 'single', artUrl: '', plays: 6, seconds: 1240 },
         { title: 'High Without Your Love', artist: 'Loote', album: 'High Without Your Love', artUrl: '', plays: 5, seconds: 980 },
-        { title: 'Espresso', artist: 'Sabrina Carpenter', album: "Short n' Sweet", artUrl: '', plays: 4, seconds: 700 }
+        { title: 'Espresso', artist: 'Sabrina Carpenter', album: "Short n' Sweet", artUrl: '', plays: 4, seconds: 700 },
+        { title: 'Cruel Summer', artist: 'Taylor Swift', album: 'Lover', artUrl: '', plays: 3, seconds: 560 },
+        { title: 'Feather', artist: 'Sabrina Carpenter', album: "Emails I Can't Send", artUrl: '', plays: 3, seconds: 510 }
       ],
       topArtists: [
         { name: 'Loote', plays: 12, seconds: 2810 },
         { name: 'Taylor Swift', plays: 8, seconds: 1930 },
-        { name: 'Sabrina Carpenter', plays: 6, seconds: 1050 }
+        { name: 'Sabrina Carpenter', plays: 6, seconds: 1050 },
+        { name: 'Dua Lipa', plays: 4, seconds: 820 },
+        { name: 'Chappell Roan', plays: 3, seconds: 610 }
       ],
       topGenres: [
         { name: 'Pop', plays: 27, sharePct: 64 },
@@ -98,6 +134,11 @@
       pcPlays: 30,
       phonePlays: 12,
       recentSampleCount: 42,
+      prevDayPlays: 35,
+      prevDaySeconds: 6900,
+      hourly: [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 2, 1, 2, 3, 1, 0, 2, 4, 5, 9, 4, 3, 1],
+      genresTouched: 6,
+      longestTrack: { title: 'High Without Your Love', artist: 'Loote', durationSec: 214 },
       allTimePlays: 1284
     };
   }
@@ -110,6 +151,10 @@
     var longMinutes = fmtLongMinutes(d.totalSeconds);
     var weekday = d.weekday || '';
     var dateLabel = d.dateLabel || '';
+    var ts = d.topSong;
+    var ta = d.topArtist;
+    var tg = d.topGenre;
+    var tal = d.topAlbum;
 
     if (plays <= 0) {
       var emptyHeading = d.isToday === false ? 'No music on this day' : 'No music yet today';
@@ -134,15 +179,54 @@
         '<h1 class="rt-huge rt-grad">' + esc(weekday || 'Today') + ' in Music</h1>' +
         '<p class="rt-sub">' + esc(dateLabel) + '</p>' +
         '<div class="rt-chips">' +
-          '<span class="rt-chip"><b>' + fmtNum(plays) + '</b> songs</span>' +
+          '<span class="rt-chip"><b class="rt-count" data-count="' + plays + '">' + fmtNum(plays) + '</b> songs</span>' +
           '<span class="rt-chip"><b>' + esc(longMinutes) + '</b> listened</span>' +
-          '<span class="rt-chip pink"><b>' + fmtNum(d.uniqueArtists) + '</b> artists</span>' +
+          '<span class="rt-chip pink"><b class="rt-count" data-count="' + (Number(d.uniqueArtists) || 0) + '">' + fmtNum(d.uniqueArtists) + '</b> artists</span>' +
         '</div>' +
       '</div>'
     );
 
-    // 2 — Top Song
-    var ts = d.topSong;
+    // 2 — Day vs Day (today vs the day before)
+    var prevPlays = Number(d.prevDayPlays) || 0;
+    var prevSeconds = Number(d.prevDaySeconds) || 0;
+    var curSeconds = Number(d.totalSeconds) || 0;
+    var hasPrev = prevPlays > 0 || prevSeconds > 0;
+    var prevWord = d.isToday ? 'yesterday' : 'the day before';
+    var songDelta = plays - prevPlays;
+    var minDelta = Math.round(curSeconds / 60) - Math.round(prevSeconds / 60);
+    var maxPlays = Math.max(plays, prevPlays, 1);
+    var maxSecs = Math.max(curSeconds, prevSeconds, 1);
+    var curMin = Math.round(curSeconds / 60);
+    var prevMin = Math.round(prevSeconds / 60);
+    var pctCurPlays = Math.max(4, Math.round(100 * plays / maxPlays));
+    var pctPrevPlays = hasPrev ? Math.max(prevPlays > 0 ? 4 : 0, Math.round(100 * prevPlays / maxPlays)) : 0;
+    var pctCurMins = Math.max(4, Math.round(100 * curSeconds / maxSecs));
+    var pctPrevMins = hasPrev ? Math.max(prevSeconds > 0 ? 4 : 0, Math.round(100 * prevSeconds / maxSecs)) : 0;
+    var deltaClass = function (v) { return v > 0 ? 'up' : (v < 0 ? 'down' : 'flat'); };
+    var vsHead = hasPrev
+      ? 'vs ' + prevWord
+      : 'No plays recorded ' + prevWord;
+    out.push(
+      '<div class="rotd-slide">' +
+        '<div class="rt-kicker">Day vs Day</div>' +
+        '<h2 class="rt-big rt-grad">' + (hasPrev ? signed(songDelta) + ' songs' : fmtNum(plays) + ' songs') + '</h2>' +
+        '<p class="rt-sub-soft">' + esc(vsHead) + (hasPrev ? ' · ' + (minDelta === 0 ? 'same listening time' : signed(minDelta) + ' min') : '') + '</p>' +
+        '<div class="rt-compare">' +
+          '<div class="rt-cmp-row">' +
+            '<div class="rt-cmp-head"><span>Songs</span>' + (hasPrev ? '<span class="rt-cmp-delta ' + deltaClass(songDelta) + '">' + signed(songDelta) + '</span>' : '') + '</div>' +
+            '<div class="rt-cmp-line"><span class="rt-cmp-name">This day</span><div class="rt-cmp-track"><div class="rt-bar-fill" style="--w:' + pctCurPlays + '%;--d:0.05s"></div></div><b class="rt-cmp-num rt-count" data-count="' + plays + '">' + fmtNum(plays) + '</b></div>' +
+            (hasPrev ? '<div class="rt-cmp-line prev"><span class="rt-cmp-name">' + (d.isToday ? 'Yesterday' : 'Day before') + '</span><div class="rt-cmp-track"><div class="rt-bar-fill pink" style="--w:' + pctPrevPlays + '%;--d:0.18s"></div></div><b class="rt-cmp-num">' + fmtNum(prevPlays) + '</b></div>' : '') +
+          '</div>' +
+          '<div class="rt-cmp-row">' +
+            '<div class="rt-cmp-head"><span>Minutes</span>' + (hasPrev ? '<span class="rt-cmp-delta ' + deltaClass(minDelta) + '">' + signed(minDelta) + '</span>' : '') + '</div>' +
+            '<div class="rt-cmp-line"><span class="rt-cmp-name">This day</span><div class="rt-cmp-track"><div class="rt-bar-fill" style="--w:' + pctCurMins + '%;--d:0.1s"></div></div><b class="rt-cmp-num rt-count" data-count="' + curMin + '">' + fmtNum(curMin) + '</b></div>' +
+            (hasPrev ? '<div class="rt-cmp-line prev"><span class="rt-cmp-name">' + (d.isToday ? 'Yesterday' : 'Day before') + '</span><div class="rt-cmp-track"><div class="rt-bar-fill pink" style="--w:' + pctPrevMins + '%;--d:0.24s"></div></div><b class="rt-cmp-num">' + fmtNum(prevMin) + '</b></div>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+
+    // 3 — Top Song
     if (ts && ts.title) {
       out.push(
         '<div class="rotd-slide">' +
@@ -153,36 +237,41 @@
               '<h2 class="rt-big rt-grad">' + esc(ts.title) + '</h2>' +
               '<p class="rt-sub">' + esc(ts.artist || 'Unknown artist') + '</p>' +
               (ts.album ? '<p class="rt-sub-soft">' + esc(ts.album) + '</p>' : '') +
-              '<div class="rt-plays-pill"><b>' + fmtNum(ts.plays) + '</b> ' + (Number(ts.plays) === 1 ? 'play' : 'plays') + ' today</div>' +
+              '<div class="rt-plays-pill"><b class="rt-count" data-count="' + (Number(ts.plays) || 0) + '">' + fmtNum(ts.plays) + '</b> ' + (Number(ts.plays) === 1 ? 'play' : 'plays') + ' today</div>' +
             '</div>' +
           '</div>' +
         '</div>'
       );
     }
 
-    // 3 — Top Artist
-    var ta = d.topArtist;
+    // 4 — Top Artist + Top 5 artists bar chart
     if (ta && ta.name) {
-      var moreArtists = (Array.isArray(d.topArtists) ? d.topArtists : []).slice(1, 3);
-      var artistRows = moreArtists.map(function (a, i) {
-        return '<span class="rt-artist-item"><span class="rank">#' + (i + 2) + '</span><span class="name">' + esc(a.name) + '</span><span class="plays">' + fmtNum(a.plays) + ' plays</span></span>';
+      var allArtists = (Array.isArray(d.topArtists) ? d.topArtists : []).slice(0, 5);
+      var maxArtistPlays = 1;
+      allArtists.forEach(function (a) { if (Number(a.plays) > maxArtistPlays) maxArtistPlays = Number(a.plays); });
+      var artistRows = allArtists.map(function (a, i) {
+        var w = Math.max(4, Math.round(100 * (Number(a.plays) || 0) / maxArtistPlays));
+        return '<div class="rt-rank-row' + (i === 0 ? ' top' : '') + '">' +
+          '<span class="rt-rank-num">' + (i + 1) + '</span>' +
+          '<span class="rt-rank-name">' + esc(a.name) + '</span>' +
+          '<div class="rt-rank-track"><div class="rt-bar-fill" style="--w:' + w + '%;--d:' + (i * 0.09 + 0.05).toFixed(2) + 's"></div></div>' +
+          '<span class="rt-rank-val">' + fmtNum(a.plays) + ' plays</span>' +
+        '</div>';
       }).join('');
       out.push(
         '<div class="rotd-slide">' +
           '<div class="rt-kicker">Top Artist Today</div>' +
-          '<h2 class="rt-huge rt-grad">' + esc(ta.name) + '</h2>' +
+          '<h2 class="rt-big rt-grad">' + esc(ta.name) + '</h2>' +
           '<div class="rt-chips">' +
-            '<span class="rt-chip pink"><b>' + fmtNum(ta.plays) + '</b> plays</span>' +
+            '<span class="rt-chip pink"><b class="rt-count" data-count="' + (Number(ta.plays) || 0) + '">' + fmtNum(ta.plays) + '</b> plays</span>' +
             '<span class="rt-chip"><b>' + esc(fmtLongMinutes(ta.seconds)) + '</b> listened</span>' +
           '</div>' +
-          (artistRows ? '<div class="rt-artist-list">' + artistRows + '</div>' : '') +
+          (artistRows ? '<div class="rt-rank-list">' + artistRows + '</div>' : '') +
         '</div>'
       );
     }
 
-    // 4 — Top Genre + Top Album
-    var tg = d.topGenre;
-    var tal = d.topAlbum;
+    // 5 — Top Genre + Top Album
     if (tg || tal) {
       var cells = '';
       if (tg) {
@@ -190,11 +279,13 @@
         var genreChips = otherGenres.map(function (g) {
           return '<span class="rt-chip"><b>' + esc(g.name) + '</b> ' + fmtNum(g.plays) + '</span>';
         }).join('');
+        var shareW = Math.max(4, Math.min(100, Number(tg.sharePct) || 0));
         cells +=
           '<div class="rt-duo-cell">' +
             '<div class="rt-kicker">Top Genre</div>' +
             '<h2 class="rt-big rt-grad">' + esc(tg.name) + '</h2>' +
             '<p class="rt-sub-soft">' + fmtNum(tg.sharePct) + '% of today\'s plays · ' + fmtNum(tg.plays) + ' plays</p>' +
+            '<div class="rt-share-track"><div class="rt-bar-fill" style="--w:' + shareW + '%;--d:0.12s"></div></div>' +
             (genreChips ? '<div class="rt-genres-row">' + genreChips + '</div>' : '') +
           '</div>';
       }
@@ -215,36 +306,10 @@
       );
     }
 
-    // 5 — Today by the Numbers
-    var cards = [];
-    cards.push('<div class="rt-num-card hot"><span class="lbl">Songs played</span><span class="val">' + fmtNum(plays) + '</span></div>');
-    cards.push('<div class="rt-num-card"><span class="lbl">Minutes listened</span><span class="val">' + esc(minutes) + '</span></div>');
-    cards.push('<div class="rt-num-card"><span class="lbl">Different artists</span><span class="val">' + fmtNum(d.uniqueArtists) + '</span></div>');
-    cards.push('<div class="rt-num-card"><span class="lbl">Different songs</span><span class="val">' + fmtNum(d.uniqueSongs) + '</span></div>');
-    if (d.busiestHourLabel) {
-      cards.push('<div class="rt-num-card small"><span class="lbl">Peak hour</span><span class="val">' + esc(d.busiestHourLabel) + '</span></div>');
-    }
-    if (d.firstPlayAt || d.lastPlayAt) {
-      cards.push('<div class="rt-num-card small"><span class="lbl">First play</span><span class="val">' + esc(d.firstPlayAt || '—') + '</span></div>');
-      cards.push('<div class="rt-num-card small"><span class="lbl">Last play</span><span class="val">' + esc(d.lastPlayAt || '—') + '</span></div>');
-    }
-    if (Number(d.recentSampleCount) > 0 && (Number(d.livePlays) + Number(d.offstreamPlays)) > 0) {
-      cards.push('<div class="rt-num-card small"><span class="lbl">On stream / off stream</span><span class="val">' + fmtNum(d.livePlays) + ' / ' + fmtNum(d.offstreamPlays) + '</span></div>');
-    }
-    if ((Number(d.pcPlays) + Number(d.phonePlays)) > 0) {
-      cards.push('<div class="rt-num-card small"><span class="lbl">Where you listened</span><span class="val">' + fmtNum(d.pcPlays) + ' PC · ' + fmtNum(d.phonePlays) + ' phone</span></div>');
-    }
-    out.push(
-      '<div class="rotd-slide">' +
-        '<div class="rt-kicker">Today by the Numbers</div>' +
-        '<div class="rt-numbers-grid">' + cards.join('') + '</div>' +
-      '</div>'
-    );
-
-    // 6 — Top 3 songs + outro
-    var top3 = (Array.isArray(d.topSongs) ? d.topSongs : []).slice(0, 3);
-    if (top3.length) {
-      var rows = top3.map(function (s, i) {
+    // 6 — Top 5 Songs
+    var top5 = (Array.isArray(d.topSongs) ? d.topSongs : []).slice(0, 5);
+    if (top5.length) {
+      var rows = top5.map(function (s, i) {
         return '<div class="rt-top3-row">' +
           '<span class="rt-top3-rank">' + (i + 1) + '</span>' +
           art(s.artUrl, 'rt-top3-art') +
@@ -257,15 +322,107 @@
       }).join('');
       out.push(
         '<div class="rotd-slide">' +
-          '<div class="rt-kicker">Today\'s Top 3</div>' +
+          '<div class="rt-kicker">Today\'s Top ' + top5.length + ((top5.length === 1) ? ' Song' : ' Songs') + '</div>' +
           '<div class="rt-top3">' + rows + '</div>' +
-          '<div class="rt-outro-line">' + (d.isYesterday ? 'That was ' : 'That\'s ') + esc(owner) + '\'s Rewind of the Day!</div>' +
-          '<div class="rt-outro-sub">See you tomorrow · Rose Rewind · ROTD</div>' +
         '</div>'
       );
     }
 
+    // 7 — Listening Clock
+    var hourly = Array.isArray(d.hourly) && d.hourly.length === 24 ? d.hourly.map(function (v) { return Number(v) || 0; }) : [];
+    var hourTotal = 0;
+    hourly.forEach(function (v) { hourTotal += v; });
+    if (hourly.length === 24 && hourTotal > 0) {
+      var maxH = Math.max.apply(null, hourly) || 1;
+      var peakH = Number(d.busiestHour);
+      var clockBars = hourly.map(function (v, h) {
+        var pct = v > 0 ? Math.max(6, Math.round(100 * v / maxH)) : 0;
+        var cls = 'rt-clock-col' + (h === peakH ? ' peak' : '');
+        var lbl = (h % 3 === 0) ? hourShort(h) : '';
+        return '<div class="' + cls + '" title="' + hourShort(h) + ': ' + v + ' plays">' +
+          '<div class="rt-clock-bar-wrap"><div class="rt-clock-bar" style="--h:' + pct + '%;--d:' + (h * 0.02).toFixed(2) + 's"></div></div>' +
+          '<span class="rt-clock-lbl">' + lbl + '</span>' +
+        '</div>';
+      }).join('');
+      var clockChips = '';
+      if (d.busiestHourLabel) clockChips += '<span class="rt-chip pink"><b>' + esc(d.busiestHourLabel) + '</b> peak' + (d.busiestHourPlays ? ' · ' + fmtNum(d.busiestHourPlays) + ' plays' : '') + '</span>';
+      if (d.firstPlayAt) clockChips += '<span class="rt-chip"><b>' + esc(d.firstPlayAt) + '</b> first play</span>';
+      if (d.lastPlayAt) clockChips += '<span class="rt-chip"><b>' + esc(d.lastPlayAt) + '</b> last play</span>';
+      out.push(
+        '<div class="rotd-slide">' +
+          '<div class="rt-kicker">Listening Clock</div>' +
+          '<div class="rt-clock" role="img" aria-label="Plays by hour of day">' + clockBars + '</div>' +
+          '<div class="rt-chips">' + clockChips + '</div>' +
+        '</div>'
+      );
+    }
+
+    // 8 — Day's Vibe / Superlatives
+    var vibe = vibeLabel(d);
+    var sup = [];
+    if (ts && ts.title) sup.push({ lbl: 'Most replayed', val: ts.title, sub: fmtNum(ts.plays) + (Number(ts.plays) === 1 ? ' play' : ' plays') });
+    if (d.longestTrack && d.longestTrack.title) sup.push({ lbl: 'Longest track', val: d.longestTrack.title, sub: fmtTrackDuration(d.longestTrack.durationSec) + (d.longestTrack.artist ? ' · ' + d.longestTrack.artist : '') });
+    if (Number(d.genresTouched) > 0) sup.push({ lbl: 'Genres touched', val: fmtNum(d.genresTouched), sub: 'in one day' });
+    var sample = Number(d.recentSampleCount) || 0;
+    var liveSum = (Number(d.livePlays) || 0) + (Number(d.offstreamPlays) || 0);
+    if (sample > 0 && liveSum > 0) {
+      var livePct = Math.round(100 * (Number(d.livePlays) || 0) / liveSum);
+      sup.push({ lbl: 'On stream', val: livePct + '%', sub: fmtNum(d.livePlays) + ' of ' + fmtNum(sample) + ' sampled plays' });
+    }
+    if (sup.length) {
+      var supCards = sup.map(function (c) {
+        return '<div class="rt-num-card small rt-vibe-card"><span class="lbl">' + esc(c.lbl) + '</span><span class="val rt-vibe-val">' + esc(c.val) + '</span><span class="rt-vibe-sub">' + esc(c.sub) + '</span></div>';
+      }).join('');
+      out.push(
+        '<div class="rotd-slide">' +
+          '<div class="rt-kicker">The Day\'s Vibe</div>' +
+          '<h2 class="rt-big rt-grad">' + esc(vibe) + '</h2>' +
+          '<p class="rt-sub-soft">' + esc(owner) + '\'s listening personality for ' + (d.isToday ? 'today' : esc(dateLabel)) + '</p>' +
+          '<div class="rt-vibe-grid">' + supCards + '</div>' +
+        '</div>'
+      );
+    }
+
+    // 9 — Outro
+    out.push(
+      '<div class="rotd-slide">' +
+        '<div class="rt-cover-badge outro" aria-hidden="true">♪</div>' +
+        '<div class="rt-cover-name">Rose Rewind · ROTD</div>' +
+        '<h2 class="rt-big rt-grad">' + (d.isYesterday ? 'That was ' : 'That\'s ') + esc(owner) + '\'s Rewind of the Day!</h2>' +
+        '<p class="rt-sub">' + esc(dateLabel) + '</p>' +
+        '<div class="rt-chips">' +
+          '<span class="rt-chip"><b>' + fmtNum(plays) + '</b> songs</span>' +
+          '<span class="rt-chip"><b>' + esc(longMinutes) + '</b> listened</span>' +
+          '<span class="rt-chip pink"><b>' + fmtNum(d.uniqueArtists) + '</b> artists</span>' +
+        '</div>' +
+        '<div class="rt-outro-sub">See you tomorrow · Rose Rewind · ROTD</div>' +
+      '</div>'
+    );
+
     return out;
+  }
+
+  function countUp(root) {
+    if (!root) return;
+    var els = root.querySelectorAll('.rt-count[data-count]');
+    for (var i = 0; i < els.length; i++) {
+      (function (el) {
+        var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+        if (REDUCED_MOTION || !target) { el.textContent = fmtNum(target); return; }
+        var dur = 900;
+        var start = null;
+        function step(ts) {
+          if (start === null) start = ts;
+          var p = Math.min(1, (ts - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmtNum(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = fmtNum(target);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      })(els[i]);
+    }
   }
 
   function schedule() {
@@ -299,6 +456,7 @@
       dots[j].classList.toggle('active', j === current);
       dots[j].setAttribute('aria-current', j === current ? 'true' : 'false');
     }
+    countUp(nodes[current]);
     startProgress();
     schedule();
   }
@@ -309,7 +467,9 @@
       data.date, data.totalPlays, data.totalSeconds, data.uniqueArtists, data.uniqueSongs,
       data.topSong, data.topArtist, data.topGenre, data.topAlbum, data.topSongs, data.topArtists,
       data.topGenres, data.busiestHourLabel, data.firstPlayAt, data.lastPlayAt,
-      data.livePlays, data.offstreamPlays, data.pcPlays, data.phonePlays
+      data.livePlays, data.offstreamPlays, data.pcPlays, data.phonePlays,
+      data.prevDayPlays, data.prevDaySeconds, data.hourly, data.genresTouched, data.longestTrack,
+      data.isToday, data.isYesterday
     ]);
     if (sig === lastSig && !resetToFirst) return;
     var changed = sig !== lastSig;
@@ -318,6 +478,16 @@
     if (dateEl) dateEl.textContent = data.dateLabel || '';
     var pillText = document.getElementById('rotd-pill-text');
     if (pillText) pillText.textContent = data.isYesterday ? "Yesterday's Rewind" : 'Rewind of the Day';
+    if (glowEl) {
+      var glowUrl = (data.topAlbum && data.topAlbum.artUrl) || (data.topSong && data.topSong.artUrl) || '';
+      if (glowUrl) {
+        glowEl.style.backgroundImage = 'url("' + String(glowUrl).replace(/"/g, '\\"') + '")';
+        glowEl.classList.add('on');
+      } else {
+        glowEl.style.backgroundImage = '';
+        glowEl.classList.remove('on');
+      }
+    }
     slides = buildSlides(data);
     stage.innerHTML = slides.join('');
     dotsEl.innerHTML = slides.map(function (_, i) {
