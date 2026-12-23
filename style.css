@@ -685,73 +685,8 @@ body[data-stats-mode="all"] .mode-toggle .mode-knob {
 }
 .scope-desc { flex: 1 1 240px; text-align: right; color: var(--muted); font-size: 13px; font-weight: 700; }
 
-.offstream-invite {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin: 0 0 22px;
-  padding: 18px 22px;
-  border-radius: var(--radius);
-  background:
-    radial-gradient(360px 160px at 0% 0%, color-mix(in srgb, var(--t-pink) 20%, transparent), transparent 70%),
-    linear-gradient(120deg, color-mix(in srgb, var(--t-pink) 13%, transparent), color-mix(in srgb, var(--t-purple) 14%, transparent) 55%, color-mix(in srgb, var(--t-cyan) 10%, transparent));
-  border: 1px solid color-mix(in srgb, var(--t-pink) 42%, transparent);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32), inset 0 1px 0 color-mix(in srgb, var(--t-purple) 10%, transparent);
-}
-body[data-stats-mode="offstream"] .offstream-invite {
-  border-color: color-mix(in srgb, var(--t-purple) 55%, transparent);
-  background:
-    radial-gradient(360px 160px at 100% 0%, color-mix(in srgb, var(--t-cyan) 16%, transparent), transparent 70%),
-    linear-gradient(120deg, color-mix(in srgb, var(--t-purple) 20%, transparent), color-mix(in srgb, var(--t-pink) 12%, transparent));
-}
-.offstream-copy { display: flex; flex-direction: column; gap: 4px; min-width: 240px; flex: 1 1 420px; }
-.offstream-kicker {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--cyan);
-}
-.offstream-copy strong {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(19px, 2.2vw, 27px);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--t-pink-soft);
-}
-.offstream-sub { color: var(--muted); font-size: 13px; font-weight: 600; }
-.offstream-btn {
-  cursor: pointer;
-  padding: 13px 24px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--t-pink) 80%, transparent);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--t-on-accent);
-  background: linear-gradient(135deg, var(--t-pink-soft), var(--t-pink) 55%, var(--t-purple-soft));
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--t-pink) 40%, transparent), inset 0 1px 0 color-mix(in srgb, var(--t-purple) 28%, transparent);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
-.offstream-btn:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 14px 32px color-mix(in srgb, var(--t-pink) 50%, transparent); }
-.offstream-btn:active { transform: translateY(0); }
-body[data-stats-mode="offstream"] .offstream-btn {
-  color: var(--t-on-accent);
-  border-color: color-mix(in srgb, var(--t-cyan) 80%, transparent);
-  background: linear-gradient(135deg, var(--t-cyan-soft), var(--t-cyan) 50%, var(--t-teal));
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--t-cyan) 35%, transparent), inset 0 1px 0 color-mix(in srgb, var(--t-purple) 28%, transparent);
-}
-
 @media (max-width: 700px) {
   .scope-desc { text-align: left; }
-  .offstream-invite { padding: 16px; }
-  .offstream-btn { width: 100%; }
 }
 
 /* Installed iPhone PWA: keep content clear of the notch / home indicator. */

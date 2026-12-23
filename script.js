@@ -431,10 +431,6 @@
       }
     }
     $('scope-desc').textContent = typeof meta.desc === 'function' ? meta.desc(liveNow) : meta.desc;
-    $('offstream-kicker').textContent = meta.kicker;
-    $('offstream-title').textContent = meta.title;
-    $('offstream-sub').textContent = meta.sub;
-    $('show-offstream').textContent = meta.btn;
     for (const m of ['stream', 'offstream', 'all']) {
       const tab = $('tab-' + m);
       if (!tab) continue;
@@ -456,12 +452,6 @@
       const tab = $('tab-' + m);
       if (tab) tab.addEventListener('click', () => setMode(m));
     });
-    const inviteBtn = $('show-offstream');
-    if (inviteBtn) {
-      inviteBtn.addEventListener('click', () => {
-        setMode(activeMode === 'stream' ? 'offstream' : 'stream');
-      });
-    }
     const modeToggle = $('mode-badge');
     if (modeToggle && modeToggle.tagName === 'BUTTON') {
       modeToggle.addEventListener('click', () => {
