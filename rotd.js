@@ -12,12 +12,12 @@
   var BOX_MODE = params.get('box') === '1';
   var TRIGGER_MODE = !DEMO && !SNAPSHOT && (params.get('trigger') === '1' || (CLEAN && params.get('autoplay') !== '1'));
   var TRIGGER_DELAY_MS = 2000;
-  var TRIGGER_POLL_MS = 800;
+  var TRIGGER_POLL_MS = 400;
   var DATE_PARAM = params.get('date') || '';
   var OWNER = params.get('owner') || (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) || 'Tami';
   var API = params.get('api') || (SNAPSHOT ? 'rotd.json' : '/rotd');
   var rawInterval = parseInt(params.get('interval'), 10);
-  var INTERVAL = (isFinite(rawInterval) && rawInterval >= 1500) ? Math.min(60000, rawInterval) : 7000;
+  var INTERVAL = (isFinite(rawInterval) && rawInterval >= 1500) ? Math.min(60000, rawInterval) : 4000;
   var rawSlide = parseInt(params.get('slide'), 10);
   var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
