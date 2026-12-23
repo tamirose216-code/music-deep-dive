@@ -78,6 +78,24 @@ body {
 .topnav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .topnav-link { cursor: pointer; appearance: none; background: none; border: 0; padding: 0; font-family: 'Montserrat', sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .topnav-link:hover { color: var(--t-cyan-soft); }
+/* Spotify Premium stays cyan in the top nav, even when it isn't the current page. */
+a.topnav-link[href="spotify.html"] { color: var(--t-cyan-soft); }
+a.topnav-link[href="spotify.html"]:hover,
+a.topnav-link[href="spotify.html"]:focus-visible { color: var(--t-cyan); text-shadow: 0 0 10px color-mix(in srgb, var(--t-cyan) 45%, transparent); }
+/* Change Theme link uses a gradient in the active theme colors. */
+.topnav-link[data-theme-open] {
+  background-image: linear-gradient(100deg, var(--t-pink) 0%, var(--t-purple-soft) 48%, var(--t-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.topnav-link[data-theme-open]:hover,
+.topnav-link[data-theme-open]:focus-visible {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: brightness(1.18) drop-shadow(0 0 6px color-mix(in srgb, var(--t-pink) 35%, transparent));
+}
 .topnav-group { position: relative; }
 .topnav-toggle { display: inline-flex; align-items: center; gap: 5px; }
 .topnav-toggle.is-current,
@@ -148,10 +166,28 @@ h1 {
   color: transparent;
   filter: drop-shadow(0 0 24px color-mix(in srgb, var(--t-pink) 25%, transparent));
 }
-/* Public hero brand: Tami = cyan, Rose = purple, Talks = magenta. */
-.title-tami { color: var(--t-cyan); }
-.title-rose { color: var(--t-purple); }
-.title-talks { color: var(--t-pink); }
+/* Public hero brand: Tami = cyan, Rose = purple, Talks = magenta, with a light shimmer sweeping across each word. */
+.title-tami,
+.title-rose,
+.title-talks {
+  background-image: linear-gradient(105deg, var(--title-base) 0%, var(--title-base) 42%, #fff 50%, var(--title-base) 58%, var(--title-base) 100%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--title-base) 34%, transparent));
+  animation: title-shimmer 5.2s ease-in-out infinite;
+}
+.title-tami { --title-base: var(--t-cyan); animation-delay: 0s; }
+.title-rose { --title-base: var(--t-purple); animation-delay: 0.14s; }
+.title-talks { --title-base: var(--t-pink); animation-delay: 0.28s; }
+@keyframes title-shimmer {
+  0% { background-position: 100% 50%; }
+  55%, 100% { background-position: 0% 50%; }
+}
 .sub { margin: 14px 0 0; color: var(--muted); font-size: 15px; font-weight: 600; max-width: 720px; }
 .since { color: var(--t-cyan-soft); }
 .faves { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
@@ -1315,7 +1351,7 @@ body.rr-fact-lock { overflow: hidden !important; }
   .rr-fact-quote::before { left: 10px; top: 5px; font-size: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .orb, .grad, .kpi::before, .kpi-value, .spotlight-card::after, .rr-fact-dialog { animation: none !important; }
+  .orb, .grad, .title-tami, .title-rose, .title-talks, .kpi::before, .kpi-value, .spotlight-card::after, .rr-fact-dialog { animation: none !important; }
   .kpi, .card, .kpi:hover, .spotlight-card:hover { transition: none !important; transform: none !important; }
 }
 
