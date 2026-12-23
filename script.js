@@ -564,7 +564,7 @@
       if (hint) hint.textContent = 'short vs long';
       return;
     }
-    if (hint) hint.textContent = `${fmtNum(knownPlays)} plays with track length`;
+    if (hint) hint.textContent = `${fmtNum(knownPlays)} plays (${pctText(pctOf(knownPlays, Number(s.totalPlays) || 0))} of all plays) with track length`;
     el.innerHTML = insightBars(buckets.map((b) => ({
       label: b.label,
       value: b.plays,
@@ -652,7 +652,7 @@
     if (note) {
       const phone = rows[1].plays + rows[2].plays;
       note.textContent = phone > 0
-        ? `${fmtNum(phone)} phone play${phone === 1 ? '' : 's'} synced through ListenBrainz.`
+        ? `${fmtNum(phone)} phone play${phone === 1 ? '' : 's'} (${pctText(pctOf(phone, total))} of tracked plays) synced through ListenBrainz.`
         : 'PC-only so far - connect a phone with ListenBrainz to add mobile plays.';
     }
   }
@@ -742,7 +742,7 @@
       clockEl.innerHTML = hourly.map((v, h) => {
         const ratio = maxHour > 0 ? v / maxHour : 0;
         const cls = 'clock-cell' + (h === peak && v > 0 ? ' is-peak' : '') + (v === 0 ? ' is-zero' : '');
-        return `<span class="${cls}" title="${fmtHour(h)} - ${fmtNum(v)} play${v === 1 ? '' : 's'}"><i style="--heat:${ratio.toFixed(2)}"></i></span>`;
+        return `<span class="${cls}" title="${fmtHour(h)} - ${fmtNum(v)} play${v === 1 ? '' : 's'} (${pctText(pctOf(v, total))} of all plays)"><i style="--heat:${ratio.toFixed(2)}"></i></span>`;
       }).join('');
     }
     if (topHoursEl) {
@@ -889,7 +889,7 @@
         }).join('');
         if (summaryEl) {
           summaryEl.innerHTML = [
-            miniStat('30-day plays', fmtNum(total30), `${fmtNum(active30)} active day${active30 === 1 ? '' : 's'}`),
+            miniStat('30-day plays', fmtNum(total30), `${fmtNum(active30)} active day${active30 === 1 ? '' : 's'} · ${pctText(pctOf(total30, total))} of all plays`),
             miniStat('30-day time', fmtShortTime(sec30), 'with music'),
             miniStat('Avg per day', (total30 / Math.max(1, daily.length)).toFixed(1), 'plays per calendar day'),
             miniStat('Best day', bestDay && Number(bestDay.plays) > 0 ? `${fmtNum(bestDay.plays)} plays` : '-', bestDay ? `${dayTitle(bestDay)} · ${pctText(pctOf(bestDay.plays, total))} of all plays` : 'No plays yet')
