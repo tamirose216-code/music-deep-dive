@@ -1699,3 +1699,75 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   box-shadow: 0 0 14px rgba(37, 99, 235, 0.45);
 }
 .rotd-invite .ri-arrow { flex: 0 0 auto; color: #7dd3fc; font-size: 18px; line-height: 1; }
+
+/* ---------- Relive Your Past (Rose Memories) invite + reminder ---------- */
+.memory-reminder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 139, 212, 0.5);
+  background:
+    radial-gradient(360px 140px at 100% 0%, rgba(255, 62, 165, 0.18), transparent 70%),
+    linear-gradient(115deg, rgba(64, 20, 90, 0.55), rgba(14, 44, 100, 0.45) 55%, rgba(98, 236, 255, 0.12));
+  color: #eaf4ff;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  box-shadow: 0 12px 30px rgba(2, 12, 34, 0.38), 0 0 26px rgba(255, 62, 165, 0.16);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.memory-reminder.hidden { display: none; }
+.memory-reminder:hover { transform: translateY(-2px); border-color: #ff8bd4; box-shadow: 0 16px 36px rgba(2, 12, 34, 0.42), 0 0 32px rgba(255, 62, 165, 0.28); }
+.mr-icon {
+  flex: 0 0 34px;
+  width: 34px; height: 34px;
+  border-radius: 11px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #b23a8f, #ff3ea5 48%, #9d7bff);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(255, 62, 165, 0.4);
+}
+.mr-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mr-kicker { font-size: 9px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: #ff8bd4; }
+.mr-title { font-size: clamp(13.5px, 1.5vw, 17px); font-weight: 900; color: #f4f9ff; line-height: 1.2; }
+.mr-text { font-family: 'Raleway', sans-serif; font-size: 12.5px; font-weight: 600; color: #b4c8ea; line-height: 1.4; }
+.mr-arrow { flex: 0 0 auto; color: #ffc2ec; font-size: 18px; line-height: 1; }
+
+.memories-invite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 139, 212, 0.42);
+  background: linear-gradient(115deg, rgba(178, 58, 143, 0.34), rgba(30, 86, 184, 0.34) 58%, rgba(98, 236, 255, 0.14));
+  color: #eaf4ff;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 30px rgba(2, 12, 34, 0.38), 0 0 26px rgba(255, 62, 165, 0.18);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.memories-invite:hover { transform: translateY(-2px); border-color: #ff8bd4; box-shadow: 0 16px 36px rgba(2, 12, 34, 0.42), 0 0 32px rgba(255, 62, 165, 0.3); }
+.memories-invite-left { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.memories-invite b { color: #ffc2ec; font-weight: 900; }
+.mi-icon {
+  flex: 0 0 28px;
+  width: 28px; height: 28px;
+  border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #b23a8f, #ff3ea5 50%, #9d7bff);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 62, 165, 0.45);
+}
+.mi-arrow { flex: 0 0 auto; color: #ffc2ec; font-size: 18px; line-height: 1; }
+@media (max-width: 560px) {
+  .memories-invite, .memory-reminder { font-size: 12px; padding: 10px 12px; }
+  .mr-text { font-size: 11.5px; }
+}
