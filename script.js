@@ -74,8 +74,8 @@
       `<span class="fave-chip"><span class="dot"></span>Favorite band: <b>${esc(favArtist)}</b></span>` +
       `<span class="fave-chip genre"><span class="dot"></span>Favorite genre: <b>${esc(favGenre)}</b></span>` +
       (s.totalPlays > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-purple);box-shadow:0 0 12px var(--t-purple)"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</span>` : '') +
-      (iphone > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-teal);box-shadow:0 0 12px var(--t-teal)"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens</span>` : '') +
-      (android > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-cyan);box-shadow:0 0 12px var(--t-cyan)"></span>From Android: <b>${fmtNum(android)}</b> listens</span>` : '');
+      (iphone > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-teal);box-shadow:0 0 12px var(--t-teal)"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens (${pctText(pctOf(iphone, s.totalPlays))})</span>` : '') +
+      (android > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-cyan);box-shadow:0 0 12px var(--t-cyan)"></span>From Android: <b>${fmtNum(android)}</b> listens (${pctText(pctOf(android, s.totalPlays))})</span>` : '');
   }
 
   function renderKPIs(s) {
@@ -94,9 +94,9 @@
     const favArtist = topArtist ? topArtist.name : ((s.profile || {}).favoriteArtist || '—');
     const favGenre = topGenre ? topGenre.name : ((s.profile || {}).favoriteGenre || '—');
     $('kpi-fav-artist').textContent = favArtist;
-    $('kpi-fav-artist-sub').textContent = topArtist ? `${fmtNum(topArtist.plays)} plays · top artist so far` : 'your favorite band';
+    $('kpi-fav-artist-sub').textContent = topArtist ? `${fmtNum(topArtist.plays)} plays (${pctText(pctOf(topArtist.plays, total))}) · top artist so far` : 'your favorite band';
     $('kpi-fav-genre').textContent = favGenre;
-    $('kpi-fav-genre-sub').textContent = topGenre ? `${fmtNum(topGenre.plays)} plays · top genre so far` : 'your favorite genre';
+    $('kpi-fav-genre-sub').textContent = topGenre ? `${fmtNum(topGenre.plays)} plays (${pctText(pctOf(topGenre.plays, total))}) · top genre so far` : 'your favorite genre';
 
     $('kpi-artists').textContent = fmtNum(s.uniqueArtists);
     $('kpi-artists-sub').textContent = s.uniqueArtists > 0 ? 'artists discovered' : 'artists discovered';
@@ -115,7 +115,7 @@
     if (topArtist) {
       const share = total > 0 ? (topArtist.plays / total) * 100 : 0;
       $('spot-artist').textContent = topArtist.name;
-      $('spot-artist-meta').textContent = `${fmtNum(topArtist.plays)} plays · ${fmtTime(topArtist.seconds)} listened`;
+      $('spot-artist-meta').textContent = `${fmtNum(topArtist.plays)} plays (${share.toFixed(1)}%) · ${fmtTime(topArtist.seconds)} listened`;
       $('spot-artist-bar').style.width = `${Math.min(100, Math.max(3, share))}%`;
       $('spot-artist-foot').textContent = `${share.toFixed(1)}% of your plays · ${topArtist.songCount} song${topArtist.songCount === 1 ? '' : 's'} played`;
     } else {
@@ -142,7 +142,7 @@
       $('spot-song-art').innerHTML = artBox(topSong.artUrl);
       $('spot-song').textContent = topSong.title || 'Unknown title';
       $('spot-song-meta').textContent = `${topSong.artist || 'Unknown artist'}${topSong.genre ? ' · ' + topSong.genre : ''}`;
-      $('spot-song-foot').textContent = `${fmtNum(topSong.plays)} plays · ${fmtTime(topSong.seconds)} listened`;
+      $('spot-song-foot').textContent = `${fmtNum(topSong.plays)} plays (${pctText(pctOf(topSong.plays, total))}) · ${fmtTime(topSong.seconds)} listened`;
     } else {
       $('spot-song-art').innerHTML = artBox('');
       $('spot-song').textContent = '—';
@@ -159,6 +159,7 @@
       return;
     }
     const max = Math.max(1, ...list.map((a) => Number(a.plays) || 0));
+    const total = Number(s.totalPlays) || 0;
     el.innerHTML = list.map((a, i) => {
       const pct = Math.max(4, ((Number(a.plays) || 0) / max) * 100);
       return `<div class="bar-row">
@@ -166,7 +167,7 @@
         <div class="bar-main">
           <div class="bar-top">
             <span class="bar-name">${esc(a.name)}</span>
-            <span class="bar-stat">${fmtNum(a.plays)} plays · ${fmtTime(a.seconds)}</span>
+            <span class="bar-stat">${fmtNum(a.plays)} plays (${pctText(pctOf(a.plays, total))}) · ${fmtTime(a.seconds)}</span>
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
         </div>
@@ -263,7 +264,7 @@
         <div class="song-artist">${esc(song.artist || 'Unknown artist')}</div>
       </div>
       <span class="song-genre">${esc(song.genre || 'Unknown')}</span>
-      <div class="song-plays"><b>${fmtNum(song.plays)}</b><span>${fmtShortTime(song.seconds)}</span></div>
+      <div class="song-plays"><b>${fmtNum(song.plays)}</b><span>${fmtShortTime(song.seconds)} · ${pctText(pctOf(song.plays, s.totalPlays))}</span></div>
     </div>`).join('');
   }
 
@@ -286,16 +287,22 @@
       facts.push(['♫', `Your favorite genre is <b>${esc(s.topGenre.name)}</b> — <b>${pct.toFixed(1)}%</b> of your plays.`]);
     }
     if (s.topSong) {
-      facts.push(['♥', `Your most played song is <b>${esc(s.topSong.title)}</b> by <b>${esc(s.topSong.artist)}</b> with <b>${fmtNum(s.topSong.plays)}</b> plays.`]);
+      const pct = total > 0 ? (s.topSong.plays / total) * 100 : 0;
+      facts.push(['♥', `Your most played song is <b>${esc(s.topSong.title)}</b> by <b>${esc(s.topSong.artist)}</b> with <b>${fmtNum(s.topSong.plays)}</b> plays — ${pct.toFixed(1)}% of your plays.`]);
     }
     if (s.topAlbum) {
-      facts.push(['▣', `Most played album: <b>${esc(s.topAlbum.album)}</b> by <b>${esc(s.topAlbum.artist)}</b> (${fmtNum(s.topAlbum.plays)} plays).`]);
+      const pct = total > 0 ? (s.topAlbum.plays / total) * 100 : 0;
+      facts.push(['▣', `Most played album: <b>${esc(s.topAlbum.album)}</b> by <b>${esc(s.topAlbum.artist)}</b> (${fmtNum(s.topAlbum.plays)} plays — ${pct.toFixed(1)}% of your plays).`]);
     }
     if (Number(s.busiestHour) >= 0) {
-      facts.push(['◷', `Your peak listening hour is <b>${fmtHour(Number(s.busiestHour))}</b> — that's when you press play the most.`]);
+      const hrPlays = Number(s.busiestHourPlays) || 0;
+      const pct = total > 0 ? (hrPlays / total) * 100 : 0;
+      facts.push(['◷', `Your peak listening hour is <b>${fmtHour(Number(s.busiestHour))}</b> — ${hrPlays > 0 ? `<b>${fmtNum(hrPlays)}</b> plays (${pct.toFixed(1)}% of all plays)` : "that's when you press play the most"}.`]);
     }
     if (Number(s.busiestWeekday) >= 0 && Number(s.busiestWeekday) < 7) {
-      facts.push(['☀', `<b>${WEEKDAYS_LONG[Number(s.busiestWeekday)]}</b> is your biggest music day of the week.`]);
+      const dayPlays = Number(s.busiestWeekdayPlays) || 0;
+      const pct = total > 0 ? (dayPlays / total) * 100 : 0;
+      facts.push(['☀', `<b>${WEEKDAYS_LONG[Number(s.busiestWeekday)]}</b> is your biggest music day of the week${dayPlays > 0 ? ` — <b>${fmtNum(dayPlays)}</b> plays (${pct.toFixed(1)}% of the week)` : ''}.`]);
     }
     const hours = Number(s.totalSeconds) / 3600;
     const avg = total / Math.max(1, Number(s.activeDays) || 1);
@@ -315,7 +322,7 @@
       ${artBox(al.artUrl)}
       <div class="album-name" title="${esc(al.album)}">${esc(al.album)}</div>
       <div class="album-artist" title="${esc(al.artist)}">${esc(al.artist)}</div>
-      <div class="album-plays">${fmtNum(al.plays)} plays · ${fmtShortTime(al.seconds)}</div>
+      <div class="album-plays">${fmtNum(al.plays)} plays (${pctText(pctOf(al.plays, s.totalPlays))}) · ${fmtShortTime(al.seconds)}</div>
     </div>`).join('');
   }
 
@@ -743,7 +750,7 @@
       if (!top.length) {
         topHoursEl.innerHTML = '<div class="empty-line">Your top listening hours will show up here.</div>';
       } else {
-        topHoursEl.innerHTML = top.map((x, i) => `<span class="top-hour-chip"><b>#${i + 1}</b> ${fmtHour(x.h)} <em>${fmtNum(x.v)} plays</em></span>`).join('');
+        topHoursEl.innerHTML = top.map((x, i) => `<span class="top-hour-chip"><b>#${i + 1}</b> ${fmtHour(x.h)} <em>${fmtNum(x.v)} plays (${pctText(pctOf(x.v, total))})</em></span>`).join('');
       }
     }
   }
@@ -765,14 +772,14 @@
     const recordsEl = $('insight-records-grid');
     if (recordsEl) {
       const recs = [
-        { label: 'Biggest day', value: maxDay && Number(maxDay.plays) > 0 ? `${fmtNum(maxDay.plays)} plays` : '-', sub: maxDay && Number(maxDay.plays) > 0 ? `${dayTitle(maxDay)} · ${fmtShortTime(maxDay.seconds)}` : 'No daily data yet', color: '#ff4fc4' },
-        { label: 'Longest day', value: maxSecDay && Number(maxSecDay.seconds) > 0 ? fmtShortTime(maxSecDay.seconds) : '-', sub: maxSecDay && Number(maxSecDay.seconds) > 0 ? `${dayTitle(maxSecDay)} · ${fmtNum(maxSecDay.plays)} plays` : 'No daily data yet', color: '#62ecff' },
-        { label: 'Peak hour', value: Number(s.busiestHour) >= 0 && Number(s.busiestHourPlays) > 0 ? fmtHour(Number(s.busiestHour)) : '-', sub: Number(s.busiestHourPlays) > 0 ? `${fmtNum(s.busiestHourPlays)} plays` : 'No plays yet', color: '#9d7bff' },
-        { label: 'Top weekday', value: Number(s.busiestWeekday) >= 0 && Number(s.busiestWeekday) < 7 && Number(s.busiestWeekdayPlays) > 0 ? WEEKDAYS_LONG[Number(s.busiestWeekday)] : '-', sub: Number(s.busiestWeekdayPlays) > 0 ? `${fmtNum(s.busiestWeekdayPlays)} plays` : 'No plays yet', color: '#4fffd0' },
-        { label: 'Top artist', value: s.topArtist && s.topArtist.name ? s.topArtist.name : '-', sub: s.topArtist ? `${fmtNum(s.topArtist.plays)} plays · ${fmtNum(s.topArtist.songCount)} songs` : 'No plays yet', color: '#ff4fc4' },
-        { label: 'Top genre', value: s.topGenre && s.topGenre.name ? s.topGenre.name : '-', sub: s.topGenre ? `${fmtNum(s.topGenre.plays)} plays · ${pctText(pctOf(s.topGenre.plays, total))}` : 'No plays yet', color: '#62ecff' },
-        { label: 'Top song', value: s.topSong && s.topSong.title ? s.topSong.title : '-', sub: s.topSong ? `${s.topSong.artist} · ${fmtNum(s.topSong.plays)} plays` : 'No plays yet', color: '#9d7bff' },
-        { label: 'Top album', value: s.topAlbum && s.topAlbum.album ? s.topAlbum.album : '-', sub: s.topAlbum ? `${s.topAlbum.artist} · ${fmtNum(s.topAlbum.plays)} plays` : 'No plays yet', color: '#4fffd0' },
+        { label: 'Biggest day', value: maxDay && Number(maxDay.plays) > 0 ? `${fmtNum(maxDay.plays)} plays` : '-', sub: maxDay && Number(maxDay.plays) > 0 ? `${dayTitle(maxDay)} · ${pctText(pctOf(maxDay.plays, total))} of plays · ${fmtShortTime(maxDay.seconds)}` : 'No daily data yet', color: '#ff4fc4' },
+        { label: 'Longest day', value: maxSecDay && Number(maxSecDay.seconds) > 0 ? fmtShortTime(maxSecDay.seconds) : '-', sub: maxSecDay && Number(maxSecDay.seconds) > 0 ? `${dayTitle(maxSecDay)} · ${fmtNum(maxSecDay.plays)} plays (${pctText(pctOf(maxSecDay.plays, total))})` : 'No daily data yet', color: '#62ecff' },
+        { label: 'Peak hour', value: Number(s.busiestHour) >= 0 && Number(s.busiestHourPlays) > 0 ? fmtHour(Number(s.busiestHour)) : '-', sub: Number(s.busiestHourPlays) > 0 ? `${fmtNum(s.busiestHourPlays)} plays (${pctText(pctOf(s.busiestHourPlays, total))})` : 'No plays yet', color: '#9d7bff' },
+        { label: 'Top weekday', value: Number(s.busiestWeekday) >= 0 && Number(s.busiestWeekday) < 7 && Number(s.busiestWeekdayPlays) > 0 ? WEEKDAYS_LONG[Number(s.busiestWeekday)] : '-', sub: Number(s.busiestWeekdayPlays) > 0 ? `${fmtNum(s.busiestWeekdayPlays)} plays (${pctText(pctOf(s.busiestWeekdayPlays, total))})` : 'No plays yet', color: '#4fffd0' },
+        { label: 'Top artist', value: s.topArtist && s.topArtist.name ? s.topArtist.name : '-', sub: s.topArtist ? `${fmtNum(s.topArtist.plays)} plays (${pctText(pctOf(s.topArtist.plays, total))}) · ${fmtNum(s.topArtist.songCount)} songs` : 'No plays yet', color: '#ff4fc4' },
+        { label: 'Top genre', value: s.topGenre && s.topGenre.name ? s.topGenre.name : '-', sub: s.topGenre ? `${fmtNum(s.topGenre.plays)} plays (${pctText(pctOf(s.topGenre.plays, total))})` : 'No plays yet', color: '#62ecff' },
+        { label: 'Top song', value: s.topSong && s.topSong.title ? s.topSong.title : '-', sub: s.topSong ? `${s.topSong.artist} · ${fmtNum(s.topSong.plays)} plays (${pctText(pctOf(s.topSong.plays, total))})` : 'No plays yet', color: '#9d7bff' },
+        { label: 'Top album', value: s.topAlbum && s.topAlbum.album ? s.topAlbum.album : '-', sub: s.topAlbum ? `${s.topAlbum.artist} · ${fmtNum(s.topAlbum.plays)} plays (${pctText(pctOf(s.topAlbum.plays, total))})` : 'No plays yet', color: '#4fffd0' },
         { label: 'Longest track', value: longest ? longest.title : '-', sub: longest ? `${longest.artist} · ${fmtShortTime(longest.durationSec)}` : 'No length data yet', color: '#ff8bd4' },
         { label: 'Shortest track', value: shortest ? shortest.title : '-', sub: shortest ? `${shortest.artist} · ${fmtShortTime(shortest.durationSec)}` : 'No length data yet', color: '#6e8bff' }
       ];
@@ -867,7 +874,7 @@
           if (p > 0) active30 += 1;
           if (!bestDay || p > (Number(bestDay.plays) || 0)) bestDay = d;
         });
-        if (hintEl) hintEl.textContent = `${fmtNum(total30)} plays over ${daily.length} days`;
+        if (hintEl) hintEl.textContent = `${fmtNum(total30)} plays (${pctText(pctOf(total30, total))} of all plays) over ${daily.length} days`;
         chartEl.innerHTML = daily.map((d, i) => {
           const p = Number(d.plays) || 0;
           const h = p > 0 ? Math.max(5, (p / maxPlays) * 100) : 2;
@@ -875,7 +882,7 @@
           const isLast = i === daily.length - 1;
           const lbl = d.label || fmtDate(d.date) || '';
           const showLabel = i === 0 || isLast || i % 5 === 0;
-          return `<div class="trend-col" title="${esc(lbl)} - ${fmtNum(p)} plays - ${fmtShortTime(d.seconds)}">
+          return `<div class="trend-col" title="${esc(lbl)} - ${fmtNum(p)} plays (${pctText(pctOf(p, total))} of all plays) - ${fmtShortTime(d.seconds)}">
             <div class="trend-bar-wrap"><div class="trend-bar ${isBest ? 'best' : ''} ${p === 0 ? 'zero' : ''} ${isLast ? 'today' : ''}" style="height:${h}%"></div></div>
             <div class="trend-label">${showLabel ? esc(lbl) : ''}</div>
           </div>`;
@@ -885,7 +892,7 @@
             miniStat('30-day plays', fmtNum(total30), `${fmtNum(active30)} active day${active30 === 1 ? '' : 's'}`),
             miniStat('30-day time', fmtShortTime(sec30), 'with music'),
             miniStat('Avg per day', (total30 / Math.max(1, daily.length)).toFixed(1), 'plays per calendar day'),
-            miniStat('Best day', bestDay && Number(bestDay.plays) > 0 ? `${fmtNum(bestDay.plays)} plays` : '-', bestDay ? dayTitle(bestDay) : 'No plays yet')
+            miniStat('Best day', bestDay && Number(bestDay.plays) > 0 ? `${fmtNum(bestDay.plays)} plays` : '-', bestDay ? `${dayTitle(bestDay)} · ${pctText(pctOf(bestDay.plays, total))} of all plays` : 'No plays yet')
           ].join('');
         }
       }
@@ -912,8 +919,8 @@
           <div class="momentum-label">${up ? 'more plays than the previous 7 days' : down ? 'fewer plays than the previous 7 days' : 'same pace as the previous 7 days'}</div>`;
         if (momTiles) {
           momTiles.innerHTML = [
-            miniStat('Last 7 days', `${fmtNum(lastPlays)} plays`, fmtShortTime(lastSec)),
-            miniStat('Previous 7 days', `${fmtNum(prevPlays)} plays`, fmtShortTime(prevSec)),
+            miniStat('Last 7 days', `${fmtNum(lastPlays)} plays`, `${fmtShortTime(lastSec)} · ${pctText(pctOf(lastPlays, total))} of all plays`),
+            miniStat('Previous 7 days', `${fmtNum(prevPlays)} plays`, `${fmtShortTime(prevSec)} · ${pctText(pctOf(prevPlays, total))} of all plays`),
             miniStat('7-day average', (lastPlays / 7).toFixed(1), 'plays per day'),
             miniStat('Weekly change', `${delta > 0 ? '+' : ''}${fmtNum(delta)} plays`, prevPlays > 0 ? `${change >= 0 ? '+' : ''}${change.toFixed(0)}% vs prior week` : 'No prior week data')
           ].join('');
@@ -942,7 +949,7 @@
           value: w.plays,
           color: PALETTE[(i + 3) % PALETTE.length],
           right: `<b>${fmtNum(w.plays)}</b> plays · ${fmtShortTime(w.seconds)}`,
-          sub: `${fmtNum(w.days)} day${w.days === 1 ? '' : 's'} in this stretch`
+          sub: `${fmtNum(w.days)} day${w.days === 1 ? '' : 's'} · ${pctText(pctOf(w.plays, total))} of all plays`
         })));
       }
     }
@@ -955,7 +962,7 @@
         value: Number(d.plays) || 0,
         color: PALETTE[(i + 5) % PALETTE.length],
         right: `<b>${fmtNum(d.plays)}</b> plays · ${fmtShortTime(d.seconds)}`,
-        sub: ''
+        sub: `${pctText(pctOf(d.plays, total))} of all plays`
       })), { empty: 'No listening days in the last 30 days yet.' });
     }
   }

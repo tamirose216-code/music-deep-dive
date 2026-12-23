@@ -121,13 +121,15 @@
     var topSong = data.topSong;
     if (topSong && topSong.title && topSong.artist && Number(topSong.plays) > 0) {
       facts.push(ownerPoss + ' current repeat song is ' + strong(topSong.title) + ' by ' +
-        strong(topSong.artist) + ' with ' + strong(fmtNum(topSong.plays)) + ' plays.');
+        strong(topSong.artist) + ' with ' + strong(fmtNum(topSong.plays)) + ' plays - that is ' +
+        strong(pct(topSong.plays, total)) + ' of all plays.');
     }
 
     var topAlbum = data.topAlbum;
     if (topAlbum && topAlbum.album && topAlbum.artist && Number(topAlbum.plays) > 0) {
       facts.push('The album on heaviest rotation is ' + strong(topAlbum.album) + ' by ' +
-        strong(topAlbum.artist) + ' (' + fmtNum(topAlbum.plays) + ' plays).');
+        strong(topAlbum.artist) + ' (' + fmtNum(topAlbum.plays) + ' plays - ' +
+        strong(pct(topAlbum.plays, total)) + ' of all plays).');
     }
 
     var busiestHour = Number(data.busiestHour);
@@ -137,14 +139,14 @@
       else if (busiestHour >= 5 && busiestHour < 12) vibe = ' - a morning-music person';
       else if (busiestHour >= 17 && busiestHour <= 21) vibe = ' - prime evening listening';
       facts.push(ownerPoss + ' peak listening hour is ' + strong(fmtHour(busiestHour)) + ' with ' +
-        strong(fmtNum(data.busiestHourPlays)) + ' plays' + vibe + '.');
+        strong(fmtNum(data.busiestHourPlays)) + ' plays (' + strong(pct(data.busiestHourPlays, total)) + ' of all plays)' + vibe + '.');
     }
 
     var busiestWeekday = Number(data.busiestWeekday);
     if (busiestWeekday >= 0 && busiestWeekday < 7 && Number(data.busiestWeekdayPlays) > 0) {
       facts.push(strong(WEEKDAYS_LONG[busiestWeekday]) + ' is ' + ownerPoss + ' biggest music day with ' +
         strong(fmtNum(data.busiestWeekdayPlays)) + ' plays - ' +
-        strong(pct(data.busiestWeekdayPlays, total)) + ' of the week.');
+        strong(pct(data.busiestWeekdayPlays, total)) + ' of all plays.');
     }
 
     var uniqueArtists = Number(data.uniqueArtists) || 0;
@@ -192,14 +194,13 @@
     var phonePlays = (Number(sources.iphone && sources.iphone.plays) || 0) +
       (Number(sources.android && sources.android.plays) || 0);
     if (phonePlays > 0) {
-      facts.push(strong(fmtNum(phonePlays)) + ' of ' + ownerPoss + ' plays came from a phone through ListenBrainz.');
+      facts.push(strong(fmtNum(phonePlays)) + ' of ' + ownerPoss + ' plays (' + strong(pct(phonePlays, total)) + ') came from a phone through ListenBrainz.');
     }
 
     var uniqueAlbums = Number(data.uniqueAlbums) || 0;
     if (uniqueAlbums > 0 && total > 0) {
       facts.push(ownerPoss + ' collection already spans ' + strong(fmtNum(uniqueAlbums)) +
-        ' different albums - about one new album every ' +
-        strong(Math.max(1, Math.round(total / uniqueAlbums))) + ' plays.');
+        ' different albums so far.');
     }
 
     return facts;
