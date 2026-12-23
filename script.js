@@ -498,7 +498,8 @@
       window.RoseRewindMusicFacts.maybeShow(data, {
         enabled: SNAPSHOT || DEMO,
         owner: (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) || 'Tami',
-        downloadUrl: (typeof window.ROSE_REWIND_DOWNLOAD_URL === 'string' && window.ROSE_REWIND_DOWNLOAD_URL.trim()) || 'download.html'
+        downloadUrl: (typeof window.ROSE_REWIND_DOWNLOAD_URL === 'string' && window.ROSE_REWIND_DOWNLOAD_URL.trim()) ||
+          (SNAPSHOT ? 'download.html' : 'https://tamirose216-code.github.io/rose-rewind/download.html')
       });
     }
   }
