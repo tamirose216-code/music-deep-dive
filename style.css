@@ -1771,3 +1771,24 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   .memories-invite, .memory-reminder { font-size: 12px; padding: 10px 12px; }
   .mr-text { font-size: 11.5px; }
 }
+
+/* ROTD tab next to Change Theme: navy blue -> cyan gradient */
+.topnav-link.topnav-rotd {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  background: linear-gradient(100deg, #081f4d 0%, #123b86 38%, #1e56b8 58%, #0ea5e9 82%, #62ecff 100%);
+  color: #f4f9ff;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+.topnav-link.topnav-rotd:hover,
+.topnav-link.topnav-rotd:focus-visible {
+  color: #f4f9ff;
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(98, 236, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  text-shadow: 0 0 10px rgba(98, 236, 255, 0.6);
+}
