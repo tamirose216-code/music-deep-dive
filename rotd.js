@@ -8,6 +8,7 @@
   var DEMO = params.get('demo') === '1' || params.get('demo') === 'true';
   var SNAPSHOT = window.ROSE_REWIND_ROTD_SNAPSHOT === true && !DEMO;
   var CLEAN = params.get('clean') === '1';
+  var DATE_PARAM = params.get('date') || '';
   var OWNER = params.get('owner') || (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) || 'Tami';
   var API = params.get('api') || (SNAPSHOT ? 'rotd.json' : '/rotd');
   var rawInterval = parseInt(params.get('interval'), 10);
@@ -111,12 +112,14 @@
     var dateLabel = d.dateLabel || '';
 
     if (plays <= 0) {
+      var emptyHeading = d.isToday === false ? 'No music on this day' : 'No music yet today';
+      var emptySub = d.isToday === false ? 'There were no tracked plays on this day — check the archive for another rewind.' : 'Press play in your music app and check back — today\'s rewind will show up here.';
       out.push(
         '<div class="rotd-slide">' +
           '<div class="rt-cover-badge">ROTD</div>' +
-          '<div class="rt-cover-name">' + esc(owner) + '\'s Rewind of the Day</div>' +
-          '<h2 class="rt-huge rt-grad rt-empty-title">No music yet today</h2>' +
-          '<p class="rt-sub">Press play in your music app and check back — today\'s rewind will show up here.</p>' +
+          '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "Rewind of the Day \u00b7 Yesterday" : 'Rewind of the Day') + '</div>' +
+          '<h2 class="rt-huge rt-grad rt-empty-title">' + emptyHeading + '</h2>' +
+          '<p class="rt-sub">' + emptySub + '</p>' +
           '<div class="rt-chips"><span class="rt-chip"><b>' + esc(dateLabel) + '</b></span><span class="rt-chip pink"><b>ROTD</b> ready when you are</span></div>' +
         '</div>'
       );
@@ -127,7 +130,7 @@
     out.push(
       '<div class="rotd-slide">' +
         '<div class="rt-cover-badge" aria-hidden="true">ROTD</div>' +
-        '<div class="rt-cover-name">' + esc(owner) + '\'s Rewind of the Day</div>' +
+        '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "Rewind of the Day \u00b7 Yesterday" : 'Rewind of the Day') + '</div>' +
         '<h1 class="rt-huge rt-grad">' + esc(weekday || 'Today') + ' in Music</h1>' +
         '<p class="rt-sub">' + esc(dateLabel) + '</p>' +
         '<div class="rt-chips">' +
@@ -256,7 +259,7 @@
         '<div class="rotd-slide">' +
           '<div class="rt-kicker">Today\'s Top 3</div>' +
           '<div class="rt-top3">' + rows + '</div>' +
-          '<div class="rt-outro-line">That\'s ' + esc(owner) + '\'s Rewind of the Day!</div>' +
+          '<div class="rt-outro-line">' + (d.isYesterday ? 'That was ' : 'That\'s ') + esc(owner) + '\'s Rewind of the Day!</div>' +
           '<div class="rt-outro-sub">See you tomorrow · Rose Rewind · ROTD</div>' +
         '</div>'
       );
@@ -309,8 +312,12 @@
       data.livePlays, data.offstreamPlays, data.pcPlays, data.phonePlays
     ]);
     if (sig === lastSig && !resetToFirst) return;
+    var changed = sig !== lastSig;
     lastSig = sig;
+    if (changed) current = 0;
     if (dateEl) dateEl.textContent = data.dateLabel || '';
+    var pillText = document.getElementById('rotd-pill-text');
+    if (pillText) pillText.textContent = data.isYesterday ? "Yesterday's Rewind" : 'Rewind of the Day';
     slides = buildSlides(data);
     stage.innerHTML = slides.join('');
     dotsEl.innerHTML = slides.map(function (_, i) {
@@ -336,6 +343,12 @@
     }
   }
 
+  async function fetchJson(url) {
+    var res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
   async function load() {
     if (DEMO) {
       data = buildDemoData();
@@ -344,10 +357,20 @@
       return;
     }
     try {
-      var res = await fetch(API + '?ts=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var json = await res.json();
-      data = json;
+      if (SNAPSHOT) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(DATE_PARAM)) {
+          var arch = await fetchJson('rotd-archive.json?ts=' + Date.now()).catch(function () { return null; });
+          var days = arch && Array.isArray(arch.days) ? arch.days : [];
+          var found = null;
+          for (var i = 0; i < days.length; i++) { if (days[i] && days[i].date === DATE_PARAM) { found = days[i]; break; } }
+          if (found) { data = found; render(false); return; }
+        }
+        data = await fetchJson(API + '?ts=' + Date.now());
+        render(false);
+        return;
+      }
+      var url = API + (API.indexOf('?') >= 0 ? '&' : '?') + (DATE_PARAM ? 'date=' + encodeURIComponent(DATE_PARAM) + '&' : '') + 'ts=' + Date.now();
+      data = await fetchJson(url);
       render(false);
     } catch (e) {
       if (!data) {

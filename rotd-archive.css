@@ -1,0 +1,148 @@
+/* Rose Rewind — Rewind of the Day (ROTD) archive page (uses rotd.css tokens + layout) */
+html.ra-html, body.ra-body {
+  height: auto;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ra-shell {
+  height: auto;
+  min-height: 100vh;
+  padding-bottom: clamp(22px, 3vw, 48px);
+}
+.ra-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(14px, 2vw, 26px);
+}
+.ra-top .rotd-brand { text-decoration: none; }
+.ra-heading { flex: 1 1 360px; min-width: 260px; }
+.ra-kicker {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cyan-soft);
+}
+.ra-kicker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+.ra-heading h1 {
+  margin: 6px 0 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(30px, 4.6vw, 58px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.035em;
+  color: #eef4ff;
+}
+.ra-heading p { margin: 0; color: var(--muted); font-size: clamp(13px, 1.2vw, 15px); font-weight: 600; line-height: 1.5; max-width: 620px; }
+.ra-back {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  background: rgba(8, 26, 60, 0.65);
+  color: var(--cyan-soft);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none;
+}
+.ra-back:hover { border-color: var(--cyan); color: #fff; background: rgba(30, 86, 184, 0.45); }
+
+.ra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: clamp(12px, 1.4vw, 18px);
+}
+.ra-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 20px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(125, 211, 252, 0.26);
+  background:
+    radial-gradient(360px 160px at 100% 0%, rgba(45, 127, 249, 0.16), transparent 70%),
+    linear-gradient(150deg, rgba(10, 32, 74, 0.88), rgba(5, 18, 44, 0.92));
+  box-shadow: 0 18px 44px rgba(2, 12, 34, 0.4);
+}
+.ra-card.yesterday { border-color: rgba(255, 92, 220, 0.44); }
+.ra-card.today { border-color: rgba(98, 236, 255, 0.52); box-shadow: 0 18px 44px rgba(2, 12, 34, 0.4), 0 0 30px rgba(37, 99, 235, 0.22); }
+.ra-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ra-tag {
+  display: inline-flex; align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  background: linear-gradient(135deg, rgba(30, 86, 184, 0.72), rgba(14, 165, 233, 0.36));
+  color: #f4f9ff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.ra-card.yesterday .ra-tag { border-color: rgba(255, 139, 212, 0.6); background: rgba(90, 22, 100, 0.6); color: #ffd1f4; }
+.ra-card.today .ra-tag { border-color: rgba(98, 236, 255, 0.7); color: #d9fbff; }
+.ra-date { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--muted); }
+.ra-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ra-stats > div {
+  padding: 10px 10px 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  background: rgba(6, 20, 52, 0.6);
+  text-align: center;
+  min-width: 0;
+}
+.ra-stats b { display: block; font-family: 'Montserrat', sans-serif; font-size: clamp(19px, 1.9vw, 26px); font-weight: 900; line-height: 1.05; color: var(--cyan-soft); letter-spacing: -0.02em; }
+.ra-stats > div:first-child b { color: var(--pink-soft); }
+.ra-stats span { display: block; margin-top: 2px; font-family: 'Montserrat', sans-serif; font-size: 8.5px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.ra-highlights { display: flex; flex-direction: column; gap: 6px; }
+.ra-hi {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 2px 9px;
+  align-items: baseline;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  background: rgba(6, 20, 52, 0.45);
+}
+.ra-hi .lbl { font-family: 'Montserrat', sans-serif; font-size: 8.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.ra-hi .val { font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ra-hi .sub { grid-column: 2; font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ra-watch {
+  margin-top: auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.72);
+  background: linear-gradient(135deg, #1e56b8, #2563eb 55%, #0ea5e9);
+  color: #f4f9ff;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.ra-watch:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 14px 32px rgba(37, 99, 235, 0.48); }
+
+.ra-empty {
+  padding: 34px 20px;
+  border-radius: 22px;
+  border: 1px dashed rgba(125, 211, 252, 0.35);
+  background: rgba(8, 24, 58, 0.55);
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px; font-weight: 600; line-height: 1.55;
+}
+.ra-empty b { display: block; margin-bottom: 5px; font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 900; color: var(--cyan-soft); }
+.ra-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(125, 211, 252, 0.18); color: var(--dim); font-size: 11.5px; font-weight: 600; }
+.ra-foot a { color: var(--cyan-soft); font-weight: 800; text-decoration: none; }
+.ra-foot a:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .ra-shell { padding: 14px 14px 30px; }
+  .ra-grid { grid-template-columns: 1fr; }
+  .ra-card { padding: 16px 15px 15px; }
+}

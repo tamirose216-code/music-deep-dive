@@ -1,5 +1,5 @@
 /* Tami's Rose Rewind - PWA service worker (offline app shell + fresh stats) */
-const CACHE_NAME = 'rose-rewind-v20';
+const CACHE_NAME = 'rose-rewind-v21';
 const APP_SHELL = [
   './',
   './index.html',
@@ -27,6 +27,9 @@ const APP_SHELL = [
   './rotd.html',
   './rotd.css',
   './rotd.js',
+  './rotd-archive.html',
+  './rotd-archive.css',
+  './rotd-archive.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
