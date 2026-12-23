@@ -233,9 +233,9 @@
         '<h2 id="rr-fact-title">Did you know?</h2>' +
         '<blockquote class="rr-fact-quote" id="rr-fact-text"></blockquote>' +
         '<div class="rr-fact-feature">' +
-          '<span class="rr-fact-feature-pill">Royalty Feature</span>' +
-          '<strong>Music Fact of the Day is a Royalty Feature of Rose Rewind.</strong>' +
-          '<p>Get your own stats page and a brand-new fact about your listening every day.</p>' +
+          '<span class="rr-fact-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#royal-rose"></use></svg> Royal Rose Feature</span>' +
+          '<strong>Music Fact of the Day is a Royal Rose Feature of Rose Rewind.</strong>' +
+          '<p>Rose Rewind is going to be for sale soon with free and Royal features - get your own private vs public stats page and a brand-new fact about your listening every day.</p>' +
         '</div>' +
         '<div class="rr-fact-actions">' +
           '<a class="rr-fact-btn primary" id="rr-fact-download" href="download.html">Go to the download page <span aria-hidden="true">&rarr;</span></a>' +

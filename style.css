@@ -1258,6 +1258,9 @@ body.rr-fact-lock { overflow: hidden !important; }
   background: color-mix(in srgb, var(--t-cyan) 7%, transparent);
 }
 .rr-fact-feature-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 3px 10px;
   border-radius: 999px;
   border: 1px solid rgba(255, 232, 168, 0.72);
@@ -1266,10 +1269,11 @@ body.rr-fact-lock { overflow: hidden !important; }
   font-family: 'Montserrat', sans-serif;
   font-size: 9px;
   font-weight: 900;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   box-shadow: 0 5px 14px rgba(255, 211, 92, 0.22);
 }
+.rr-fact-feature-pill svg { width: 11px; height: 11px; display: block; color: #b0176f; }
 .rr-fact-feature strong { font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 900; color: var(--t-cyan-soft); }
 .rr-fact-feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; font-weight: 600; }
 .rr-fact-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
@@ -1390,7 +1394,13 @@ body.rr-fact-lock { overflow: hidden !important; }
   white-space: nowrap;
   box-shadow: 0 6px 18px rgba(255, 211, 92, 0.24);
 }
-.royalty-flag svg { width: 12px; height: 12px; display: block; }
+.royalty-flag svg { width: 13px; height: 13px; display: block; color: #b0176f; }
+.sale-soon-pill {
+  color: #2a1708;
+  background: linear-gradient(135deg, #ffe8a8, #ffd35c 55%, #ff9de8);
+  border-color: rgba(255, 232, 168, 0.78);
+  box-shadow: 0 4px 14px rgba(255, 211, 92, 0.24);
+}
 .insights-title p { margin: 0; max-width: 560px; color: var(--muted); font-size: 13.5px; font-weight: 600; line-height: 1.5; }
 .insights-tabs {
   position: relative;
