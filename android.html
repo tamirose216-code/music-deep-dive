@@ -35,9 +35,20 @@
       </div>
       <div class="topbar-actions">
         <nav class="topnav" aria-label="Site links">
-          <a class="topnav-link" href="index.html">← Full Rose Rewind</a>
-          <a class="topnav-link" href="devices.html" title="Compare plays from PC and mobile">PC vs Mobile Stats</a>
-          <a class="topnav-link" href="listenbrainz.html" title="iPhone setup guide">Mobile Setup</a>
+          <div class="topnav-group">
+            <button type="button" class="topnav-link topnav-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-stats">Stats <span class="topnav-caret" aria-hidden="true"></span></button>
+            <div class="topnav-menu" id="topnav-stats" role="menu" hidden>
+              <a class="topnav-menu-item" role="menuitem" href="index.html">Full Rose Rewind</a>
+              <a class="topnav-menu-item" role="menuitem" href="devices.html">PC vs Mobile</a>
+            </div>
+          </div>
+          <div class="topnav-group">
+            <button type="button" class="topnav-link topnav-toggle is-current" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-setup">Phone Setup <span class="topnav-caret" aria-hidden="true"></span></button>
+            <div class="topnav-menu" id="topnav-setup" role="menu" hidden>
+              <a class="topnav-menu-item" role="menuitem" href="listenbrainz.html">iPhone Setup</a>
+              <a class="topnav-menu-item" role="menuitem" href="android.html" aria-current="page">Android Setup</a>
+            </div>
+          </div>
           <a class="topnav-link" href="spotify.html" title="Spotify Premium top tracks, artists and recently played">Spotify Premium</a>
           <button type="button" class="topnav-link" data-theme-open title="Change the site's colors and theme">Change Theme</button>
         </nav>
@@ -104,7 +115,7 @@
             <li>Paste your <b>User Token</b> and save (leave any “custom server URL” blank / on the default ListenBrainz server).</li>
             <li>Optional: in Pano's players/apps list, turn off video and podcast apps so only music counts.</li>
             <li>Play a song in Spotify, YouTube Music, Apple Music, etc. for at least <b>half the song</b> (or 4 minutes — whichever comes first).</li>
-            <li>Wait about 1 minute, then open <a href="index.html">Rose Rewind</a> → <b>All Plays</b> or <a href="devices.html">PC vs Mobile Stats</a>.</li>
+            <li>Wait about 1 minute, then open <a href="index.html">Rose Rewind</a> → <b>All Plays</b> or <a href="devices.html">PC vs Mobile</a>.</li>
           </ol>
           <p>You should see it show up with <b>From Android</b> / source <b>Android (ListenBrainz)</b>. Nothing needs changing on the PC — the ListenBrainz bridge is already running and sorts iPhone and Android plays automatically.</p>
           <p class="mini-note">Only new plays from now on count. Old Android listening history is not imported.</p>
@@ -131,7 +142,7 @@
 
     <div class="simple-foot">
       <div class="guide-callout cyan"><b>Good to know:</b> Android lets Pano read other apps' playback notifications, so it catches most plays (about 85–95%), not every single one. Spotify free and Premium both scrobble fine from the device.</div>
-      <div class="guide-callout"><b>Using an iPhone instead?</b> See the <a href="listenbrainz.html">Mobile Setup</a> guide — or set up both phones with the same ListenBrainz token.</div>
+      <div class="guide-callout"><b>Using an iPhone instead?</b> See the <a href="listenbrainz.html">iPhone Setup</a> guide — or set up both phones with the same ListenBrainz token.</div>
     </div>
 
     <footer class="guide-footer">

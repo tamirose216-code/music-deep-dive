@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Rose Rewind" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>Mobile Setup · Tami's Rose Rewind</title>
+  <title>iPhone Setup · Tami's Rose Rewind</title>
   <link rel="stylesheet" href="theme.css" />
   <script src="theme.js"></script>
   <style>html,body{margin:0;background:#070914;background:var(--t-bg,#070914);color:#c3a6ff;color:var(--t-text,#c3a6ff);color-scheme:dark}</style>
@@ -30,14 +30,25 @@
   <main class="wrap guide-wrap">
     <div class="topbar">
       <div class="eyebrow">
-        <span class="pill private-pill">MOBILE SETUP</span>
+        <span class="pill private-pill">IPHONE SETUP</span>
         <span class="pill local-pill">4 EASY STEPS</span>
       </div>
       <div class="topbar-actions">
         <nav class="topnav" aria-label="Site links">
-          <a class="topnav-link" href="index.html">← Full Rose Rewind</a>
-          <a class="topnav-link" href="devices.html" title="Compare plays from PC and mobile">PC vs Mobile Stats</a>
-          <a class="topnav-link" href="android.html" title="How to send Android music plays here">Android Setup</a>
+          <div class="topnav-group">
+            <button type="button" class="topnav-link topnav-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-stats">Stats <span class="topnav-caret" aria-hidden="true"></span></button>
+            <div class="topnav-menu" id="topnav-stats" role="menu" hidden>
+              <a class="topnav-menu-item" role="menuitem" href="index.html">Full Rose Rewind</a>
+              <a class="topnav-menu-item" role="menuitem" href="devices.html">PC vs Mobile</a>
+            </div>
+          </div>
+          <div class="topnav-group">
+            <button type="button" class="topnav-link topnav-toggle is-current" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-setup">Phone Setup <span class="topnav-caret" aria-hidden="true"></span></button>
+            <div class="topnav-menu" id="topnav-setup" role="menu" hidden>
+              <a class="topnav-menu-item" role="menuitem" href="listenbrainz.html" aria-current="page">iPhone Setup</a>
+              <a class="topnav-menu-item" role="menuitem" href="android.html">Android Setup</a>
+            </div>
+          </div>
           <a class="topnav-link" href="spotify.html" title="Spotify Premium top tracks, artists and recently played">Spotify Premium</a>
           <button type="button" class="topnav-link" data-theme-open title="Change the site's colors and theme">Change Theme</button>
         </nav>
@@ -45,7 +56,7 @@
       </div>
     </div>
     <header class="guide-hero">
-      <h1>Mobile <span class="grad">Setup</span></h1>
+      <h1>iPhone <span class="grad">Setup</span></h1>
       <p class="sub">Send your iPhone Apple Music plays here in 4 easy steps. We use a free service called ListenBrainz — no paid account needed.</p>
     </header>
 

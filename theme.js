@@ -510,3 +510,72 @@
     reset: resetTheme
   };
 })();
+
+/* ---------- Header nav drop-downs (Stats, Phone Setup) ---------- */
+(function () {
+  function initTopnav() {
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.topnav-group'));
+    if (!groups.length) return;
+
+    function closeGroup(group) {
+      if (!group) return;
+      var btn = group.querySelector('.topnav-toggle');
+      var menu = group.querySelector('.topnav-menu');
+      group.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (menu) menu.hidden = true;
+    }
+
+    function closeAll(except) {
+      groups.forEach(function (group) {
+        if (group !== except) closeGroup(group);
+      });
+    }
+
+    groups.forEach(function (group) {
+      var btn = group.querySelector('.topnav-toggle');
+      var menu = group.querySelector('.topnav-menu');
+      if (!btn || !menu) return;
+
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var willOpen = menu.hidden;
+        closeAll(group);
+        menu.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        group.classList.toggle('open', willOpen);
+      });
+
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowDown' && menu.hidden) {
+          ev.preventDefault();
+          btn.click();
+          var first = menu.querySelector('.topnav-menu-item');
+          if (first) first.focus();
+        }
+      });
+
+      menu.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          closeGroup(group);
+          btn.focus();
+        }
+      });
+    });
+
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('.topnav-group')) return;
+      closeAll();
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeAll();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTopnav);
+  } else {
+    initTopnav();
+  }
+})();

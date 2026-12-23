@@ -41,7 +41,7 @@
       </div>
       <div class="premium-alt hidden" id="premium-alt">
         <p><b>Then Spotify Premium stats won't work yet.</b> No worries — the regular Rose Rewind and PC vs Mobile stats still work without Spotify Premium.</p>
-        <p class="premium-note">Free workaround: scrobble Spotify Premium to ListenBrainz (free) so those plays count in the main Rose Rewind instead. See the <a href="listenbrainz.html">Mobile Setup</a> (iPhone) or <a href="android.html">Android Setup</a> (Android) page for how.</p>
+        <p class="premium-note">Free workaround: scrobble Spotify Premium to ListenBrainz (free) so those plays count in the main Rose Rewind instead. See the <a href="listenbrainz.html">iPhone Setup</a> or <a href="android.html">Android Setup</a> page for how.</p>
       </div>
       <div class="premium-actions" id="premium-actions-yes">
         <button type="button" class="spot-btn premium-yes" id="premium-yes">I have Spotify Premium — continue →</button>
@@ -63,10 +63,21 @@
       </div>
       <div class="topbar-actions">
         <nav class="topnav" aria-label="Site links">
-          <a class="topnav-link" href="./">← Full Rose Rewind</a>
-          <a class="topnav-link" href="devices.html" title="Compare plays from PC and mobile">PC vs Mobile Stats</a>
-          <a class="topnav-link" href="listenbrainz.html" title="How to send iPhone Apple Music plays here">Mobile Setup</a>
-          <a class="topnav-link" href="android.html" title="How to send Android music plays here">Android Setup</a>
+          <div class="topnav-group">
+            <button type="button" class="topnav-link topnav-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-stats">Stats <span class="topnav-caret" aria-hidden="true"></span></button>
+            <div class="topnav-menu" id="topnav-stats" role="menu" hidden>
+              <a class="topnav-menu-item" role="menuitem" href="index.html">Full Rose Rewind</a>
+              <a class="topnav-menu-item" role="menuitem" href="devices.html">PC vs Mobile</a>
+            </div>
+          </div>
+          <div class="topnav-group">
+            <button type="button" class="topnav-link topnav-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-setup">Phone Setup <span class="topnav-caret" aria-hidden="true"></span></button>
+            <div class="topnav-menu" id="topnav-setup" role="menu" hidden>
+              <a class="topnav-menu-item" role="menuitem" href="listenbrainz.html">iPhone Setup</a>
+              <a class="topnav-menu-item" role="menuitem" href="android.html">Android Setup</a>
+            </div>
+          </div>
+          <a class="topnav-link" href="spotify.html" title="Spotify Premium top tracks, artists and recently played" aria-current="page">Spotify Premium</a>
           <button type="button" class="topnav-link" data-theme-open title="Change the site's colors and theme">Change Theme</button>
         </nav>
         
