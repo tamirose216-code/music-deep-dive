@@ -36,7 +36,6 @@
   var paused = false;
   var data = null;
   var lastSig = '';
-  var triggerSeq = -1;
   var triggerPlaying = false;
   var triggerLoading = false;
   var triggerDelayTimer = 0;
@@ -465,6 +464,10 @@
     triggerPlaying = false;
     clearTimeout(timer);
     setIdle(true);
+    fetch('http://localhost:8780/api/rotd-finished', {
+      method: 'POST',
+      cache: 'no-store'
+    }).catch(function () {});
   }
 
   function onRotdTrigger() {
@@ -477,6 +480,7 @@
 
   async function startTriggeredPlayback() {
     if (!TRIGGER_MODE) return;
+    triggerDelayTimer = 0;
     triggerPlaying = true;
     triggerLoading = true;
     setIdle(false);
@@ -491,12 +495,10 @@
     if (triggerPollBusy) return;
     triggerPollBusy = true;
     try {
-      var res = await fetch('/rotd-trigger?ts=' + Date.now(), { cache: 'no-store' });
+      var res = await fetch('http://localhost:8780/api/alerts?after=999999999&ts=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
         var st = await res.json();
-        var seq = Number(st && st.seq) || 0;
-        if (triggerSeq < 0) { triggerSeq = seq; }
-        else if (seq > triggerSeq) { triggerSeq = seq; onRotdTrigger(); }
+        if (st && st.rotdActive && !triggerPlaying && !triggerDelayTimer) onRotdTrigger();
       }
     } catch (e) {
     } finally {
@@ -579,6 +581,7 @@
   }
 
   function setPaused(next) {
+    if (TRIGGER_MODE) return;
     paused = !!next;
     if (pauseBtn) pauseBtn.textContent = paused ? 'Play' : 'Pause';
     if (paused) {
