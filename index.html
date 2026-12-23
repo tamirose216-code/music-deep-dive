@@ -115,6 +115,11 @@
       <span class="mi-arrow" aria-hidden="true">&rarr;</span>
     </a>
 
+    <button type="button" class="music-arcade-invite" id="music-arcade-open" aria-haspopup="dialog" aria-controls="music-arcade-modal" hidden>
+      <span class="music-arcade-invite-left"><span class="music-arcade-icon" aria-hidden="true">✦</span><span><b>Music Arcade</b> &mdash; monthly music awards and a forgotten-song spin</span></span>
+      <span class="music-arcade-arrow" aria-hidden="true">&rarr;</span>
+    </button>
+
     <section class="scope-bar" aria-label="Which stats to show">
       <div class="scope-tabs" role="tablist" aria-label="Stats view">
         <button type="button" class="scope-tab active" id="tab-stream" data-mode="stream" role="tab" aria-selected="true">
@@ -463,6 +468,30 @@
         </div>
       </div>
     </section>
+
+    <div id="music-arcade-modal" class="music-arcade-modal" hidden role="dialog" aria-modal="true" aria-labelledby="music-arcade-title">
+      <div class="music-arcade-backdrop" data-music-arcade-close aria-hidden="true"></div>
+      <section class="music-arcade-dialog" role="document" tabindex="-1">
+        <button type="button" class="music-arcade-close" id="music-arcade-close" aria-label="Close Music Arcade">&times;</button>
+        <div class="music-arcade-kicker">Rose Rewind &middot; Just for fun</div>
+        <h2 id="music-arcade-title">Music Arcade</h2>
+        <div class="music-arcade-tabs" role="tablist" aria-label="Music Arcade games">
+          <button type="button" class="music-arcade-tab active" id="music-arcade-tab-awards" role="tab" aria-selected="true" aria-controls="music-arcade-panel-awards" tabindex="0">Monthly Awards</button>
+          <button type="button" class="music-arcade-tab" id="music-arcade-tab-gem" role="tab" aria-selected="false" aria-controls="music-arcade-panel-gem" tabindex="-1">Forgotten Gem</button>
+        </div>
+        <section class="music-arcade-panel" id="music-arcade-panel-awards" role="tabpanel" aria-labelledby="music-arcade-tab-awards" tabindex="0">
+          <div class="music-arcade-awards" id="music-arcade-awards-content" aria-live="polite" aria-atomic="true">
+            <div class="music-arcade-empty">Your awards are warming up.</div>
+          </div>
+        </section>
+        <section class="music-arcade-panel" id="music-arcade-panel-gem" role="tabpanel" aria-labelledby="music-arcade-tab-gem" tabindex="0" hidden>
+          <div class="music-arcade-gem" id="music-arcade-gem-content" aria-live="polite" aria-atomic="true">
+            <div class="music-arcade-empty">Spin to find a song from your listening history.</div>
+          </div>
+          <button type="button" class="music-arcade-spin" id="music-arcade-reroll">Find me a forgotten gem</button>
+        </section>
+      </section>
+    </div>
 
     <footer class="foot">
       <span id="footer-note">Public snapshot · updated from Tami's Rose Rewind</span>

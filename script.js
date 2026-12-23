@@ -1445,6 +1445,181 @@
     if (test1000) test1000.addEventListener('click', () => celebrateMilestone({ count: 1000, huge: true }));
   }
 
+  function initMusicArcade() {
+    const opener = $('music-arcade-open');
+    const modal = $('music-arcade-modal');
+    if (!opener || !modal || DEMO || SNAPSHOT) return;
+
+    const closeButton = $('music-arcade-close');
+    const awardsTab = $('music-arcade-tab-awards');
+    const gemTab = $('music-arcade-tab-gem');
+    const awardsPanel = $('music-arcade-panel-awards');
+    const gemPanel = $('music-arcade-panel-gem');
+    const awardsContent = $('music-arcade-awards-content');
+    const gemContent = $('music-arcade-gem-content');
+    const rerollButton = $('music-arcade-reroll');
+    const tabs = [
+      { button: awardsTab, panel: awardsPanel, name: 'awards' },
+      { button: gemTab, panel: gemPanel, name: 'gem' }
+    ];
+    let returnFocus = null;
+    let awardsLoading = false;
+    let awardsLoaded = false;
+    const pickedGems = new Set();
+
+    opener.hidden = false;
+
+    function selectTab(name, moveFocus) {
+      const selected = tabs.find((tab) => tab.name === name);
+      if (!selected) return;
+      tabs.forEach((tab) => {
+        const active = tab === selected;
+        tab.button.classList.toggle('active', active);
+        tab.button.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.button.tabIndex = active ? 0 : -1;
+        tab.panel.hidden = !active;
+      });
+      if (moveFocus) selected.button.focus();
+      if (name === 'awards') loadAwards();
+    }
+
+    function awardCard(label, value, detail) {
+      if (!value) return '';
+      return `<article class="music-arcade-award">
+        <div class="music-arcade-award-title">${esc(label)}</div>
+        <div class="music-arcade-award-value">${esc(value)}</div>
+        <div class="music-arcade-award-meta">${esc(detail)}</div>
+      </article>`;
+    }
+
+    function renderAwards(period) {
+      if (!period || Number(period.totalPlays) <= 0) {
+        awardsContent.innerHTML = '<div class="music-arcade-empty">No plays were tracked last month. Your awards are waiting for the next encore.</div>';
+        return;
+      }
+      const song = period.topSong || {};
+      const artist = period.topArtist || {};
+      const genre = period.topGenre || {};
+      const cards = [
+        awardCard('Loop Legend', song.title, `${song.artist || 'Unknown artist'} · ${fmtNum(song.plays)} plays`),
+        awardCard('Artist Takeover', artist.name, `${fmtNum(artist.plays)} plays`),
+        awardCard('Genre Era', genre.name, `${fmtNum(genre.plays)} plays`)
+      ].filter(Boolean);
+      awardsContent.innerHTML =
+        `<div class="music-arcade-period">${esc(period.label || 'LAST MONTH')}</div>` +
+        (cards.length ? cards.join('') : '<div class="music-arcade-empty">No awards to hand out yet.</div>');
+    }
+
+    async function loadAwards() {
+      if (awardsLoaded || awardsLoading) return;
+      awardsLoading = true;
+      awardsContent.innerHTML = '<div class="music-arcade-empty">Opening the envelope…</div>';
+      try {
+        const res = await fetch('/credits-stats?ts=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        renderAwards(data.lastMonth);
+        awardsLoaded = true;
+      } catch (e) {
+        awardsContent.textContent = 'Could not load the awards right now. Switch tabs and try again.';
+      } finally {
+        awardsLoading = false;
+      }
+    }
+
+    function songKey(song) {
+      return [song.title, song.artist, song.album].map((part) => String(part || '').trim().toLowerCase()).join('|');
+    }
+
+    function showForgottenGem() {
+      const songs = Array.isArray(latestData && latestData.songs)
+        ? latestData.songs.filter((song) => Number(song.plays) > 0)
+        : [];
+      if (!songs.length) {
+        gemContent.innerHTML = '<div class="music-arcade-empty">No tracked songs yet. Play some music first.</div>';
+        return;
+      }
+      const lessPlayed = songs.slice(25);
+      let candidates = (lessPlayed.length ? lessPlayed : songs).filter((song) => !pickedGems.has(songKey(song)));
+      if (!candidates.length) candidates = songs.filter((song) => !pickedGems.has(songKey(song)));
+      if (!candidates.length) {
+        gemContent.innerHTML = '<div class="music-arcade-empty">You found every gem this round. Close and reopen for another spin.</div>';
+        return;
+      }
+
+      const weights = candidates.map((song) => 1 / Math.max(1, Number(song.plays) || 1));
+      let roll = Math.random() * weights.reduce((sum, weight) => sum + weight, 0);
+      let chosen = candidates[candidates.length - 1];
+      for (let i = 0; i < candidates.length; i++) {
+        roll -= weights[i];
+        if (roll < 0) { chosen = candidates[i]; break; }
+      }
+      pickedGems.add(songKey(chosen));
+      gemContent.innerHTML = `<article class="music-arcade-gem-card">
+        ${artBox(chosen.artUrl)}
+        <div class="music-arcade-gem-info">
+          <div class="music-arcade-gem-title">${esc(chosen.title || 'Unknown title')}</div>
+          <div class="music-arcade-gem-artist">${esc(chosen.artist || 'Unknown artist')}</div>
+          <div class="music-arcade-gem-meta">${fmtNum(chosen.plays)} tracked play${Number(chosen.plays) === 1 ? '' : 's'} · ${esc(chosen.album || 'Album unknown')}</div>
+        </div>
+      </article>`;
+    }
+
+    function openModal() {
+      returnFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('music-arcade-lock');
+      awardsLoaded = false;
+      pickedGems.clear();
+      selectTab('awards', false);
+      awardsTab.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.classList.remove('music-arcade-lock');
+      pickedGems.clear();
+      if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
+    }
+
+    opener.addEventListener('click', openModal);
+    closeButton.addEventListener('click', closeModal);
+    modal.querySelector('[data-music-arcade-close]').addEventListener('click', closeModal);
+    rerollButton.addEventListener('click', showForgottenGem);
+    awardsTab.addEventListener('click', () => selectTab('awards', false));
+    gemTab.addEventListener('click', () => selectTab('gem', false));
+    modal.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+      if (event.target === awardsTab || event.target === gemTab) {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === 'Home' || event.key === 'End') {
+          event.preventDefault();
+          const next = event.key === 'Home' ? 'awards'
+            : (event.key === 'End' ? 'gem'
+              : (event.target === awardsTab ? 'gem' : 'awards'));
+          selectTab(next, true);
+        }
+      }
+      if (event.key === 'Tab') {
+        const focusable = Array.from(modal.querySelectorAll('button, [role="tabpanel"]'))
+          .filter((element) => !element.disabled && !element.closest('[hidden]'));
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) { event.preventDefault(); return; }
+        if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
   window.MusicStatsMilestones = {
     crossed: milestoneCrossed,
     celebrate: celebrateMilestone
@@ -1469,6 +1644,7 @@
   initDemoControls();
   initModeControls();
   initInsightTabs();
+  initMusicArcade();
   refresh();
   setInterval(refresh, SNAPSHOT ? 60000 : 4000);
 
