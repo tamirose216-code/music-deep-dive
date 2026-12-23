@@ -94,10 +94,10 @@
 
   function promoHtml() {
     return '<div class="rr-celebrate-promo">' +
-      '<span class="rr-celebrate-promo-kicker">Not a streamer? That\'s okay!</span>' +
-      '<strong>You can still have your own stats page.</strong>' +
-      '<span class="rr-celebrate-promo-text">Get your own Rose Rewind with private vs public stats — keep the full dashboard for you and share a public snapshot with friends.</span>' +
-      '<a class="rr-celebrate-promo-btn" data-rr-streamer-link href="#" target="_blank" rel="noopener">See your private vs public stats →</a>' +
+      '<span class="rr-celebrate-promo-kicker">Anyone can have one</span>' +
+      '<strong>Want your own Rose Rewind?</strong>' +
+      '<span class="rr-celebrate-promo-text">You don\'t have to be a streamer! Keep your own music stats private, and share a public page with friends if you want.</span>' +
+      '<a class="rr-celebrate-promo-btn" data-rr-streamer-link href="#" target="_blank" rel="noopener">Get your own Rose Rewind →</a>' +
       '</div>';
   }
 
@@ -150,13 +150,13 @@
           '<div class="rr-celebrate-actions">' +
             '<button type="button" class="rr-celebrate-btn primary streamer" id="rr-celebrate-streamer">' +
               '<span class="rr-celebrate-btn-main">Yes — I\'m a streamer</span>' +
-              '<span class="rr-celebrate-btn-sub">See your private vs public stats →</span>' +
+              '<span class="rr-celebrate-btn-sub">Get your own Rose Rewind →</span>' +
             '</button>' +
             '<button type="button" class="rr-celebrate-btn" id="rr-celebrate-off">No — turn fireworks off</button>' +
             '<button type="button" class="rr-celebrate-btn party" id="rr-celebrate-party">I\'m not a streamer but I want to celebrate!</button>' +
           '</div>' +
-          '<p class="rr-celebrate-note">Not a streamer? You can still get your own Rose Rewind page. ' +
-            '<a class="rr-celebrate-promo-link" data-rr-streamer-link href="#" target="_blank" rel="noopener">See your private vs public stats →</a>' +
+          '<p class="rr-celebrate-note">Streamer or not, you can get your own Rose Rewind. ' +
+            '<a class="rr-celebrate-promo-link" data-rr-streamer-link href="#" target="_blank" rel="noopener">Get your own →</a>' +
           '</p>' +
         '</div>' +
         '<div class="rr-celebrate-step" id="rr-celebrate-step2" hidden>' +
