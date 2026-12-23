@@ -68,7 +68,7 @@
     </div>
     <header class="hero">
       <div class="hero-left">
-        <h1><a class="hero-twitch-link" href="https://www.twitch.tv/tamirosetalks" target="_blank" rel="noopener" title="TamiRoseTalks on Twitch">TamiRoseTalks <span class="grad">Rewind</span></a></h1>
+        <h1><a class="hero-twitch-link" href="https://www.twitch.tv/tamirosetalks" target="_blank" rel="noopener" title="TamiRoseTalks on Twitch"><span class="title-tami">Tami</span><span class="title-rose">Rose</span><span class="title-talks">Talks</span> <span class="grad">Rewind</span></a></h1>
         <p class="sub">Personal Apple Music listening stats — actually yours, not Apple's. <span id="tracking-since" class="since"></span></p>
         <div class="faves" id="faves"></div>
       </div>
@@ -242,6 +242,178 @@
         </div>
         <div id="recent-plays" class="timeline"><div class="empty-line">Your listening history will appear here.</div></div>
       </article>
+    </section>
+
+    <section class="insights" id="insights" aria-label="More listening stats">
+      <div class="insights-head">
+        <div class="insights-title">
+          <span class="eyebrow"><span class="insights-kicker-dot" aria-hidden="true"></span> More to explore</span>
+          <h2>Deep Stats <span class="grad">Vault</span></h2>
+          <p>Extra charts, listening habits, personal records and trends from your music.</p>
+        </div>
+        <div class="insights-tabs" role="tablist" aria-label="More stats views">
+          <button type="button" class="insights-tab active" id="insights-tab-deep" data-insights-tab="deep" role="tab" aria-selected="true" aria-controls="insights-deep">Deep Stats</button>
+          <button type="button" class="insights-tab" id="insights-tab-habits" data-insights-tab="habits" role="tab" aria-selected="false" aria-controls="insights-habits">Habits</button>
+          <button type="button" class="insights-tab" id="insights-tab-records" data-insights-tab="records" role="tab" aria-selected="false" aria-controls="insights-records">Records</button>
+          <button type="button" class="insights-tab" id="insights-tab-trends" data-insights-tab="trends" role="tab" aria-selected="false" aria-controls="insights-trends">Trends</button>
+        </div>
+      </div>
+
+      <div class="insights-panel active" id="insights-deep" data-insights-panel="deep" role="tabpanel" aria-labelledby="insights-tab-deep">
+        <div class="insights-grid">
+          <article class="card insight-card persona-card">
+            <div class="insight-card-top">
+              <div>
+                <div class="spot-kicker">Listening personality</div>
+                <h3 class="insight-big" id="insight-archetype">-</h3>
+              </div>
+              <span class="insight-pill" id="insight-archetype-pill">Your music DNA</span>
+            </div>
+            <p class="insight-copy" id="insight-persona-copy">Play some music to see your listening personality.</p>
+            <div class="persona-meters" id="insight-persona-meters"></div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>By the Numbers</h2>
+              <span class="card-hint">the little details</span>
+            </div>
+            <div class="mini-stat-grid" id="insight-numbers"></div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Song Length Mix</h2>
+              <span class="card-hint" id="insight-lengths-hint">short vs long</span>
+            </div>
+            <div class="insight-bars" id="insight-lengths"></div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Genre Deep Dive</h2>
+              <span class="card-hint">plays, time &amp; artists</span>
+            </div>
+            <div class="insight-bars" id="insight-deep-genres"></div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Artist Depth</h2>
+              <span class="card-hint">how deep your rotation goes</span>
+            </div>
+            <div class="tier-grid" id="insight-artist-depth"></div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Device Mix</h2>
+              <span class="card-hint">all-time sources</span>
+            </div>
+            <div class="insight-bars" id="insight-source-mix"></div>
+            <p class="insight-foot" id="insight-source-note"></p>
+          </article>
+        </div>
+      </div>
+
+      <div class="insights-panel" id="insights-habits" data-insights-panel="habits" role="tabpanel" aria-labelledby="insights-tab-habits" hidden>
+        <div class="insights-grid">
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Time of Day</h2>
+              <span class="card-hint">morning to late night</span>
+            </div>
+            <div class="insight-bars" id="insight-timeofday"></div>
+            <p class="insight-foot" id="insight-timeofday-note"></p>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Weekday vs Weekend</h2>
+              <span class="card-hint">when your week grooves</span>
+            </div>
+            <div class="split-stat" id="insight-week-split"></div>
+            <div class="insight-bars" id="insight-week-top"></div>
+          </article>
+
+          <article class="card insight-card insight-card-wide">
+            <div class="card-head">
+              <h2>Listening Clock</h2>
+              <span class="card-hint">your 24-hour rhythm</span>
+            </div>
+            <div class="clock-strip" id="insight-clock"></div>
+            <div class="clock-labels" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>
+            <div class="top-hours" id="insight-top-hours"></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="insights-panel" id="insights-records" data-insights-panel="records" role="tabpanel" aria-labelledby="insights-tab-records" hidden>
+        <div class="insights-grid">
+          <article class="card insight-card insight-card-wide">
+            <div class="card-head">
+              <h2>Personal Records</h2>
+              <span class="card-hint">your listening hall of fame</span>
+            </div>
+            <div class="records-grid" id="insight-records-grid"></div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Streaks &amp; Consistency</h2>
+              <span class="card-hint">last 30 days</span>
+            </div>
+            <div class="mini-stat-grid" id="insight-streaks"></div>
+            <div class="streak-meter" id="insight-streak-meter"></div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Milestone Progress</h2>
+              <span class="card-hint">fireworks ahead</span>
+            </div>
+            <div class="milestone-list" id="insight-milestones"></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="insights-panel" id="insights-trends" data-insights-panel="trends" role="tabpanel" aria-labelledby="insights-tab-trends" hidden>
+        <div class="insights-grid">
+          <article class="card insight-card insight-card-wide">
+            <div class="card-head">
+              <h2>30-Day Listening Trend</h2>
+              <span class="card-hint" id="insight-trend-hint">plays per day</span>
+            </div>
+            <div class="trend-chart" id="insight-trend-chart"></div>
+            <div class="mini-stat-grid trend-summary" id="insight-trend-summary"></div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Momentum</h2>
+              <span class="card-hint">last 7 vs previous 7 days</span>
+            </div>
+            <div class="momentum-hero" id="insight-momentum"></div>
+            <div class="mini-stat-grid" id="insight-momentum-tiles"></div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="card-head">
+              <h2>Week by Week</h2>
+              <span class="card-hint">last 4 weeks</span>
+            </div>
+            <div class="insight-bars" id="insight-weeks"></div>
+          </article>
+
+          <article class="card insight-card insight-card-wide">
+            <div class="card-head">
+              <h2>Best Listening Days</h2>
+              <span class="card-hint">top 5 in the last 30 days</span>
+            </div>
+            <div class="top-days" id="insight-top-days"></div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <footer class="foot">

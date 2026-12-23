@@ -152,7 +152,7 @@
   }
 
   function renderTopArtists(s) {
-    const list = (s.artists || []).slice(0, 10);
+    const list = (s.artists || []).slice(0, 15);
     const el = $('top-artists');
     if (!list.length) {
       el.innerHTML = '<div class="empty-line">Play some music to see your top artists.</div>';
@@ -249,7 +249,7 @@
   }
 
   function renderSongs(s) {
-    const list = (s.songs || []).slice(0, 15);
+    const list = (s.songs || []).slice(0, 25);
     const el = $('top-songs');
     if (!list.length) {
       el.innerHTML = '<div class="empty-line">No songs yet — go play something good.</div>';
@@ -305,7 +305,7 @@
   }
 
   function renderAlbums(s) {
-    const list = (s.albums || []).slice(0, 8);
+    const list = (s.albums || []).slice(0, 12);
     const el = $('top-albums');
     if (!list.length) {
       el.innerHTML = '<div class="empty-line">Albums you play will collect here.</div>';
@@ -366,6 +366,630 @@
       $('now-genre').textContent = '';
       $('now-more').innerHTML = '';
     }
+  }
+
+  // ---------- Deep Stats Vault (tabs: Deep Stats / Habits / Records / Trends) ----------
+  let activeInsightsTab = 'deep';
+
+  function sumNums(list) {
+    return (Array.isArray(list) ? list : []).reduce((sum, v) => sum + (Number(v) || 0), 0);
+  }
+  function pctOf(part, total) {
+    return total > 0 ? ((Number(part) || 0) / total) * 100 : 0;
+  }
+  function clampPct(n) {
+    return Math.max(0, Math.min(100, Number(n) || 0));
+  }
+  function pctText(n) {
+    return `${(Number(n) || 0).toFixed(1)}%`;
+  }
+  function miniStat(label, value, sub) {
+    return `<div class="mini-stat">
+      <div class="mini-stat-label">${esc(label)}</div>
+      <div class="mini-stat-value">${esc(value)}</div>
+      <div class="mini-stat-sub">${sub || ''}</div>
+    </div>`;
+  }
+  function insightBars(items, opts) {
+    opts = opts || {};
+    if (!items || !items.length) return `<div class="empty-line">${esc(opts.empty || 'Play some music to see this.')}</div>`;
+    const max = Math.max(1, ...items.map((it) => Number(it.value) || 0));
+    return items.map((it, i) => {
+      const raw = it.pct != null ? Number(it.pct) : ((Number(it.value) || 0) / max) * 100;
+      const width = clampPct(raw);
+      const color = it.color || PALETTE[i % PALETTE.length];
+      return `<div class="insight-bar-row">
+        <div class="insight-bar-top">
+          <span class="insight-bar-name">${esc(it.label)}</span>
+          <span class="insight-bar-val">${it.right || ''}</span>
+        </div>
+        <div class="insight-bar-track"><div class="insight-bar-fill" style="width:${Math.max(width, (Number(it.value) || 0) > 0 ? 3 : 0)}%;background:linear-gradient(90deg, ${color}, color-mix(in srgb, ${color} 60%, var(--t-cyan-soft)))"></div></div>
+        ${it.sub ? `<div class="insight-bar-sub">${it.sub}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+  function getDaily(s) {
+    return (Array.isArray(s && s.daily) ? s.daily : []).filter((d) => d && (d.date || d.label));
+  }
+  function dayTitle(d) {
+    if (!d) return '';
+    return d.label || fmtDate(d.date) || d.date || '';
+  }
+  function hourSegments(hourly) {
+    const arr = Array.isArray(hourly) && hourly.length === 24 ? hourly.map((v) => Number(v) || 0) : new Array(24).fill(0);
+    const range = (a, b) => { let sum = 0; for (let h = a; h <= b; h++) sum += arr[h] || 0; return sum; };
+    const late = range(22, 23) + range(0, 4);
+    const morning = range(5, 11);
+    const afternoon = range(12, 16);
+    const evening = range(17, 21);
+    return { arr, late, morning, afternoon, evening, total: late + morning + afternoon + evening };
+  }
+
+  function renderPersona(s) {
+    const total = Number(s.totalPlays) || 0;
+    const archetypeEl = $('insight-archetype');
+    const pillEl = $('insight-archetype-pill');
+    const copyEl = $('insight-persona-copy');
+    const metersEl = $('insight-persona-meters');
+    if (!archetypeEl) return;
+    if (total <= 0) {
+      archetypeEl.textContent = 'Waiting for your first play';
+      if (pillEl) pillEl.textContent = 'Your music DNA';
+      if (copyEl) copyEl.textContent = 'Play some music and your listening personality will appear here.';
+      if (metersEl) metersEl.innerHTML = '';
+      return;
+    }
+    const genres = Array.isArray(s.genres) ? s.genres : [];
+    const artists = Array.isArray(s.artists) ? s.artists : [];
+    const topArtist = s.topArtist;
+    const topGenre = s.topGenre;
+    const uniqueSongs = Number(s.uniqueSongs) || 0;
+    const uniqueArtists = Number(s.uniqueArtists) || 0;
+    const repeats = Math.max(0, total - uniqueSongs);
+    const repeatRate = pctOf(repeats, total);
+    const seg = hourSegments(s.hourly);
+    const segTotal = seg.total || total;
+    const nightShare = pctOf(seg.late, segTotal);
+    const morningShare = pctOf(seg.morning, segTotal);
+    const eveningShare = pctOf(seg.evening, segTotal);
+    const topArtistShare = topArtist ? pctOf(topArtist.plays, total) : 0;
+    const topGenreShare = topGenre ? pctOf(topGenre.plays, total) : 0;
+    const artistsPer100 = pctOf(uniqueArtists, total);
+
+    const timeLabel = nightShare >= 30 ? 'Night Owl'
+      : morningShare >= 30 ? 'Early Bird'
+      : eveningShare >= 32 ? 'Evening Listener'
+      : afternoonShare(s.hourly) >= 32 ? 'Afternoon Groover'
+      : 'All-Day Listener';
+    const tasteLabel = genres.length >= 8 ? 'Genre Explorer'
+      : genres.length >= 4 ? 'Taste Adventurer'
+      : 'Genre Loyalist';
+    const habitLabel = repeatRate >= 25 ? 'Comfort Listener'
+      : artistsPer100 >= 40 ? 'Discovery Seeker'
+      : 'Balanced Listener';
+
+    archetypeEl.textContent = `${timeLabel} · ${tasteLabel}`;
+    if (pillEl) pillEl.textContent = habitLabel;
+    if (copyEl) {
+      copyEl.textContent = `You listen most like a ${timeLabel.toLowerCase()} with ${genres.length} genre${genres.length === 1 ? '' : 's'} in rotation` +
+        (topGenre ? ` (${topGenre.name} leads at ${topGenreShare.toFixed(1)}%)` : '') +
+        `. ${repeatRate.toFixed(1)}% of plays are repeats, so you're a ${habitLabel.toLowerCase()}.`;
+    }
+    if (metersEl) {
+      const meters = [
+        { label: 'Top artist focus', value: topArtistShare, right: pctText(topArtistShare), sub: topArtist ? `${esc(topArtist.name)} leads your rotation` : '' },
+        { label: 'Repeat rate', value: repeatRate, right: pctText(repeatRate), sub: `${fmtNum(repeats)} repeat play${repeats === 1 ? '' : 's'}` },
+        { label: 'Night-owl share', value: nightShare, right: pctText(nightShare), sub: '10 PM - 5 AM listening' },
+        { label: 'Artist variety', value: clampPct(artistsPer100), right: `${fmtNum(uniqueArtists)} artists`, sub: `${artistsPer100.toFixed(1)} artists per 100 plays` },
+        { label: 'Genre spread', value: clampPct((genres.length / 12) * 100), right: `${genres.length} genre${genres.length === 1 ? '' : 's'}`, sub: topGenre ? `${esc(topGenre.name)} is ${topGenreShare.toFixed(1)}% of plays` : 'Genres come from the Apple Music catalog' }
+      ];
+      metersEl.innerHTML = meters.map((m, i) => {
+        const width = clampPct(m.value);
+        const color = PALETTE[(i + 1) % PALETTE.length];
+        return `<div class="persona-meter">
+          <div class="persona-meter-top"><span>${esc(m.label)}</span><b>${esc(m.right)}</b></div>
+          <div class="persona-meter-track"><div class="persona-meter-fill" style="width:${Math.max(width, 3)}%;background:linear-gradient(90deg, ${color}, var(--t-pink-soft))"></div></div>
+          ${m.sub ? `<div class="persona-meter-sub">${m.sub}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+  }
+  function afternoonShare(hourly) {
+    const seg = hourSegments(hourly);
+    return pctOf(seg.afternoon, seg.total || 1);
+  }
+
+  function renderNumbers(s) {
+    const el = $('insight-numbers');
+    if (!el) return;
+    const total = Number(s.totalPlays) || 0;
+    if (total <= 0) { el.innerHTML = '<div class="empty-line">Your listening numbers will fill in after your first play.</div>'; return; }
+    const activeDays = Math.max(1, Number(s.activeDays) || 1);
+    const uniqueSongs = Number(s.uniqueSongs) || 0;
+    const uniqueArtists = Number(s.uniqueArtists) || 0;
+    const uniqueAlbums = Number(s.uniqueAlbums) || 0;
+    const repeats = Math.max(0, total - uniqueSongs);
+    const artists = Array.isArray(s.artists) ? s.artists : [];
+    const top10Plays = artists.slice(0, 10).reduce((sum, a) => sum + (Number(a.plays) || 0), 0);
+    const genres = Array.isArray(s.genres) ? s.genres : [];
+    const tiles = [
+      miniStat('Avg song length', total > 0 ? fmtShortTime((Number(s.totalSeconds) || 0) / total) : '-', 'per play'),
+      miniStat('Plays per active day', (total / activeDays).toFixed(1), `${fmtNum(activeDays)} active day${activeDays === 1 ? '' : 's'}`),
+      miniStat('Time per active day', fmtShortTime((Number(s.totalSeconds) || 0) / activeDays), 'with music'),
+      miniStat('Repeat plays', fmtNum(repeats), `${pctText(pctOf(repeats, total))} of plays`),
+      miniStat('Songs per artist', uniqueArtists > 0 ? (uniqueSongs / uniqueArtists).toFixed(1) : '-', `${fmtNum(uniqueArtists)} artist${uniqueArtists === 1 ? '' : 's'}`),
+      miniStat('Top 10 artists', pctText(pctOf(top10Plays, total)), 'of all plays'),
+      miniStat('Genres explored', fmtNum(genres.length), genres[0] ? `${esc(genres[0].name)} leads` : 'no genre data yet'),
+      miniStat('Unique albums', fmtNum(uniqueAlbums), `${fmtNum(uniqueSongs)} unique tracks`)
+    ];
+    el.innerHTML = tiles.join('');
+  }
+
+  function renderSongLengths(s) {
+    const el = $('insight-lengths');
+    const hint = $('insight-lengths-hint');
+    if (!el) return;
+    const songs = Array.isArray(s.songs) ? s.songs : [];
+    const buckets = [
+      { label: 'Under 2:00', min: 0, max: 120, color: '#4fffd0' },
+      { label: '2:00 - 3:00', min: 120, max: 180, color: '#62ecff' },
+      { label: '3:00 - 4:00', min: 180, max: 240, color: '#9d7bff' },
+      { label: '4:00 - 5:00', min: 240, max: 300, color: '#ff8bd4' },
+      { label: '5:00 and up', min: 300, max: Infinity, color: '#ff4fc4' }
+    ].map((b) => ({ ...b, plays: 0, tracks: 0 }));
+    let knownPlays = 0;
+    songs.forEach((song) => {
+      const dur = Number(song.durationSec) || 0;
+      const plays = Number(song.plays) || 0;
+      if (dur <= 0 || plays <= 0) return;
+      const b = buckets.find((x) => dur >= x.min && dur < x.max);
+      if (!b) return;
+      b.plays += plays;
+      b.tracks += 1;
+      knownPlays += plays;
+    });
+    if (knownPlays <= 0) {
+      el.innerHTML = '<div class="empty-line">Song lengths will appear after Apple Music metadata is filled in.</div>';
+      if (hint) hint.textContent = 'short vs long';
+      return;
+    }
+    if (hint) hint.textContent = `${fmtNum(knownPlays)} plays with track length`;
+    el.innerHTML = insightBars(buckets.map((b) => ({
+      label: b.label,
+      value: b.plays,
+      pct: pctOf(b.plays, knownPlays),
+      color: b.color,
+      right: `<b>${fmtNum(b.plays)}</b> plays · ${pctText(pctOf(b.plays, knownPlays))}`,
+      sub: `${fmtNum(b.tracks)} track${b.tracks === 1 ? '' : 's'} in this range`
+    })), { empty: 'Song lengths will appear after Apple Music metadata is filled in.' });
+  }
+
+  function renderDeepGenres(s) {
+    const el = $('insight-deep-genres');
+    if (!el) return;
+    const genres = (Array.isArray(s.genres) ? s.genres : []).slice(0, 8);
+    const total = Number(s.totalPlays) || 0;
+    if (!genres.length) { el.innerHTML = '<div class="empty-line">Genre details will appear after your first plays.</div>'; return; }
+    el.innerHTML = insightBars(genres.map((g, i) => ({
+      label: g.name || 'Unknown',
+      value: Number(g.plays) || 0,
+      color: PALETTE[i % PALETTE.length],
+      right: `<b>${fmtNum(g.plays)}</b> plays · ${fmtShortTime(g.seconds)}`,
+      sub: `${pctText(pctOf(g.plays, total))} of plays · ${fmtNum(g.artists)} artist${Number(g.artists) === 1 ? '' : 's'}`
+    })), { empty: 'Genre details will appear after your first plays.' });
+  }
+
+  function renderArtistDepth(s) {
+    const el = $('insight-artist-depth');
+    if (!el) return;
+    const artists = Array.isArray(s.artists) ? s.artists : [];
+    if (!artists.length) { el.innerHTML = '<div class="empty-line">Artist depth will build as you listen.</div>'; return; }
+    const tiers = [
+      { label: 'Superfans', range: '10+ plays', color: '#ff4fc4', count: 0 },
+      { label: 'Regulars', range: '5 - 9 plays', color: '#9d7bff', count: 0 },
+      { label: 'Rotations', range: '2 - 4 plays', color: '#62ecff', count: 0 },
+      { label: 'One-play wonders', range: '1 play', color: '#4fffd0', count: 0 }
+    ];
+    artists.forEach((a) => {
+      const p = Number(a.plays) || 0;
+      if (p >= 10) tiers[0].count += 1;
+      else if (p >= 5) tiers[1].count += 1;
+      else if (p >= 2) tiers[2].count += 1;
+      else if (p === 1) tiers[3].count += 1;
+    });
+    const totalArtists = artists.length;
+    const maxCount = Math.max(1, ...tiers.map((t) => t.count));
+    el.innerHTML = tiers.map((t) => {
+      const share = pctOf(t.count, totalArtists);
+      const width = clampPct((t.count / maxCount) * 100);
+      return `<div class="tier-card">
+        <div class="tier-top"><span class="tier-dot" style="background:${t.color};box-shadow:0 0 10px ${t.color}"></span><strong>${fmtNum(t.count)}</strong><span class="tier-of">of ${fmtNum(totalArtists)}</span></div>
+        <div class="tier-label">${esc(t.label)}</div>
+        <div class="tier-range">${esc(t.range)} · ${pctText(share)}</div>
+        <div class="tier-track"><div class="tier-fill" style="width:${Math.max(width, t.count > 0 ? 4 : 0)}%;background:linear-gradient(90deg, ${t.color}, var(--t-cyan-soft))"></div></div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderSourceMix(data) {
+    const el = $('insight-source-mix');
+    const note = $('insight-source-note');
+    if (!el) return;
+    const sources = (data && data.sources) || {};
+    const rows = [
+      { key: 'pc', label: 'PC', color: '#62ecff' },
+      { key: 'iphone', label: 'iPhone', color: '#ff4fc4' },
+      { key: 'android', label: 'Android', color: '#4fffd0' }
+    ].map((r) => {
+      const src = sources[r.key] || {};
+      return { ...r, plays: Number(src.plays) || 0, seconds: Number(src.seconds) || 0 };
+    });
+    const total = rows.reduce((sum, r) => sum + r.plays, 0);
+    if (total <= 0) {
+      el.innerHTML = '<div class="empty-line">Device stats will show up after your first tracked plays.</div>';
+      if (note) note.textContent = 'Connect a phone with ListenBrainz to add mobile plays.';
+      return;
+    }
+    el.innerHTML = insightBars(rows.map((r) => ({
+      label: r.label,
+      value: r.plays,
+      pct: pctOf(r.plays, total),
+      color: r.color,
+      right: `<b>${fmtNum(r.plays)}</b> plays · ${fmtShortTime(r.seconds)}`,
+      sub: `${pctText(pctOf(r.plays, total))} of tracked plays`
+    })));
+    if (note) {
+      const phone = rows[1].plays + rows[2].plays;
+      note.textContent = phone > 0
+        ? `${fmtNum(phone)} phone play${phone === 1 ? '' : 's'} synced through ListenBrainz.`
+        : 'PC-only so far - connect a phone with ListenBrainz to add mobile plays.';
+    }
+  }
+
+  function renderHabits(s, data) {
+    const total = Number(s.totalPlays) || 0;
+    const hourly = Array.isArray(s.hourly) && s.hourly.length === 24 ? s.hourly.map((v) => Number(v) || 0) : new Array(24).fill(0);
+    const seg = hourSegments(hourly);
+    const segTotal = seg.total || total;
+
+    const todEl = $('insight-timeofday');
+    const todNote = $('insight-timeofday-note');
+    if (todEl) {
+      if (segTotal <= 0) {
+        todEl.innerHTML = '<div class="empty-line">Your time-of-day pattern will appear after a few plays.</div>';
+        if (todNote) todNote.textContent = '';
+      } else {
+        const rows = [
+          { label: 'Morning', range: '5 AM - 11 AM', value: seg.morning, color: '#4fffd0' },
+          { label: 'Afternoon', range: '12 PM - 4 PM', value: seg.afternoon, color: '#62ecff' },
+          { label: 'Evening', range: '5 PM - 9 PM', value: seg.evening, color: '#9d7bff' },
+          { label: 'Late Night', range: '10 PM - 4 AM', value: seg.late, color: '#ff4fc4' }
+        ];
+        todEl.innerHTML = insightBars(rows.map((r) => ({
+          label: r.label,
+          value: r.value,
+          pct: pctOf(r.value, segTotal),
+          color: r.color,
+          right: `<b>${fmtNum(r.value)}</b> plays · ${pctText(pctOf(r.value, segTotal))}`,
+          sub: r.range
+        })));
+        if (todNote) {
+          const peak = Number(s.busiestHour);
+          todNote.textContent = peak >= 0 && Number(s.busiestHourPlays) > 0
+            ? `Peak hour: ${fmtHour(peak)} with ${fmtNum(s.busiestHourPlays)} plays (${pctText(pctOf(s.busiestHourPlays, total))} of all plays).`
+            : '';
+        }
+      }
+    }
+
+    const weekday = Array.isArray(s.weekday) && s.weekday.length === 7 ? s.weekday.map((v) => Number(v) || 0) : new Array(7).fill(0);
+    const workday = weekday.slice(0, 5).reduce((a, b) => a + b, 0);
+    const weekend = weekday[5] + weekday[6];
+    const weekTotal = workday + weekend;
+    const splitEl = $('insight-week-split');
+    const weekTopEl = $('insight-week-top');
+    if (splitEl) {
+      if (weekTotal <= 0) {
+        splitEl.innerHTML = '<div class="empty-line">Your weekday vs weekend split will show up here.</div>';
+      } else {
+        const workPct = pctOf(workday, weekTotal);
+        const weekendPct = pctOf(weekend, weekTotal);
+        splitEl.innerHTML = `<div class="split-head">
+            <div><span>Workday</span><strong>${pctText(workPct)}</strong><small>${fmtNum(workday)} plays · Mon-Fri</small></div>
+            <div class="right"><span>Weekend</span><strong>${pctText(weekendPct)}</strong><small>${fmtNum(weekend)} plays · Sat-Sun</small></div>
+          </div>
+          <div class="split-track" aria-label="Workday ${pctText(workPct)}, weekend ${pctText(weekendPct)}">
+            <div class="split-fill work" style="width:${workPct}%"></div>
+            <div class="split-fill weekend" style="width:${weekendPct}%"></div>
+          </div>
+          <div class="split-note">${weekend > workday ? 'Weekends are your music headquarters.' : workday > weekend ? 'Most of your listening happens Monday through Friday.' : 'You split your listening evenly across the week.'}</div>`;
+      }
+    }
+    if (weekTopEl) {
+      if (weekTotal <= 0) {
+        weekTopEl.innerHTML = '';
+      } else {
+        const days = weekday.map((plays, i) => ({ label: WEEKDAYS_LONG[i], value: plays, color: PALETTE[(i + 2) % PALETTE.length] }))
+          .filter((d) => d.value > 0)
+          .sort((a, b) => b.value - a.value)
+          .slice(0, 3);
+        weekTopEl.innerHTML = insightBars(days.map((d) => ({
+          label: d.label,
+          value: d.value,
+          color: d.color,
+          right: `<b>${fmtNum(d.value)}</b> plays · ${pctText(pctOf(d.value, weekTotal))}`,
+          sub: d.label === WEEKDAYS_LONG[Number(s.busiestWeekday)] ? 'Your #1 music day' : ''
+        })));
+      }
+    }
+
+    const clockEl = $('insight-clock');
+    const topHoursEl = $('insight-top-hours');
+    if (clockEl) {
+      const maxHour = Math.max(1, ...hourly);
+      const peak = Number(s.busiestHour);
+      clockEl.innerHTML = hourly.map((v, h) => {
+        const ratio = maxHour > 0 ? v / maxHour : 0;
+        const cls = 'clock-cell' + (h === peak && v > 0 ? ' is-peak' : '') + (v === 0 ? ' is-zero' : '');
+        return `<span class="${cls}" title="${fmtHour(h)} - ${fmtNum(v)} play${v === 1 ? '' : 's'}"><i style="--heat:${ratio.toFixed(2)}"></i></span>`;
+      }).join('');
+    }
+    if (topHoursEl) {
+      const top = hourly.map((v, h) => ({ h, v })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 4);
+      if (!top.length) {
+        topHoursEl.innerHTML = '<div class="empty-line">Your top listening hours will show up here.</div>';
+      } else {
+        topHoursEl.innerHTML = top.map((x, i) => `<span class="top-hour-chip"><b>#${i + 1}</b> ${fmtHour(x.h)} <em>${fmtNum(x.v)} plays</em></span>`).join('');
+      }
+    }
+  }
+
+  function renderRecords(s, data) {
+    const total = Number(s.totalPlays) || 0;
+    const daily = getDaily(s);
+    const maxDay = daily.reduce((best, d) => (!best || (Number(d.plays) || 0) > (Number(best.plays) || 0) ? d : best), null);
+    const maxSecDay = daily.reduce((best, d) => (!best || (Number(d.seconds) || 0) > (Number(best.seconds) || 0) ? d : best), null);
+    const songs = Array.isArray(s.songs) ? s.songs : [];
+    let longest = null;
+    let shortest = null;
+    songs.forEach((song) => {
+      const dur = Number(song.durationSec) || 0;
+      if (dur <= 0) return;
+      if (!longest || dur > Number(longest.durationSec)) longest = song;
+      if (!shortest || dur < Number(shortest.durationSec)) shortest = song;
+    });
+    const recordsEl = $('insight-records-grid');
+    if (recordsEl) {
+      const recs = [
+        { label: 'Biggest day', value: maxDay && Number(maxDay.plays) > 0 ? `${fmtNum(maxDay.plays)} plays` : '-', sub: maxDay && Number(maxDay.plays) > 0 ? `${dayTitle(maxDay)} · ${fmtShortTime(maxDay.seconds)}` : 'No daily data yet', color: '#ff4fc4' },
+        { label: 'Longest day', value: maxSecDay && Number(maxSecDay.seconds) > 0 ? fmtShortTime(maxSecDay.seconds) : '-', sub: maxSecDay && Number(maxSecDay.seconds) > 0 ? `${dayTitle(maxSecDay)} · ${fmtNum(maxSecDay.plays)} plays` : 'No daily data yet', color: '#62ecff' },
+        { label: 'Peak hour', value: Number(s.busiestHour) >= 0 && Number(s.busiestHourPlays) > 0 ? fmtHour(Number(s.busiestHour)) : '-', sub: Number(s.busiestHourPlays) > 0 ? `${fmtNum(s.busiestHourPlays)} plays` : 'No plays yet', color: '#9d7bff' },
+        { label: 'Top weekday', value: Number(s.busiestWeekday) >= 0 && Number(s.busiestWeekday) < 7 && Number(s.busiestWeekdayPlays) > 0 ? WEEKDAYS_LONG[Number(s.busiestWeekday)] : '-', sub: Number(s.busiestWeekdayPlays) > 0 ? `${fmtNum(s.busiestWeekdayPlays)} plays` : 'No plays yet', color: '#4fffd0' },
+        { label: 'Top artist', value: s.topArtist && s.topArtist.name ? s.topArtist.name : '-', sub: s.topArtist ? `${fmtNum(s.topArtist.plays)} plays · ${fmtNum(s.topArtist.songCount)} songs` : 'No plays yet', color: '#ff4fc4' },
+        { label: 'Top genre', value: s.topGenre && s.topGenre.name ? s.topGenre.name : '-', sub: s.topGenre ? `${fmtNum(s.topGenre.plays)} plays · ${pctText(pctOf(s.topGenre.plays, total))}` : 'No plays yet', color: '#62ecff' },
+        { label: 'Top song', value: s.topSong && s.topSong.title ? s.topSong.title : '-', sub: s.topSong ? `${s.topSong.artist} · ${fmtNum(s.topSong.plays)} plays` : 'No plays yet', color: '#9d7bff' },
+        { label: 'Top album', value: s.topAlbum && s.topAlbum.album ? s.topAlbum.album : '-', sub: s.topAlbum ? `${s.topAlbum.artist} · ${fmtNum(s.topAlbum.plays)} plays` : 'No plays yet', color: '#4fffd0' },
+        { label: 'Longest track', value: longest ? longest.title : '-', sub: longest ? `${longest.artist} · ${fmtShortTime(longest.durationSec)}` : 'No length data yet', color: '#ff8bd4' },
+        { label: 'Shortest track', value: shortest ? shortest.title : '-', sub: shortest ? `${shortest.artist} · ${fmtShortTime(shortest.durationSec)}` : 'No length data yet', color: '#6e8bff' }
+      ];
+      recordsEl.innerHTML = recs.map((r) => `<div class="record-tile" style="--rec-accent:${r.color}">
+        <div class="record-label">${esc(r.label)}</div>
+        <div class="record-value" title="${esc(r.value)}">${esc(r.value)}</div>
+        <div class="record-sub">${esc(r.sub)}</div>
+      </div>`).join('');
+    }
+
+    const streakEl = $('insight-streaks');
+    const meterEl = $('insight-streak-meter');
+    if (streakEl) {
+      if (!daily.length) {
+        streakEl.innerHTML = '<div class="empty-line">Your listening streaks will appear after a few days of plays.</div>';
+        if (meterEl) meterEl.innerHTML = '';
+      } else {
+        let best = 0;
+        let run = 0;
+        let activeDays = 0;
+        daily.forEach((d) => {
+          if ((Number(d.plays) || 0) > 0) { activeDays += 1; run += 1; if (run > best) best = run; }
+          else run = 0;
+        });
+        let current = 0;
+        for (let i = daily.length - 1; i >= 0; i--) {
+          if ((Number(daily[i].plays) || 0) > 0) current += 1;
+          else break;
+        }
+        const consistency = pctOf(activeDays, daily.length);
+        streakEl.innerHTML = [
+          miniStat('Current streak', `${fmtNum(current)} day${current === 1 ? '' : 's'}`, 'ending today'),
+          miniStat('Best streak', `${fmtNum(best)} day${best === 1 ? '' : 's'}`, `${daily.length}-day window`),
+          miniStat('Active days', `${fmtNum(activeDays)} / ${fmtNum(daily.length)}`, 'days with a play'),
+          miniStat('Consistency', pctText(consistency), 'of the last 30 days')
+        ].join('');
+        if (meterEl) {
+          meterEl.innerHTML = `<div class="streak-meter-top"><span>Listening consistency</span><b>${pctText(consistency)}</b></div>
+            <div class="streak-meter-track"><div class="streak-meter-fill" style="width:${clampPct(consistency)}%"></div></div>
+            <div class="streak-meter-sub">${fmtNum(activeDays)} of ${fmtNum(daily.length)} days had at least one play · all-time active days: ${fmtNum(s.activeDays)}</div>`;
+        }
+      }
+    }
+
+    const milestonesEl = $('insight-milestones');
+    if (milestonesEl) {
+      const next100 = total > 0 ? (Math.floor(total / 100) + 1) * 100 : 100;
+      const next1000 = total > 0 ? (Math.floor(total / 1000) + 1) * 1000 : 1000;
+      const prev100 = Math.max(0, next100 - 100);
+      const prev1000 = Math.max(0, next1000 - 1000);
+      const pct100 = total <= 0 ? 0 : clampPct(((total - prev100) / 100) * 100);
+      const pct1000 = total <= 0 ? 0 : clampPct(((total - prev1000) / Math.min(1000, next1000)) * 100);
+      const since = fmtDate(s.trackingSince);
+      const daysTracked = s.trackingSince ? Math.max(1, Math.ceil((Date.now() - new Date(s.trackingSince).getTime()) / 86400000)) : 0;
+      milestonesEl.innerHTML = `
+        <div class="milestone-item">
+          <div class="milestone-top"><span>Next 100-song fireworks</span><b>${fmtNum(next100)}</b></div>
+          <div class="milestone-track"><div class="milestone-fill cyan" style="width:${pct100}%"></div></div>
+          <div class="milestone-sub">${fmtNum(total)} plays · ${fmtNum(Math.max(0, next100 - total))} to go</div>
+        </div>
+        <div class="milestone-item">
+          <div class="milestone-top"><span>Next huge 1,000-song show</span><b>${fmtNum(next1000)}</b></div>
+          <div class="milestone-track"><div class="milestone-fill pink" style="width:${pct1000}%"></div></div>
+          <div class="milestone-sub">${fmtNum(total)} plays · ${fmtNum(Math.max(0, next1000 - total))} to go</div>
+        </div>
+        <div class="milestone-meta">${since ? `Tracking since ${esc(since)}` : 'Tracking starts with your first play'}${daysTracked ? ` · ${fmtNum(daysTracked)} day${daysTracked === 1 ? '' : 's'} tracked` : ''} · ${fmtNum(s.activeDays)} active day${s.activeDays === 1 ? '' : 's'}</div>`;
+    }
+  }
+
+  function renderTrends(s, data) {
+    const daily = getDaily(s);
+    const total = Number(s.totalPlays) || 0;
+
+    const chartEl = $('insight-trend-chart');
+    const hintEl = $('insight-trend-hint');
+    const summaryEl = $('insight-trend-summary');
+    if (chartEl) {
+      if (!daily.length) {
+        chartEl.innerHTML = '<div class="empty-line">Your 30-day trend will appear after a few days of plays.</div>';
+        if (hintEl) hintEl.textContent = 'plays per day';
+        if (summaryEl) summaryEl.innerHTML = '';
+      } else {
+        const maxPlays = Math.max(1, ...daily.map((d) => Number(d.plays) || 0));
+        let bestDay = null;
+        let total30 = 0;
+        let sec30 = 0;
+        let active30 = 0;
+        daily.forEach((d) => {
+          const p = Number(d.plays) || 0;
+          total30 += p;
+          sec30 += Number(d.seconds) || 0;
+          if (p > 0) active30 += 1;
+          if (!bestDay || p > (Number(bestDay.plays) || 0)) bestDay = d;
+        });
+        if (hintEl) hintEl.textContent = `${fmtNum(total30)} plays over ${daily.length} days`;
+        chartEl.innerHTML = daily.map((d, i) => {
+          const p = Number(d.plays) || 0;
+          const h = p > 0 ? Math.max(5, (p / maxPlays) * 100) : 2;
+          const isBest = bestDay && d === bestDay && p > 0;
+          const isLast = i === daily.length - 1;
+          const lbl = d.label || fmtDate(d.date) || '';
+          const showLabel = i === 0 || isLast || i % 5 === 0;
+          return `<div class="trend-col" title="${esc(lbl)} - ${fmtNum(p)} plays - ${fmtShortTime(d.seconds)}">
+            <div class="trend-bar-wrap"><div class="trend-bar ${isBest ? 'best' : ''} ${p === 0 ? 'zero' : ''} ${isLast ? 'today' : ''}" style="height:${h}%"></div></div>
+            <div class="trend-label">${showLabel ? esc(lbl) : ''}</div>
+          </div>`;
+        }).join('');
+        if (summaryEl) {
+          summaryEl.innerHTML = [
+            miniStat('30-day plays', fmtNum(total30), `${fmtNum(active30)} active day${active30 === 1 ? '' : 's'}`),
+            miniStat('30-day time', fmtShortTime(sec30), 'with music'),
+            miniStat('Avg per day', (total30 / Math.max(1, daily.length)).toFixed(1), 'plays per calendar day'),
+            miniStat('Best day', bestDay && Number(bestDay.plays) > 0 ? `${fmtNum(bestDay.plays)} plays` : '-', bestDay ? dayTitle(bestDay) : 'No plays yet')
+          ].join('');
+        }
+      }
+    }
+
+    const momEl = $('insight-momentum');
+    const momTiles = $('insight-momentum-tiles');
+    if (momEl) {
+      if (daily.length < 14) {
+        momEl.innerHTML = '<div class="empty-line">A full two weeks of daily data is needed for momentum.</div>';
+        if (momTiles) momTiles.innerHTML = '';
+      } else {
+        const last7 = daily.slice(-7);
+        const prev7 = daily.slice(-14, -7);
+        const lastPlays = last7.reduce((sum, d) => sum + (Number(d.plays) || 0), 0);
+        const prevPlays = prev7.reduce((sum, d) => sum + (Number(d.plays) || 0), 0);
+        const lastSec = last7.reduce((sum, d) => sum + (Number(d.seconds) || 0), 0);
+        const prevSec = prev7.reduce((sum, d) => sum + (Number(d.seconds) || 0), 0);
+        const delta = lastPlays - prevPlays;
+        const change = prevPlays > 0 ? (delta / prevPlays) * 100 : (lastPlays > 0 ? 100 : 0);
+        const up = delta > 0;
+        const down = delta < 0;
+        momEl.innerHTML = `<div class="momentum-big ${up ? 'up' : down ? 'down' : 'flat'}">${up ? '▲' : down ? '▼' : '•'} ${prevPlays > 0 ? pctText(Math.abs(change)) : (lastPlays > 0 ? 'New' : '0%')}</div>
+          <div class="momentum-label">${up ? 'more plays than the previous 7 days' : down ? 'fewer plays than the previous 7 days' : 'same pace as the previous 7 days'}</div>`;
+        if (momTiles) {
+          momTiles.innerHTML = [
+            miniStat('Last 7 days', `${fmtNum(lastPlays)} plays`, fmtShortTime(lastSec)),
+            miniStat('Previous 7 days', `${fmtNum(prevPlays)} plays`, fmtShortTime(prevSec)),
+            miniStat('7-day average', (lastPlays / 7).toFixed(1), 'plays per day'),
+            miniStat('Weekly change', `${delta > 0 ? '+' : ''}${fmtNum(delta)} plays`, prevPlays > 0 ? `${change >= 0 ? '+' : ''}${change.toFixed(0)}% vs prior week` : 'No prior week data')
+          ].join('');
+        }
+      }
+    }
+
+    const weeksEl = $('insight-weeks');
+    if (weeksEl) {
+      if (daily.length < 7) {
+        weeksEl.innerHTML = '<div class="empty-line">Weekly totals will appear after a full week of plays.</div>';
+      } else {
+        const labels = ['Last 7 days', '8-14 days ago', '15-21 days ago', '22-28 days ago'];
+        const weeks = [];
+        for (let w = 0; w < 4; w++) {
+          const end = daily.length - w * 7;
+          if (end <= 0) break;
+          const start = Math.max(0, end - 7);
+          const chunk = daily.slice(start, end);
+          const plays = chunk.reduce((sum, d) => sum + (Number(d.plays) || 0), 0);
+          const seconds = chunk.reduce((sum, d) => sum + (Number(d.seconds) || 0), 0);
+          weeks.push({ label: labels[w], plays, seconds, days: chunk.length });
+        }
+        weeksEl.innerHTML = insightBars(weeks.map((w, i) => ({
+          label: w.label,
+          value: w.plays,
+          color: PALETTE[(i + 3) % PALETTE.length],
+          right: `<b>${fmtNum(w.plays)}</b> plays · ${fmtShortTime(w.seconds)}`,
+          sub: `${fmtNum(w.days)} day${w.days === 1 ? '' : 's'} in this stretch`
+        })));
+      }
+    }
+
+    const topDaysEl = $('insight-top-days');
+    if (topDaysEl) {
+      const topDays = daily.slice().sort((a, b) => (Number(b.plays) || 0) - (Number(a.plays) || 0)).filter((d) => (Number(d.plays) || 0) > 0).slice(0, 5);
+      topDaysEl.innerHTML = insightBars(topDays.map((d, i) => ({
+        label: `#${i + 1} · ${dayTitle(d)}`,
+        value: Number(d.plays) || 0,
+        color: PALETTE[(i + 5) % PALETTE.length],
+        right: `<b>${fmtNum(d.plays)}</b> plays · ${fmtShortTime(d.seconds)}`,
+        sub: ''
+      })), { empty: 'No listening days in the last 30 days yet.' });
+    }
+  }
+
+  function renderInsights(data, s, mode) {
+    if (!s) return;
+    renderPersona(s);
+    renderNumbers(s);
+    renderSongLengths(s);
+    renderDeepGenres(s);
+    renderArtistDepth(s);
+    renderSourceMix(data || {});
+    renderHabits(s, data || {});
+    renderRecords(s, data || {});
+    renderTrends(s, data || {});
+  }
+
+  function initInsightTabs() {
+    const tabs = Array.from(document.querySelectorAll('[data-insights-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-insights-panel]'));
+    if (!tabs.length) return;
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.insightsTab;
+        if (!tab) return;
+        activeInsightsTab = tab;
+        tabs.forEach((b) => {
+          const on = b.dataset.insightsTab === tab;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach((panel) => {
+          const on = panel.dataset.insightsPanel === tab;
+          panel.classList.toggle('active', on);
+          panel.hidden = !on;
+        });
+      });
+    });
   }
 
   const MODES = {
@@ -494,6 +1118,7 @@
     renderAlbums(s);
     renderRecent(s);
     renderNow(s, data);
+    renderInsights(data, s, mode);
     if (window.RoseRewindMusicFacts) {
       window.RoseRewindMusicFacts.maybeShow(data, {
         enabled: SNAPSHOT || DEMO,
@@ -590,6 +1215,11 @@
       activeDays: 92,
       trackingSince: '2026-09-20T12:00:00.0000000-06:00',
       updatedAt: new Date().toISOString(),
+      sources: {
+        pc: { plays: 1180, seconds: 247000 },
+        iphone: { plays: 90, seconds: 18700 },
+        android: { plays: 14, seconds: 2860 }
+      },
       profile: { favoriteArtist: 'Loote', favoriteGenre: 'Pop' },
       topArtist: artists[0],
       topGenre: topGenreDemo,
@@ -737,6 +1367,7 @@
 
   initDemoControls();
   initModeControls();
+  initInsightTabs();
   refresh();
   setInterval(refresh, SNAPSHOT ? 60000 : 4000);
 
