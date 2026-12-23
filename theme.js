@@ -442,6 +442,7 @@
     });
 
     syncUI();
+    if (new URLSearchParams(window.location.search).get('workshop') === 'theme') openPanel();
   }
 
   function openPicker(key) {
