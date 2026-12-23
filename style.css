@@ -1444,7 +1444,11 @@ body.rr-fact-lock { overflow: hidden !important; }
   border-color: rgba(125, 211, 252, 0.86);
   box-shadow: 0 4px 18px rgba(37, 99, 235, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
+a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-1px); filter: brightness(1.08); }
 .insights-title p { margin: 0; max-width: 560px; color: var(--muted); font-size: 13.5px; font-weight: 600; line-height: 1.5; }
 .insights-tabs {
   position: relative;

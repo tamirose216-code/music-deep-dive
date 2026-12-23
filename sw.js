@@ -1,5 +1,5 @@
 /* Tami's Rose Rewind - PWA service worker (offline app shell + fresh stats) */
-const CACHE_NAME = 'rose-rewind-v21';
+const CACHE_NAME = 'rose-rewind-v22';
 const APP_SHELL = [
   './',
   './index.html',
@@ -33,7 +33,11 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './sale.html',
+  './sale-shell.css',
+  './sale.css',
+  './sale.js'
 ];
 
 self.addEventListener('install', (event) => {
