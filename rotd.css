@@ -493,3 +493,6 @@ body.rotd-clean .rotd-archive-link { display: none; }
 html.rotd-idle, body.rotd-idle { background: transparent !important; background-color: transparent !important; }
 body.rotd-idle .rotd-bg { display: none !important; }
 body.rotd-idle .rotd-shell { display: none !important; }
+/* Media-box embed mode (?box=1): transparent page with rounded clip so it sits inside the Media overlay's .main box */
+html.rotd-box, body.rotd-box { background: transparent !important; }
+body.rotd-box .rotd-bg { inset: 0; border-radius: 26px; overflow: hidden; }

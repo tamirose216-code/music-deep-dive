@@ -9,6 +9,7 @@
   var DEMO = params.get('demo') === '1' || params.get('demo') === 'true';
   var SNAPSHOT = window.ROSE_REWIND_ROTD_SNAPSHOT === true && !DEMO;
   var CLEAN = params.get('clean') === '1';
+  var BOX_MODE = params.get('box') === '1';
   var TRIGGER_MODE = !DEMO && !SNAPSHOT && (params.get('trigger') === '1' || (CLEAN && params.get('autoplay') !== '1'));
   var TRIGGER_DELAY_MS = 2000;
   var TRIGGER_POLL_MS = 800;
@@ -41,6 +42,7 @@
   var triggerDelayTimer = 0;
   var triggerPollBusy = false;
   if (CLEAN) document.body.classList.add('rotd-clean');
+  if (BOX_MODE) { document.documentElement.classList.add('rotd-box'); document.body.classList.add('rotd-box'); }
 
   function setIdle(on) {
     document.documentElement.classList.toggle('rotd-idle', !!on);
