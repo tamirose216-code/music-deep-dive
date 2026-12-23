@@ -657,7 +657,12 @@
     const defaultKicker = huge ? '★ BIG TIME HUGE MILESTONE ★' : '♪ Song Milestone ♪';
     const defaultSub = huge ? 'SONGS LISTENED — WHAT A MASSIVE ACHIEVEMENT!' : 'songs listened — keep the music going!';
     const kicker = cardCfg && typeof cardCfg.kicker === 'string' ? cardCfg.kicker : defaultKicker;
-    const sub = cardCfg && typeof cardCfg.sub === 'string' ? cardCfg.sub : defaultSub;
+    let sub = cardCfg && typeof cardCfg.sub === 'string' ? cardCfg.sub : defaultSub;
+    if (cardCfg && cardCfg.subRandom && window.RoseRewindCelebrateStats) {
+      const owner = (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) ? window.ROSE_REWIND_OWNER_NAME.trim() : 'Tami';
+      const stat = window.RoseRewindCelebrateStats.pick(latestData, owner);
+      if (stat) sub = stat;
+    }
     let seconds = huge ? 11 : 5.5;
     if (cardCfg && Number(cardCfg.seconds) >= 1) seconds = Math.min(30, Number(cardCfg.seconds));
     banner.className = 'milestone-banner' + (huge ? ' huge' : '');

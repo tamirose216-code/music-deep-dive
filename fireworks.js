@@ -32,8 +32,8 @@
     },
     cards: {
       // The celebration card that flashes on screen with the fireworks.
-      hundred: { kicker: '\u266a Song Milestone \u266a', sub: 'songs listened \u2014 keep the music going!', seconds: 5.5 },
-      thousand: { kicker: '\u2605 BIG TIME HUGE MILESTONE \u2605', sub: 'SONGS LISTENED \u2014 WHAT A MASSIVE ACHIEVEMENT!', seconds: 11 }
+      hundred: { kicker: '\u266a Song Milestone \u266a', sub: 'songs listened \u2014 keep the music going!', subRandom: false, seconds: 5.5 },
+      thousand: { kicker: '\u2605 BIG TIME HUGE MILESTONE \u2605', sub: 'SONGS LISTENED \u2014 WHAT A MASSIVE ACHIEVEMENT!', subRandom: false, seconds: 11 }
     }
   };
   const EFFECT_RANGES = {
@@ -142,8 +142,9 @@
       const csrc = raw.cards && raw.cards[type] && typeof raw.cards[type] === 'object' ? raw.cards[type] : {};
       const kicker = typeof csrc.kicker === 'string' ? csrc.kicker.replace(/[\r\n]+/g, ' ').slice(0, 70) : cdef.kicker;
       const sub = typeof csrc.sub === 'string' ? csrc.sub.replace(/[\r\n]+/g, ' ').slice(0, 140) : cdef.sub;
+      const subRandom = typeof csrc.subRandom === 'boolean' ? csrc.subRandom : false;
       const seconds = clampNum(csrc.seconds, 1, 30, cdef.seconds);
-      out.cards[type] = { kicker: kicker, sub: sub, seconds: seconds };
+      out.cards[type] = { kicker: kicker, sub: sub, subRandom: subRandom, seconds: seconds };
     }
     return out;
   }

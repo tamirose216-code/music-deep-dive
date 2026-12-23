@@ -65,6 +65,34 @@
       <span class="fs-bar-hint"><span class="fs-save-status" id="fw-save-status">Saved automatically</span> · changes save before the next test</span>
     </div>
 
+    <article class="card fs-card fs-card-editor-card" id="fw-celebration-card" style="margin-bottom:16px">
+      <div class="fs-card-head fs-card-editor-head">
+        <h2>Celebration card</h2>
+        <span class="fs-card-sub" style="margin:0">The card that flashes across the screen with the fireworks.</span>
+      </div>
+      <div class="fs-target-tabs" role="tablist" aria-label="Which celebration card to edit">
+        <button type="button" class="fs-target-tab active" id="fw-card-tab-hundred" data-show="hundred" role="tab" aria-selected="true">100th milestone card</button>
+        <button type="button" class="fs-target-tab" id="fw-card-tab-thousand" data-show="thousand" role="tab" aria-selected="false">1,000th milestone card</button>
+      </div>
+      <p class="fs-card-sub" id="fw-card-show-label">Editing the 100th milestone card.</p>
+      <div class="fs-card-fields">
+        <label class="fs-card-field"><span>Kicker text (small line above the number)</span><input type="text" id="fw-card-kicker" maxlength="70" autocomplete="off" /></label>
+        <label class="fs-card-field"><span>Subtext source</span>
+          <select id="fw-card-submode">
+            <option value="custom">Custom text</option>
+            <option value="random">Random listening stat</option>
+          </select>
+        </label>
+        <label class="fs-card-field"><span>Subtext (line below the number)</span><input type="text" id="fw-card-sub" maxlength="140" autocomplete="off" /></label>
+        <label class="fs-card-field fs-card-field-small"><span>Card time on screen (seconds)</span><input type="number" id="fw-card-seconds" min="1" max="30" step="0.5" /></label>
+      </div>
+      <div class="fs-card-preview" id="fw-card-preview" aria-live="polite"></div>
+      <div class="fs-card-editor-actions">
+        <button type="button" class="fs-mini-btn" id="fw-card-preview-btn">Flash celebration card preview</button>
+        <span class="fs-card-editor-hint">Leave a text box empty to hide that line. <b>Random listening stat</b> picks a fresh stat each time the card flashes — like “60% of Tami's music is listened to on stream”. Card colors follow your Change Theme palette. Use the tabs above to edit the 1,000th card.</span>
+      </div>
+    </article>
+
     <article class="card fs-card fs-celebrations-card" id="fw-celebrations-card" style="margin-bottom:16px">
       <div class="fs-celebrations-head">
         <h2>Celebrations &amp; fireworks</h2>
@@ -147,23 +175,6 @@
       </div>
       <p class="fs-card-sub" id="fw-show-sub">Editing the regular 100th-song show.</p>
       <div class="fs-controls" id="fw-show-controls"></div>
-      <div class="fs-card-editor" aria-label="Celebration card editor">
-        <div class="fs-card-head fs-card-editor-head">
-          <h2>Celebration card</h2>
-          <span class="fs-card-sub" style="margin:0">The card that flashes across the screen with the fireworks.</span>
-        </div>
-        <p class="fs-card-sub" id="fw-card-show-label">Editing the 100th milestone card.</p>
-        <div class="fs-card-fields">
-          <label class="fs-card-field"><span>Kicker text (small line above the number)</span><input type="text" id="fw-card-kicker" maxlength="70" autocomplete="off" /></label>
-          <label class="fs-card-field"><span>Subtext (line below the number)</span><input type="text" id="fw-card-sub" maxlength="140" autocomplete="off" /></label>
-          <label class="fs-card-field fs-card-field-small"><span>Card time on screen (seconds)</span><input type="number" id="fw-card-seconds" min="1" max="30" step="0.5" /></label>
-        </div>
-        <div class="fs-card-preview" id="fw-card-preview" aria-live="polite"></div>
-        <div class="fs-card-editor-actions">
-          <button type="button" class="fs-mini-btn" id="fw-card-preview-btn">Flash celebration card preview</button>
-          <span class="fs-card-editor-hint">Leave a text box empty to hide that line. Card colors follow your Change Theme palette. Switch tabs above to edit the 1,000th card.</span>
-        </div>
-      </div>
       <div class="fs-pattern-note"><b>Pattern mix:</b> Flower, Willow, Ring, Double and Peony weights are normalized automatically — dragging one slider changes everyone’s share. Mix values are shown as the final share.</div>
       <div class="fs-footer-actions">
         <button type="button" class="fs-reset" id="fw-reset">Reset everything to Neon Rose</button>
@@ -179,6 +190,7 @@
   <script src="fireworks.js"></script>
     <script>window.ROSE_REWIND_STREAMER_URL = "https://tamirose216-code.github.io/rose-rewind-streamers/"; window.ROSE_REWIND_DOWNLOAD_URL = "download.html"; window.ROSE_REWIND_OWNER_NAME = "Tami"; window.ROSE_REWIND_FACT_MIN_PLAYS = 500;</script>
 <script src="celebrations.js"></script>
+  <script src="celebrate-stats.js"></script>
   <script src="fireworks-studio.js"></script>
 </body>
 </html>

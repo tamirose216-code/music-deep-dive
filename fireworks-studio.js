@@ -127,6 +127,8 @@
   var showCtrls = {};
   var effectCtrls = {};
   var cardPreviewTimer = 0;
+  var studioStats = null;
+  var studioStatsLoading = false;
 
   function $(id) { return document.getElementById(id); }
   function escHtml(s) {
@@ -274,18 +276,53 @@
     $('fw-tab-thousand').classList.toggle('active', !isHundred);
     $('fw-tab-hundred').setAttribute('aria-selected', isHundred ? 'true' : 'false');
     $('fw-tab-thousand').setAttribute('aria-selected', isHundred ? 'false' : 'true');
+    var cardTabH = $('fw-card-tab-hundred'), cardTabT = $('fw-card-tab-thousand');
+    if (cardTabH) { cardTabH.classList.toggle('active', isHundred); cardTabH.setAttribute('aria-selected', isHundred ? 'true' : 'false'); }
+    if (cardTabT) { cardTabT.classList.toggle('active', !isHundred); cardTabT.setAttribute('aria-selected', isHundred ? 'false' : 'true'); }
     $('fw-copy-other').textContent = isHundred ? 'Copy 1,000th → 100th' : 'Copy 100th → 1,000th';
     $('fw-show-sub').textContent = isHundred
       ? 'Editing the regular 100th-song show.'
       : 'Editing the huge 1,000th-song show.';
     var cc = cfg.cards && cfg.cards[activeShow] ? cfg.cards[activeShow] : FW.defaults.cards[activeShow];
-    var kickerInput = $('fw-card-kicker'), subInput = $('fw-card-sub'), secInput = $('fw-card-seconds');
+    var kickerInput = $('fw-card-kicker'), subInput = $('fw-card-sub'), secInput = $('fw-card-seconds'), subModeSel = $('fw-card-submode');
     if (kickerInput) { kickerInput.value = cc.kicker; kickerInput.placeholder = FW.defaults.cards[activeShow].kicker; }
-    if (subInput) { subInput.value = cc.sub; subInput.placeholder = FW.defaults.cards[activeShow].sub; }
+    if (subInput) {
+      subInput.value = cc.sub;
+      subInput.disabled = !!cc.subRandom;
+      subInput.placeholder = cc.subRandom ? 'Random listening stat is picked each time the card flashes' : FW.defaults.cards[activeShow].sub;
+    }
+    if (subModeSel) subModeSel.value = cc.subRandom ? 'random' : 'custom';
     if (secInput) secInput.value = cc.seconds;
     var cardLabel = $('fw-card-show-label');
     if (cardLabel) cardLabel.textContent = isHundred ? 'Editing the 100th milestone card.' : 'Editing the 1,000th milestone card.';
     updateCardPreviewLine();
+  }
+
+  function fetchStudioStats() {
+    if (studioStats || studioStatsLoading) return;
+    studioStatsLoading = true;
+    fetch('/stats?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { studioStats = d; updateCardPreviewLine(); })
+      .catch(function () {
+        fetch('stats.json?ts=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (d) { studioStats = d; updateCardPreviewLine(); })
+          .catch(function () {});
+      })
+      .then(function () { studioStatsLoading = false; });
+  }
+
+  function pickStudioStat() {
+    if (!window.RoseRewindCelebrateStats) return '';
+    var owner = (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) ? window.ROSE_REWIND_OWNER_NAME.trim() : 'Tami';
+    if (studioStats) return window.RoseRewindCelebrateStats.pick(studioStats, owner);
+    return '';
+  }
+
+  function cardSubText(cc) {
+    if (cc.subRandom) return pickStudioStat() || '60% of Tami\'s music is listened to on stream';
+    return cc.sub || '';
   }
 
   function updateCardPreviewLine() {
@@ -293,10 +330,11 @@
     if (!el) return;
     var cc = cfg.cards && cfg.cards[activeShow] ? cfg.cards[activeShow] : FW.defaults.cards[activeShow];
     var countLabel = activeShow === 'thousand' ? '1,000' : '100';
-    el.innerHTML = '<span class="fs-cp-label">Card preview · ' + (activeShow === 'thousand' ? '1,000th' : '100th') + ' song</span>' +
+    var subText = cardSubText(cc);
+    el.innerHTML = '<span class="fs-cp-label">Card preview \u00b7 ' + (activeShow === 'thousand' ? '1,000th' : '100th') + ' song' + (cc.subRandom ? ' \u00b7 random stat' : '') + '</span>' +
       (cc.kicker ? '<span class="mb-kicker">' + escHtml(cc.kicker) + '</span>' : '') +
       '<strong>' + countLabel + '</strong>' +
-      (cc.sub ? '<span class="mb-sub">' + escHtml(cc.sub) + '</span>' : '') +
+      (subText ? '<span class="mb-sub">' + escHtml(subText) + '</span>' : '') +
       '<span class="fs-cp-time">Flashes for ' + escHtml(String(cc.seconds)) + ' seconds</span>';
   }
 
@@ -306,16 +344,18 @@
     var huge = activeShow === 'thousand';
     var cc = cfg.cards && cfg.cards[activeShow] ? cfg.cards[activeShow] : FW.defaults.cards[activeShow];
     var label = huge ? '1,000' : '100';
+    var subText = cardSubText(cc);
     banner.className = 'milestone-banner' + (huge ? ' huge' : '');
     banner.innerHTML =
       (cc.kicker ? '<span class="mb-kicker">' + escHtml(cc.kicker) + '</span>' : '') +
       '<strong>' + label + '</strong>' +
-      (cc.sub ? '<span class="mb-sub">' + escHtml(cc.sub) + '</span>' : '');
+      (subText ? '<span class="mb-sub">' + escHtml(subText) + '</span>' : '');
     void banner.offsetWidth;
     banner.classList.add('show');
     clearTimeout(cardPreviewTimer);
     var secs = Math.max(1, Math.min(30, Number(cc.seconds) || 5.5));
     cardPreviewTimer = setTimeout(function () { banner.classList.remove('show'); }, Math.round(secs * 1000));
+    updateCardPreviewLine();
   }
 
   function syncAllControls() {
@@ -611,13 +651,28 @@
       cfg.cards[activeShow].seconds = v;
       applyConfig();
     });
+    $('fw-card-submode').addEventListener('change', function () {
+      syncCardFromInputs();
+      cfg.cards[activeShow].subRandom = this.value === 'random';
+      applyConfig();
+      updateCardPreviewLine();
+    });
     $('fw-card-preview-btn').addEventListener('click', flashCardPreview);
+    fetchStudioStats();
     ['hundred', 'thousand'].forEach(function (type) {
       $('fw-tab-' + type).addEventListener('click', function () {
         activeShow = type;
         updateAllLabels();
         refreshPresetActive();
       });
+      var cardTab = $('fw-card-tab-' + type);
+      if (cardTab) {
+        cardTab.addEventListener('click', function () {
+          activeShow = type;
+          updateAllLabels();
+          refreshPresetActive();
+        });
+      }
     });
   }
 
