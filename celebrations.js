@@ -67,6 +67,7 @@
   function closeModal() {
     if (modal) modal.hidden = true;
     document.body.classList.remove('rr-celebrate-lock');
+    try { window.dispatchEvent(new CustomEvent('rose:celebrations-closed')); } catch (e) {}
   }
 
   function showStep(stepId) {

@@ -494,6 +494,13 @@
     renderAlbums(s);
     renderRecent(s);
     renderNow(s, data);
+    if (window.RoseRewindMusicFacts) {
+      window.RoseRewindMusicFacts.maybeShow(data, {
+        enabled: SNAPSHOT || DEMO,
+        owner: (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) || 'Tami',
+        downloadUrl: (typeof window.ROSE_REWIND_DOWNLOAD_URL === 'string' && window.ROSE_REWIND_DOWNLOAD_URL.trim()) || 'download.html'
+      });
+    }
   }
 
   function buildDemo() {
