@@ -419,6 +419,56 @@ body.modal-open { overflow: hidden; }
 .modal-actions { display: flex; flex-direction: column; gap: 9px; }
 .sale-modal .modal-small { margin-top: 12px; color: var(--dim); font-size: 11px; }
 
+/* Launch-list signup form */
+.signup-form { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 4px; text-align: left; }
+.signup-field { display: flex; flex-direction: column; gap: 5px; }
+.signup-field label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--cyan-soft);
+}
+.signup-field label span { color: var(--dim); font-weight: 700; letter-spacing: 0.02em; text-transform: none; font-size: 9.5px; }
+.signup-field input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(98, 236, 255, 0.30);
+  background: rgba(6, 20, 52, 0.72);
+  color: var(--cyan-soft);
+  font-family: 'Raleway', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.signup-field input::placeholder { color: var(--dim); opacity: 0.78; }
+.signup-field input:focus { border-color: rgba(98, 236, 255, 0.78); box-shadow: 0 0 0 3px rgba(98, 236, 255, 0.14); }
+.signup-captcha { display: flex; justify-content: center; margin: 2px 0; }
+.signup-status { min-height: 18px; margin: 0; font-size: 12px; font-weight: 700; text-align: center; color: var(--muted); }
+.signup-status.error { color: var(--pink-soft); }
+.signup-status.ok { color: var(--teal); }
+.signup-success { text-align: center; padding: 4px 0 2px; }
+.signup-success[hidden] { display: none; }
+.success-icon {
+  width: 46px; height: 46px;
+  margin: 0 auto 10px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  color: #04142e;
+  font-size: 20px; font-weight: 900;
+  box-shadow: 0 10px 24px rgba(79, 255, 208, 0.26);
+}
+.signup-success h3 { margin: 0 0 6px; font-size: 20px; color: var(--cyan-soft); }
+.signup-success p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+@media (max-width: 420px) {
+  .signup-captcha { justify-content: flex-start; padding-left: 2px; }
+  .signup-captcha .g-recaptcha { transform: scale(0.86); transform-origin: left top; }
+}
+
 @media (max-width: 940px) {
   .sale-hero { grid-template-columns: 1fr; gap: 20px; }
   .sale-hero-art { max-width: 520px; width: 100%; margin: 0 auto; min-height: 350px; }

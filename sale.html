@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="sale-shell.css" />
   <link rel="stylesheet" href="sale.css" />
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body class="sale-page">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -37,6 +38,7 @@
         <a href="#free">Free</a>
         <a href="#royal">Royal</a>
         <a href="#compare">Compare</a>
+        <button class="nav-cta nav-button" type="button" data-open-signup>First dibs</button>
       </nav>
     </div>
   </header>
@@ -48,7 +50,7 @@
         <h1 id="sale-title">Free gets you <span class="grad">tracking.</span><br>Royal makes it <span class="grad">a whole personality.</span></h1>
         <p class="hero-lead">Rose Rewind is almost here — for streamers and non-streamers. Start free with your own private music tracker and public snapshot, then go Royal for the crown jewels — deep stats, daily facts, custom themes, fireworks and the Rewind of the Day.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-glow" href="#drop">See what's inside <span aria-hidden="true">→</span></a>
+          <button class="btn btn-primary btn-glow" type="button" data-open-signup>Get first dibs <span aria-hidden="true">→</span></button>
           <a class="btn btn-ghost" href="#compare">Free vs Royal</a>
         </div>
         <p class="sale-tease">No spam — just a heads-up the moment the crown drops.</p>
@@ -381,10 +383,10 @@
             <span>No streaming required</span>
           </div>
           <div class="widgets-actions">
-            <a class="btn btn-primary" href="#compare">Compare Free vs Royal <span aria-hidden="true">→</span></a>
+            <button class="btn btn-primary" type="button" data-open-signup>Get first dibs <span aria-hidden="true">→</span></button>
             <a class="btn btn-ghost" href="https://tamirose216-code.github.io/rose-rewind-streamers/">For Streamers</a>
           </div>
-          <p class="widgets-note">Launching soon — check back here when it drops.</p>
+          <p class="widgets-note">Join the launch list — and earn 1,000 petals if you add your Twitch username.</p>
         </div>
         <div class="widgets-art" aria-hidden="true">
           <div class="wa-card wa-1"><span>★</span><strong>Top song</strong><small>Neon Nights · 42 plays</small></div>
@@ -398,9 +400,9 @@
       <div class="sale-final">
         <div class="eyebrow"><span class="eyebrow-dot"></span> For sale soon</div>
         <h2 id="final-title">Ready when you are, <span class="grad">main character.</span></h2>
-        <p>Rose Rewind is launching soon with Free and Royal features. Check back here when it drops.</p>
+        <p>Rose Rewind is launching soon with Free and Royal features. Get on the launch list and be first through the door when it drops.</p>
         <div class="final-actions">
-          <a class="btn btn-primary btn-glow" href="#drop">See what's inside <span aria-hidden="true">→</span></a>
+          <button class="btn btn-primary btn-glow" type="button" data-open-signup>Get first dibs <span aria-hidden="true">→</span></button>
           <a class="btn btn-ghost" href="./">Back to Rose Rewind</a>
         </div>
       </div>
@@ -425,6 +427,43 @@
     </div>
     <div class="wrap footer-bottom">Made by TamiRoseTalks · Rose Rewind is for sale soon.</div>
   </footer>
+
+  <div class="modal-backdrop" id="signupModal" hidden>
+    <div class="sale-modal" role="dialog" aria-modal="true" aria-labelledby="signup-title" aria-describedby="signup-desc">
+      <button class="modal-close" type="button" data-close-signup aria-label="Close signup popup">×</button>
+      <div class="modal-crown" aria-hidden="true">♛</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Launch list</div>
+      <h2 id="signup-title">Want <span class="grad">first dibs?</span></h2>
+      <p id="signup-desc">Get a heads-up the moment Rose Rewind is live — and earn petals for joining the launch list.</p>
+      <form class="signup-form" id="signupForm" action="https://assets.mailerlite.com/jsonp/2883642/forms/207611598665156345/subscribe" method="post" novalidate>
+        <div class="signup-field">
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" name="fields[email]" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="signup-field">
+          <label for="signupTwitch">Twitch username <span>for 1,000 petals — optional</span></label>
+          <input id="signupTwitch" name="fields[twitch]" type="text" placeholder="tamirosetalks" autocomplete="off" maxlength="25" pattern="[A-Za-z0-9_]*">
+        </div>
+        <div class="signup-captcha">
+          <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD" data-theme="dark"></div>
+        </div>
+        <input type="hidden" name="ml-submit" value="1">
+        <input type="hidden" name="anticsrf" value="true">
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="submit" id="signupSubmit">Count me in <span aria-hidden="true">♪</span></button>
+          <button class="btn btn-ghost" type="button" data-close-signup>Maybe later</button>
+        </div>
+        <p class="signup-status" id="signupStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="signup-success" id="signupSuccess" hidden>
+        <div class="success-icon" aria-hidden="true">✦</div>
+        <h3>You're on the list!</h3>
+        <p>Check your inbox and confirm your email. Once you do, your petals are on the way.</p>
+        <button class="btn btn-primary" type="button" data-close-signup>Nice!</button>
+      </div>
+      <p class="modal-small">Double opt-in: confirm your email to join. Petals are awarded once per Twitch username after you confirm.</p>
+    </div>
+  </div>
 
   <script src="sale.js"></script>
 </body>
