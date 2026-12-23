@@ -34,7 +34,7 @@ html.ra-html, body.ra-body {
   font-weight: 900;
   line-height: 1.0;
   letter-spacing: -0.035em;
-  color: #eef4ff;
+  color: #b8dcff;
 }
 .ra-heading p { margin: 0; color: var(--muted); font-size: clamp(13px, 1.2vw, 15px); font-weight: 600; line-height: 1.5; max-width: 620px; }
 .ra-back {
@@ -48,7 +48,7 @@ html.ra-html, body.ra-body {
   font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
   text-decoration: none;
 }
-.ra-back:hover { border-color: var(--cyan); color: #fff; background: rgba(30, 86, 184, 0.45); }
+.ra-back:hover { border-color: var(--cyan); color: #93ecff; background: rgba(30, 86, 184, 0.45); }
 
 .ra-grid {
   display: grid;
@@ -78,12 +78,12 @@ html.ra-html, body.ra-body {
   border-radius: 999px;
   border: 1px solid rgba(125, 211, 252, 0.5);
   background: linear-gradient(135deg, rgba(30, 86, 184, 0.72), rgba(14, 165, 233, 0.36));
-  color: #f4f9ff;
+  color: #93ecff;
   font-family: 'Montserrat', sans-serif;
   font-size: 9px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
 }
-.ra-card.yesterday .ra-tag { border-color: rgba(255, 139, 212, 0.6); background: rgba(90, 22, 100, 0.6); color: #ffd1f4; }
-.ra-card.today .ra-tag { border-color: rgba(98, 236, 255, 0.7); color: #d9fbff; }
+.ra-card.yesterday .ra-tag { border-color: rgba(255, 139, 212, 0.6); background: rgba(90, 22, 100, 0.6); color: #ff8bd4; }
+.ra-card.today .ra-tag { border-color: rgba(98, 236, 255, 0.7); color: #93ecff; }
 .ra-date { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--muted); }
 .ra-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .ra-stats > div {
@@ -117,8 +117,8 @@ html.ra-html, body.ra-body {
   padding: 11px 16px;
   border-radius: 999px;
   border: 1px solid rgba(125, 211, 252, 0.72);
-  background: linear-gradient(135deg, #1e56b8, #2563eb 55%, #0ea5e9);
-  color: #f4f9ff;
+  background: linear-gradient(135deg, #0b2f6e, #123b86 55%, #0e5a9e);
+  color: #93ecff;
   text-decoration: none;
   font-family: 'Montserrat', sans-serif;
   font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;

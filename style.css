@@ -177,7 +177,7 @@ h1 {
 .title-tami,
 .title-rose,
 .title-talks {
-  background-image: linear-gradient(105deg, var(--title-base) 0%, var(--title-base) 42%, #fff 50%, var(--title-base) 58%, var(--title-base) 100%);
+  background-image: linear-gradient(105deg, var(--title-base) 0%, var(--title-base) 42%, #c9f3ff 50%, var(--title-base) 58%, var(--title-base) 100%);
   background-size: 260% 100%;
   background-repeat: no-repeat;
   background-position: 100% 50%;
@@ -1307,8 +1307,8 @@ body.rr-fact-lock { overflow: hidden !important; }
   padding: 3px 10px;
   border-radius: 999px;
   border: 1px solid rgba(125, 211, 252, 0.76);
-  background: linear-gradient(135deg, #1e56b8, #2563eb 55%, #0ea5e9);
-  color: #f4f9ff;
+  background: linear-gradient(135deg, #0b2f6e, #123b86 55%, #0e5a9e);
+  color: #93ecff;
   font-family: 'Montserrat', sans-serif;
   font-size: 9px;
   font-weight: 900;
@@ -1427,8 +1427,8 @@ body.rr-fact-lock { overflow: hidden !important; }
   padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid rgba(125, 211, 252, 0.78);
-  background: linear-gradient(135deg, #1e56b8, #2563eb 55%, #0ea5e9);
-  color: #f4f9ff;
+  background: linear-gradient(135deg, #0b2f6e, #123b86 55%, #0e5a9e);
+  color: #93ecff;
   font-family: 'Montserrat', sans-serif;
   font-size: 9px;
   font-weight: 900;
@@ -1439,8 +1439,8 @@ body.rr-fact-lock { overflow: hidden !important; }
 }
 .royalty-flag svg { width: 13px; height: 13px; display: block; color: #ffb3ec; }
 .sale-soon-pill {
-  color: #f4f9ff;
-  background: linear-gradient(135deg, #1e56b8, #2563eb 55%, #0ea5e9);
+  color: #93ecff;
+  background: linear-gradient(135deg, #0b2f6e, #123b86 55%, #0e5a9e);
   border-color: rgba(125, 211, 252, 0.86);
   box-shadow: 0 4px 18px rgba(37, 99, 235, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   font-weight: 900;
@@ -1676,7 +1676,7 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   border-radius: 16px;
   border: 1px solid rgba(125, 211, 252, 0.5);
   background: linear-gradient(115deg, rgba(30, 86, 184, 0.42), rgba(14, 58, 122, 0.34) 58%, rgba(255, 62, 165, 0.16));
-  color: #eaf4ff;
+  color: #a9f3ff;
   text-decoration: none;
   font-family: 'Montserrat', sans-serif;
   font-size: 13.5px;
@@ -1693,8 +1693,8 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   width: 28px; height: 28px;
   border-radius: 9px;
   display: inline-flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #2563eb, #0ea5e9);
-  color: #f4f9ff;
+  background: linear-gradient(135deg, #0b2f6e, #0e5a9e);
+  color: #93ecff;
   font-size: 12px;
   box-shadow: 0 0 14px rgba(37, 99, 235, 0.45);
 }
@@ -1712,7 +1712,7 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   background:
     radial-gradient(360px 140px at 100% 0%, rgba(255, 62, 165, 0.18), transparent 70%),
     linear-gradient(115deg, rgba(64, 20, 90, 0.55), rgba(14, 44, 100, 0.45) 55%, rgba(98, 236, 255, 0.12));
-  color: #eaf4ff;
+  color: #a9f3ff;
   text-decoration: none;
   font-family: 'Montserrat', sans-serif;
   box-shadow: 0 12px 30px rgba(2, 12, 34, 0.38), 0 0 26px rgba(255, 62, 165, 0.16);
@@ -1726,13 +1726,13 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   border-radius: 11px;
   display: inline-flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, #b23a8f, #ff3ea5 48%, #9d7bff);
-  color: #fff;
+  color: #a9f3ff;
   box-shadow: 0 0 16px rgba(255, 62, 165, 0.4);
 }
 .mr-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .mr-kicker { font-size: 9px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: #ff8bd4; }
-.mr-title { font-size: clamp(13.5px, 1.5vw, 17px); font-weight: 900; color: #f4f9ff; line-height: 1.2; }
-.mr-text { font-family: 'Raleway', sans-serif; font-size: 12.5px; font-weight: 600; color: #b4c8ea; line-height: 1.4; }
+.mr-title { font-size: clamp(13.5px, 1.5vw, 17px); font-weight: 900; color: #7fe8ff; line-height: 1.2; }
+.mr-text { font-family: 'Raleway', sans-serif; font-size: 12.5px; font-weight: 600; color: #9fc4ee; line-height: 1.4; }
 .mr-arrow { flex: 0 0 auto; color: #ffc2ec; font-size: 18px; line-height: 1; }
 
 .memories-invite {
@@ -1745,7 +1745,7 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   border-radius: 16px;
   border: 1px solid rgba(255, 139, 212, 0.42);
   background: linear-gradient(115deg, rgba(178, 58, 143, 0.34), rgba(30, 86, 184, 0.34) 58%, rgba(98, 236, 255, 0.14));
-  color: #eaf4ff;
+  color: #a9f3ff;
   text-decoration: none;
   font-family: 'Montserrat', sans-serif;
   font-size: 13.5px;
@@ -1763,7 +1763,7 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   border-radius: 9px;
   display: inline-flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, #b23a8f, #ff3ea5 50%, #9d7bff);
-  color: #fff;
+  color: #a9f3ff;
   box-shadow: 0 0 14px rgba(255, 62, 165, 0.45);
 }
 .mi-arrow { flex: 0 0 auto; color: #ffc2ec; font-size: 18px; line-height: 1; }
@@ -1779,14 +1779,14 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid rgba(125, 211, 252, 0.55);
-  background: linear-gradient(100deg, #081f4d 0%, #123b86 38%, #1e56b8 58%, #0ea5e9 82%, #62ecff 100%);
-  color: #f4f9ff;
+  background: linear-gradient(100deg, #04142e 0%, #0a2a62 38%, #0e4d9e 68%, #0e86bf 100%);
+  color: #7ff0ff;
   box-shadow: 0 4px 16px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
 }
 .topnav-link.topnav-rotd:hover,
 .topnav-link.topnav-rotd:focus-visible {
-  color: #f4f9ff;
+  color: #62ecff;
   filter: brightness(1.12);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(98, 236, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.18);
