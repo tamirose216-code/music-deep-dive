@@ -412,7 +412,24 @@
     const meta = MODES[mode] || MODES.stream;
     const liveNow = !SNAPSHOT && rawData && rawData.liveOnTwitch === true;
     document.body.dataset.statsMode = mode;
-    $('mode-badge').textContent = meta.badge;
+    const modeToggle = $('mode-badge');
+    const modeLabel = $('mode-badge-label');
+    if (modeLabel) modeLabel.textContent = meta.badge;
+    else if (modeToggle) modeToggle.textContent = meta.badge;
+    if (modeToggle) {
+      modeToggle.dataset.mode = mode;
+      if (modeToggle.tagName === 'BUTTON') {
+        const isStream = mode === 'stream';
+        const isOff = mode === 'offstream';
+        modeToggle.setAttribute('aria-checked', isStream ? 'true' : 'false');
+        modeToggle.setAttribute('aria-label', isStream
+          ? 'On Stream stats showing. Switch to Off Stream stats.'
+          : (isOff ? 'Off Stream stats showing. Switch to On Stream stats.' : 'All Plays stats showing. Switch to On Stream stats.'));
+        modeToggle.title = isOff
+          ? 'Off Stream is on — click to switch back to On Stream'
+          : (isStream ? 'On Stream is on — click to switch to Off Stream' : 'All Plays is showing — click to switch to On Stream');
+      }
+    }
     $('scope-desc').textContent = typeof meta.desc === 'function' ? meta.desc(liveNow) : meta.desc;
     $('offstream-kicker').textContent = meta.kicker;
     $('offstream-title').textContent = meta.title;
@@ -442,6 +459,12 @@
     const inviteBtn = $('show-offstream');
     if (inviteBtn) {
       inviteBtn.addEventListener('click', () => {
+        setMode(activeMode === 'stream' ? 'offstream' : 'stream');
+      });
+    }
+    const modeToggle = $('mode-badge');
+    if (modeToggle && modeToggle.tagName === 'BUTTON') {
+      modeToggle.addEventListener('click', () => {
         setMode(activeMode === 'stream' ? 'offstream' : 'stream');
       });
     }

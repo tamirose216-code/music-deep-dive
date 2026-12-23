@@ -34,7 +34,10 @@
       <div class="eyebrow">
         
         <span class="pill snapshot-pill" id="snapshot-badge">PUBLIC SNAPSHOT</span>
-        <span class="pill mode-pill" id="mode-badge">ON STREAM</span>
+        <button type="button" class="pill mode-pill mode-toggle" id="mode-badge" data-mode="stream" role="switch" aria-checked="true" aria-label="On Stream stats showing. Switch to Off Stream stats." title="Switch between On Stream and Off Stream stats">
+          <span class="mode-slider" aria-hidden="true"><span class="mode-knob"></span></span>
+          <span class="mode-label" id="mode-badge-label">ON STREAM</span>
+        </button>
         <span class="pill demo-pill hidden" id="demo-badge">DEMO PREVIEW</span>
         <span class="demo-controls hidden" id="demo-controls">
           <button type="button" class="demo-firework-btn" id="preview-100">Test 100th</button>
