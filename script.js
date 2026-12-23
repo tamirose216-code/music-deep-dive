@@ -8,7 +8,7 @@
   const SNAPSHOT = window.ROSE_REWIND_SNAPSHOT === true && !DEMO;
   const STATS_URL = SNAPSHOT ? 'stats.json' : '/stats';
   const $ = (id) => document.getElementById(id);
-  const PALETTE = ['#ff4fc4', '#62ecff', '#9d7bff', '#ff8f5c', '#4fffd0', '#6e8bff', '#ffd35c', '#ff6b8b', '#b6ff6b', '#c38bff'];
+  const PALETTE = ['#ff4fc4', '#62ecff', '#9d7bff', '#ff8bd4', '#4fffd0', '#6e8bff', '#b8dcff', '#ff6b8b', '#b6ff6b', '#c38bff'];
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtNum = (n) => Number(n || 0).toLocaleString('en-US');

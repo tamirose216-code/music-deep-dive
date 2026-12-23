@@ -9,7 +9,7 @@
   --t-cyan: #62ecff;
   --t-teal: #4fffd0;
   --t-blue: #6e8bff;
-  --t-light: #d8ccff;
+  --t-light: #c9b6ff;
 
   /* Derived shades — update automatically when the five base colors change. */
   --t-text: color-mix(in srgb, var(--t-purple) 55%, var(--t-light) 45%);

@@ -9,13 +9,12 @@
 
   var STORAGE_KEY = 'roseRewindThemeV1';
   var PRESETS = [
-    { id: 'neon-rose', name: 'Neon Rose', bg: '#070914', pink: '#ff3ea5', purple: '#9d7bff', cyan: '#62ecff', teal: '#4fffd0', light: '#d8ccff' },
-    { id: 'cotton-candy', name: 'Cotton Candy', bg: '#130a1f', pink: '#ff6fcf', purple: '#c38bff', cyan: '#7be7ff', teal: '#7fffe0', light: '#ffe0f7' },
-    { id: 'midnight-ocean', name: 'Midnight Ocean', bg: '#04111c', pink: '#ff5c8a', purple: '#4d8dff', cyan: '#38e8ff', teal: '#44ffd2', light: '#d6efff' },
-    { id: 'grape-soda', name: 'Grape Soda', bg: '#0c0718', pink: '#ff5ccf', purple: '#b06bff', cyan: '#8cecff', teal: '#62ffd0', light: '#e3d4ff' },
-    { id: 'sunset-ember', name: 'Sunset Ember', bg: '#160b10', pink: '#ff3d7f', purple: '#c05cff', cyan: '#ff9f43', teal: '#ffd166', light: '#ffe0cc' },
-    { id: 'emerald-grove', name: 'Emerald Grove', bg: '#04140f', pink: '#ff5cc8', purple: '#6f8cff', cyan: '#3ff0b0', teal: '#a7ff5c', light: '#d8ffe8' },
-    { id: 'spotify-cyan', name: 'Spotify Cyan', bg: '#031019', pink: '#18e2ff', purple: '#2f8cff', cyan: '#7df9ff', teal: '#3cffd0', light: '#d8f7ff' }
+    { id: 'neon-rose', name: 'Neon Rose', bg: '#070914', pink: '#ff3ea5', purple: '#9d7bff', cyan: '#62ecff', teal: '#4fffd0', light: '#c9b6ff' },
+    { id: 'cotton-candy', name: 'Cotton Candy', bg: '#130a1f', pink: '#ff6fcf', purple: '#c38bff', cyan: '#7be7ff', teal: '#7fffe0', light: '#c9b6ff' },
+    { id: 'midnight-ocean', name: 'Midnight Ocean', bg: '#04111c', pink: '#ff5c8a', purple: '#4d8dff', cyan: '#38e8ff', teal: '#44ffd2', light: '#b8dcff' },
+    { id: 'grape-soda', name: 'Grape Soda', bg: '#0c0718', pink: '#ff5ccf', purple: '#b06bff', cyan: '#8cecff', teal: '#62ffd0', light: '#c9b6ff' },
+    { id: 'emerald-grove', name: 'Emerald Grove', bg: '#04140f', pink: '#ff5cc8', purple: '#6f8cff', cyan: '#3ff0b0', teal: '#a7ff5c', light: '#b8dcff' },
+    { id: 'spotify-cyan', name: 'Spotify Cyan', bg: '#031019', pink: '#18e2ff', purple: '#2f8cff', cyan: '#7df9ff', teal: '#3cffd0', light: '#a9f3ff' }
   ];
   var DEFAULT_THEME = PRESETS[0];
   var COLOR_KEYS = ['bg', 'pink', 'purple', 'cyan', 'teal', 'light'];
@@ -28,9 +27,9 @@
     light: 'Text Tint'
   };
   var SWATCHES = [
-    '#ff2d55', '#ff7a18', '#ffd60a', '#b6ff3b', '#34ff8a', '#1fffd0',
+    '#ff2d55', '#b6ff3b', '#34ff8a', '#1fffd0',
     '#2ad6ff', '#4f8dff', '#7b61ff', '#b06bff', '#ff5bd6', '#ff3ea5',
-    '#ff8fa3', '#8ef0ff', '#d8ccff', '#ffb86b'
+    '#ff8fa3', '#8ef0ff', '#c9b6ff'
   ];
 
   function isHex(v) { return typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v); }
@@ -94,18 +93,26 @@
     return null;
   }
 
+  function isSafeThemeColor(hex) {
+    var hsv = hexToHsv(hex);
+    return !(hsv.v >= 0.9 && hsv.s < 0.16) && !(hsv.h >= 18 && hsv.h <= 68 && hsv.s >= 0.18);
+  }
+
   // ---------- state ----------
   var state = cloneTheme(DEFAULT_THEME);
 
   function normalizeTheme(t, fallbackId) {
     if (!t || typeof t !== 'object') return null;
     var out = { id: t.id || fallbackId || 'custom', name: t.name || 'Custom' };
+    var changed = false;
     for (var i = 0; i < COLOR_KEYS.length; i++) {
       var k = COLOR_KEYS[i];
       if (k === 'light' && t[k] === undefined) { out[k] = DEFAULT_THEME.light; continue; }
       if (!isHex(t[k])) return null;
       out[k] = t[k].toLowerCase();
+      if (!isSafeThemeColor(out[k])) { out[k] = DEFAULT_THEME[k]; changed = true; }
     }
+    if (changed) { out.id = 'custom'; out.name = 'Custom'; }
     return out;
   }
 
@@ -131,13 +138,15 @@
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        var saved = normalizeTheme(JSON.parse(raw), 'custom');
+        var stored = JSON.parse(raw);
+        var saved = normalizeTheme(stored, 'custom');
         if (saved) {
           for (var i = 0; i < PRESETS.length; i++) {
             if (sameColors(PRESETS[i], saved)) { saved = cloneTheme(PRESETS[i]); break; }
           }
           state = saved;
           savedFound = true;
+          if (!sameColors(saved, stored)) saveTheme();
         }
       }
     } catch (e) {}
@@ -161,7 +170,9 @@
   }
 
   function setTheme(t) {
-    state = cloneTheme(t);
+    var safe = normalizeTheme(t, 'custom');
+    if (!safe) return;
+    state = cloneTheme(safe);
     applyTheme(state);
     saveTheme();
     if (activePickerKey) { pickerHsv = hexToHsv(state[activePickerKey]); }
@@ -171,6 +182,10 @@
 
   function setCustomColor(key, value, fromPicker) {
     if (COLOR_KEYS.indexOf(key) < 0 || !isHex(value)) return;
+    if (!isSafeThemeColor(value)) {
+      if (activePickerKey === key) pickerHsv = hexToHsv(state[key]);
+      return false;
+    }
     var next = copyColors(state);
     next[key] = value.toLowerCase();
     for (var i = 0; i < PRESETS.length; i++) {
@@ -182,6 +197,7 @@
     if (activePickerKey && !fromPicker) { pickerHsv = hexToHsv(state[activePickerKey]); }
     syncUI();
     if (activePickerKey) drawPicker();
+    return true;
   }
 
   function resetTheme() {
@@ -237,7 +253,7 @@
     }).join('');
 
     panel.innerHTML =
-      '<div class="theme-panel-head"><div><strong>Theme studio</strong><span class="theme-panel-sub">Pick a preset, or tap any color to choose from the full spectrum. Saves in this browser.</span></div>' +
+      '<div class="theme-panel-head"><div><strong>Theme studio</strong><span class="theme-panel-sub">Pick a preset or custom color. Orange, yellow, and near-white colors are blocked.</span></div>' +
       '<button type="button" class="theme-close" id="md-theme-close" aria-label="Close theme panel">×</button></div>' +
       '<a class="theme-studio-link" href="fireworks-studio.html"><span class="theme-studio-link-title">Fireworks Studio</span><span class="theme-studio-link-sub">Customize the milestone shows →</span></a>' +
       '<div class="theme-section-label">Presets</div><div class="theme-presets" id="md-theme-presets">' + presetsHtml + '</div>' +
@@ -385,7 +401,7 @@
     function applyPickerColor() {
       if (!activePickerKey) return;
       var hex = hsvToHex(pickerHsv.h, pickerHsv.s, pickerHsv.v);
-      setCustomColor(activePickerKey, hex, true);
+      if (!setCustomColor(activePickerKey, hex, true)) pickerHsv = hexToHsv(state[activePickerKey]);
       drawPicker();
     }
 
