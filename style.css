@@ -1258,16 +1258,17 @@ body.rr-fact-lock { overflow: hidden !important; }
   background: color-mix(in srgb, var(--t-cyan) 7%, transparent);
 }
 .rr-fact-feature-pill {
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--t-cyan) 46%, transparent);
-  background: color-mix(in srgb, var(--t-cyan) 12%, transparent);
-  color: var(--t-cyan-soft);
+  border: 1px solid rgba(255, 232, 168, 0.72);
+  background: linear-gradient(135deg, #ffe8a8, #ffd35c 55%, #ff9de8);
+  color: #2a1708;
   font-family: 'Montserrat', sans-serif;
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  box-shadow: 0 5px 14px rgba(255, 211, 92, 0.22);
 }
 .rr-fact-feature strong { font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 900; color: var(--t-cyan-soft); }
 .rr-fact-feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; font-weight: 600; }
@@ -1361,6 +1362,7 @@ body.rr-fact-lock { overflow: hidden !important; }
   color: var(--t-cyan-soft);
 }
 .insights-kicker-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--t-pink); box-shadow: 0 0 12px var(--t-pink); }
+.insights-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .insights-title h2 {
   margin: 0 0 6px;
   font-family: 'Montserrat', sans-serif;
@@ -1370,6 +1372,25 @@ body.rr-fact-lock { overflow: hidden !important; }
   letter-spacing: -0.03em;
   color: var(--t-cyan-soft);
 }
+.royalty-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 211, 92, 0.62);
+  background: linear-gradient(135deg, #ffe8a8, #ffd35c 55%, #ff9de8);
+  color: #2a1708;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(255, 211, 92, 0.24);
+}
+.royalty-flag svg { width: 12px; height: 12px; display: block; }
 .insights-title p { margin: 0; max-width: 560px; color: var(--muted); font-size: 13.5px; font-weight: 600; line-height: 1.5; }
 .insights-tabs {
   position: relative;

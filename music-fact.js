@@ -233,8 +233,8 @@
         '<h2 id="rr-fact-title">Did you know?</h2>' +
         '<blockquote class="rr-fact-quote" id="rr-fact-text"></blockquote>' +
         '<div class="rr-fact-feature">' +
-          '<span class="rr-fact-feature-pill">Rose Rewind feature</span>' +
-          '<strong>Music Fact of the Day is a feature of Rose Rewind.</strong>' +
+          '<span class="rr-fact-feature-pill">Royalty Feature</span>' +
+          '<strong>Music Fact of the Day is a Royalty Feature of Rose Rewind.</strong>' +
           '<p>Get your own stats page and a brand-new fact about your listening every day.</p>' +
         '</div>' +
         '<div class="rr-fact-actions">' +
