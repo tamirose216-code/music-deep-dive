@@ -1653,3 +1653,38 @@ body.rr-fact-lock { overflow: hidden !important; }
   .tier-grid { grid-template-columns: 1fr; }
   .clock-strip { grid-template-columns: repeat(24, minmax(15px, 1fr)); overflow-x: auto; padding-bottom: 2px; }
 }
+
+/* ---------- Rewind of the Day (ROTD) slideshow widget invite ---------- */
+.rotd-invite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  background: linear-gradient(115deg, rgba(30, 86, 184, 0.42), rgba(14, 58, 122, 0.34) 58%, rgba(255, 62, 165, 0.16));
+  color: #eaf4ff;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 30px rgba(2, 12, 34, 0.38), 0 0 26px rgba(37, 99, 235, 0.20);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rotd-invite:hover { transform: translateY(-2px); border-color: #7dd3fc; box-shadow: 0 16px 36px rgba(2, 12, 34, 0.42), 0 0 32px rgba(56, 189, 248, 0.30); }
+.rotd-invite .ri-left { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.rotd-invite b { color: #9bd8ff; font-weight: 900; }
+.rotd-invite .ri-icon {
+  flex: 0 0 28px;
+  width: 28px; height: 28px;
+  border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #f4f9ff;
+  font-size: 12px;
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.45);
+}
+.rotd-invite .ri-arrow { flex: 0 0 auto; color: #7dd3fc; font-size: 18px; line-height: 1; }

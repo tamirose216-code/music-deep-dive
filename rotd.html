@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#071a3a" />
+  <title>Rewind of the Day (ROTD) · Rose Rewind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rotd.css" />
+</head>
+<body class="rotd-body">
+  <div class="rotd-bg" aria-hidden="true">
+    <div class="rotd-orb rotd-orb-a"></div>
+    <div class="rotd-orb rotd-orb-b"></div>
+    <div class="rotd-orb rotd-orb-c"></div>
+  </div>
+
+  <main class="rotd-shell" id="rotd-shell">
+    <header class="rotd-top">
+      <div class="rotd-brand"><span class="rotd-brand-mark" aria-hidden="true">♪</span><span>ROSE REWIND</span></div>
+      <div class="rotd-title-pill"><span>Rewind of the Day</span><span class="rotd-acronym">ROTD</span></div>
+      <div class="rotd-date" id="rotd-date"></div>
+    </header>
+
+    <div class="rotd-progress" aria-hidden="true"><div class="rotd-progress-fill" id="rotd-progress-fill"></div></div>
+
+    <section class="rotd-stage" id="rotd-slides" aria-live="polite"></section>
+
+    <footer class="rotd-bottom">
+      <div class="rotd-controls" aria-label="Slideshow controls">
+        <button type="button" class="rotd-ctrl-btn" id="rotd-prev" aria-label="Previous slide">‹</button>
+        <button type="button" class="rotd-ctrl-btn" id="rotd-pause" aria-label="Pause slideshow">Pause</button>
+        <button type="button" class="rotd-ctrl-btn" id="rotd-next" aria-label="Next slide">›</button>
+      </div>
+      <div class="rotd-dots" id="rotd-dots" aria-label="Slides"></div>
+      <div class="rotd-mode" id="rotd-mode">Auto-play</div>
+    </footer>
+  </main>
+
+  <script>window.ROSE_REWIND_ROTD_SNAPSHOT = true;</script>
+  <script src="rotd.js"></script>
+</body>
+</html>
