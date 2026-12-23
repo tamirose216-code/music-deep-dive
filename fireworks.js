@@ -29,6 +29,11 @@
       // Pattern values are relative weights (normalized when a shell bursts).
       hundred: { rate: 4.4, particles: 118, radius: 0.158, flower: 0, willow: 58, ring: 15, double: 12, peony: 15, children: 1.35, duration: 8.4, finale: 5, volley: 1 },
       thousand: { rate: 6.2, particles: 184, radius: 0.270, flower: 0, willow: 73, ring: 14, double: 13, peony: 0, children: 2.35, duration: 13.5, finale: 14, volley: 2 }
+    },
+    cards: {
+      // The celebration card that flashes on screen with the fireworks.
+      hundred: { kicker: '\u266a Song Milestone \u266a', sub: 'songs listened \u2014 keep the music going!', seconds: 5.5 },
+      thousand: { kicker: '\u2605 BIG TIME HUGE MILESTONE \u2605', sub: 'SONGS LISTENED \u2014 WHAT A MASSIVE ACHIEVEMENT!', seconds: 11 }
     }
   };
   const EFFECT_RANGES = {
@@ -113,7 +118,7 @@
   }
   function normalizeConfig(raw) {
     raw = raw && typeof raw === 'object' ? raw : {};
-    const out = { colors: {}, effects: {}, shows: {} };
+    const out = { colors: {}, effects: {}, shows: {}, cards: {} };
     for (const k of ['primary', 'secondary', 'accent']) {
       out.colors[k] = raw.colors && isHex(raw.colors[k]) ? raw.colors[k].toLowerCase() : DEFAULT_CONFIG.colors[k];
     }
@@ -131,6 +136,14 @@
       for (const k of PATTERN_KEYS) patternTotal += one[k];
       if (patternTotal <= 0) { for (const k of PATTERN_KEYS) one[k] = def[k]; }
       out.shows[type] = one;
+    }
+    for (const type of ['hundred', 'thousand']) {
+      const cdef = DEFAULT_CONFIG.cards[type];
+      const csrc = raw.cards && raw.cards[type] && typeof raw.cards[type] === 'object' ? raw.cards[type] : {};
+      const kicker = typeof csrc.kicker === 'string' ? csrc.kicker.replace(/[\r\n]+/g, ' ').slice(0, 70) : cdef.kicker;
+      const sub = typeof csrc.sub === 'string' ? csrc.sub.replace(/[\r\n]+/g, ' ').slice(0, 140) : cdef.sub;
+      const seconds = clampNum(csrc.seconds, 1, 30, cdef.seconds);
+      out.cards[type] = { kicker: kicker, sub: sub, seconds: seconds };
     }
     return out;
   }

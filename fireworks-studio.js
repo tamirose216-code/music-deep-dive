@@ -126,8 +126,14 @@
   var els = {};
   var showCtrls = {};
   var effectCtrls = {};
+  var cardPreviewTimer = 0;
 
   function $(id) { return document.getElementById(id); }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
 
   function patternTotal(show) {
     var total = 0;
@@ -272,6 +278,44 @@
     $('fw-show-sub').textContent = isHundred
       ? 'Editing the regular 100th-song show.'
       : 'Editing the huge 1,000th-song show.';
+    var cc = cfg.cards && cfg.cards[activeShow] ? cfg.cards[activeShow] : FW.defaults.cards[activeShow];
+    var kickerInput = $('fw-card-kicker'), subInput = $('fw-card-sub'), secInput = $('fw-card-seconds');
+    if (kickerInput) { kickerInput.value = cc.kicker; kickerInput.placeholder = FW.defaults.cards[activeShow].kicker; }
+    if (subInput) { subInput.value = cc.sub; subInput.placeholder = FW.defaults.cards[activeShow].sub; }
+    if (secInput) secInput.value = cc.seconds;
+    var cardLabel = $('fw-card-show-label');
+    if (cardLabel) cardLabel.textContent = isHundred ? 'Editing the 100th milestone card.' : 'Editing the 1,000th milestone card.';
+    updateCardPreviewLine();
+  }
+
+  function updateCardPreviewLine() {
+    var el = $('fw-card-preview');
+    if (!el) return;
+    var cc = cfg.cards && cfg.cards[activeShow] ? cfg.cards[activeShow] : FW.defaults.cards[activeShow];
+    var countLabel = activeShow === 'thousand' ? '1,000' : '100';
+    el.innerHTML = '<span class="fs-cp-label">Card preview · ' + (activeShow === 'thousand' ? '1,000th' : '100th') + ' song</span>' +
+      (cc.kicker ? '<span class="mb-kicker">' + escHtml(cc.kicker) + '</span>' : '') +
+      '<strong>' + countLabel + '</strong>' +
+      (cc.sub ? '<span class="mb-sub">' + escHtml(cc.sub) + '</span>' : '') +
+      '<span class="fs-cp-time">Flashes for ' + escHtml(String(cc.seconds)) + ' seconds</span>';
+  }
+
+  function flashCardPreview() {
+    var banner = $('milestone-banner');
+    if (!banner) return;
+    var huge = activeShow === 'thousand';
+    var cc = cfg.cards && cfg.cards[activeShow] ? cfg.cards[activeShow] : FW.defaults.cards[activeShow];
+    var label = huge ? '1,000' : '100';
+    banner.className = 'milestone-banner' + (huge ? ' huge' : '');
+    banner.innerHTML =
+      (cc.kicker ? '<span class="mb-kicker">' + escHtml(cc.kicker) + '</span>' : '') +
+      '<strong>' + label + '</strong>' +
+      (cc.sub ? '<span class="mb-sub">' + escHtml(cc.sub) + '</span>' : '');
+    void banner.offsetWidth;
+    banner.classList.add('show');
+    clearTimeout(cardPreviewTimer);
+    var secs = Math.max(1, Math.min(30, Number(cc.seconds) || 5.5));
+    cardPreviewTimer = setTimeout(function () { banner.classList.remove('show'); }, Math.round(secs * 1000));
   }
 
   function syncAllControls() {
@@ -533,6 +577,41 @@
       applyConfig();
       syncAllControls();
     });
+    // Celebration card editor (the card that flashes with the fireworks)
+    function syncCardFromInputs() {
+      if (!cfg.cards) cfg.cards = JSON.parse(JSON.stringify(FW.defaults.cards));
+      if (!cfg.cards[activeShow]) cfg.cards[activeShow] = JSON.parse(JSON.stringify(FW.defaults.cards[activeShow]));
+    }
+    $('fw-card-kicker').addEventListener('input', function () {
+      syncCardFromInputs();
+      cfg.cards[activeShow].kicker = this.value;
+      applyConfig();
+      updateCardPreviewLine();
+    });
+    $('fw-card-sub').addEventListener('input', function () {
+      syncCardFromInputs();
+      cfg.cards[activeShow].sub = this.value;
+      applyConfig();
+      updateCardPreviewLine();
+    });
+    $('fw-card-seconds').addEventListener('input', function () {
+      var v = parseFloat(this.value);
+      if (!isFinite(v)) return;
+      v = Math.max(1, Math.min(30, v));
+      syncCardFromInputs();
+      cfg.cards[activeShow].seconds = v;
+      applyConfig();
+    });
+    $('fw-card-seconds').addEventListener('change', function () {
+      var v = parseFloat(this.value);
+      if (!isFinite(v)) v = FW.defaults.cards[activeShow].seconds;
+      v = Math.max(1, Math.min(30, v));
+      this.value = v;
+      syncCardFromInputs();
+      cfg.cards[activeShow].seconds = v;
+      applyConfig();
+    });
+    $('fw-card-preview-btn').addEventListener('click', flashCardPreview);
     ['hundred', 'thousand'].forEach(function (type) {
       $('fw-tab-' + type).addEventListener('click', function () {
         activeShow = type;

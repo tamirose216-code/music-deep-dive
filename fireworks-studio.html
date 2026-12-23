@@ -21,6 +21,7 @@
   <div class="orb orb-b" aria-hidden="true"></div>
   <div class="orb orb-c" aria-hidden="true"></div>
   <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+  <div id="milestone-banner" class="milestone-banner" aria-live="polite" aria-atomic="true"></div>
 
   <main class="wrap studio-wrap">
     <div class="topbar">
@@ -146,6 +147,23 @@
       </div>
       <p class="fs-card-sub" id="fw-show-sub">Editing the regular 100th-song show.</p>
       <div class="fs-controls" id="fw-show-controls"></div>
+      <div class="fs-card-editor" aria-label="Celebration card editor">
+        <div class="fs-card-head fs-card-editor-head">
+          <h2>Celebration card</h2>
+          <span class="fs-card-sub" style="margin:0">The card that flashes across the screen with the fireworks.</span>
+        </div>
+        <p class="fs-card-sub" id="fw-card-show-label">Editing the 100th milestone card.</p>
+        <div class="fs-card-fields">
+          <label class="fs-card-field"><span>Kicker text (small line above the number)</span><input type="text" id="fw-card-kicker" maxlength="70" autocomplete="off" /></label>
+          <label class="fs-card-field"><span>Subtext (line below the number)</span><input type="text" id="fw-card-sub" maxlength="140" autocomplete="off" /></label>
+          <label class="fs-card-field fs-card-field-small"><span>Card time on screen (seconds)</span><input type="number" id="fw-card-seconds" min="1" max="30" step="0.5" /></label>
+        </div>
+        <div class="fs-card-preview" id="fw-card-preview" aria-live="polite"></div>
+        <div class="fs-card-editor-actions">
+          <button type="button" class="fs-mini-btn" id="fw-card-preview-btn">Flash celebration card preview</button>
+          <span class="fs-card-editor-hint">Leave a text box empty to hide that line. Card colors follow your Change Theme palette. Switch tabs above to edit the 1,000th card.</span>
+        </div>
+      </div>
       <div class="fs-pattern-note"><b>Pattern mix:</b> Flower, Willow, Ring, Double and Peony weights are normalized automatically — dragging one slider changes everyone’s share. Mix values are shown as the final share.</div>
       <div class="fs-footer-actions">
         <button type="button" class="fs-reset" id="fw-reset">Reset everything to Neon Rose</button>

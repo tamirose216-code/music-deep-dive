@@ -647,16 +647,29 @@
     if (!banner) return;
     const huge = !!milestone.huge;
     const label = fmtNum(milestone.count);
+    let cardCfg = null;
+    if (window.MusicFireworks && window.MusicFireworks.getConfig) {
+      try {
+        const cards = window.MusicFireworks.getConfig().cards;
+        if (cards) cardCfg = cards[huge ? 'thousand' : 'hundred'];
+      } catch (e) {}
+    }
+    const defaultKicker = huge ? '★ BIG TIME HUGE MILESTONE ★' : '♪ Song Milestone ♪';
+    const defaultSub = huge ? 'SONGS LISTENED — WHAT A MASSIVE ACHIEVEMENT!' : 'songs listened — keep the music going!';
+    const kicker = cardCfg && typeof cardCfg.kicker === 'string' ? cardCfg.kicker : defaultKicker;
+    const sub = cardCfg && typeof cardCfg.sub === 'string' ? cardCfg.sub : defaultSub;
+    let seconds = huge ? 11 : 5.5;
+    if (cardCfg && Number(cardCfg.seconds) >= 1) seconds = Math.min(30, Number(cardCfg.seconds));
     banner.className = 'milestone-banner' + (huge ? ' huge' : '');
     banner.innerHTML =
-      `<span class="mb-kicker">${huge ? '★ BIG TIME HUGE MILESTONE ★' : '♪ Song Milestone ♪'}</span>` +
-      `<strong>${label}</strong>` +
-      `<span class="mb-sub">${huge ? 'SONGS LISTENED — WHAT A MASSIVE ACHIEVEMENT!' : 'songs listened — keep the music going!'}</span>`;
+      (kicker ? `<span class="mb-kicker">${esc(kicker)}</span>` : '') +
+      `<strong>${esc(label)}</strong>` +
+      (sub ? `<span class="mb-sub">${esc(sub)}</span>` : '');
     // Restart the pop-in animation even if a previous banner is still on screen.
     void banner.offsetWidth;
     banner.classList.add('show');
     clearTimeout(milestoneBannerTimer);
-    milestoneBannerTimer = setTimeout(() => banner.classList.remove('show'), huge ? 11000 : 5500);
+    milestoneBannerTimer = setTimeout(() => banner.classList.remove('show'), Math.round(seconds * 1000));
   }
 
   function celebrateMilestone(milestone) {
