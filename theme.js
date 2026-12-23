@@ -236,10 +236,12 @@
       return '<button type="button" class="t-swatch" data-swatch="' + c + '" style="background:' + c + '" title="' + c.toUpperCase() + '" aria-label="Use color ' + c.toUpperCase() + '"></button>';
     }).join('');
 
+    var csLocalHost = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     panel.innerHTML =
       '<div class="theme-panel-head"><div><strong>Theme studio</strong><span class="theme-panel-sub">Pick a preset, or tap any color to choose from the full spectrum. Saves in this browser.</span></div>' +
       '<button type="button" class="theme-close" id="md-theme-close" aria-label="Close theme panel">×</button></div>' +
       '<a class="theme-studio-link" href="fireworks-studio.html"><span class="theme-studio-link-title">Fireworks Studio</span><span class="theme-studio-link-sub">Customize the milestone shows →</span></a>' +
+      (csLocalHost ? '<a class="theme-studio-link" href="card-studio.html"><span class="theme-studio-link-title">OBS Card Studio</span><span class="theme-studio-link-sub">Edit the stream overlay card</span></a>' : '') +
       '<div class="theme-section-label">Presets</div><div class="theme-presets" id="md-theme-presets">' + presetsHtml + '</div>' +
       '<div class="theme-section-label">Custom colors <span class="theme-section-hint">tap a color to open its picker</span></div>' +
       '<div class="theme-color-list" id="md-theme-colors">' + rowsHtml + '</div>' +

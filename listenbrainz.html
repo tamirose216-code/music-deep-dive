@@ -27,6 +27,33 @@
   <div class="orb orb-b" aria-hidden="true"></div>
   <div class="orb orb-c" aria-hidden="true"></div>
 
+  <div class="am-warning-modal" id="am-warning-modal" role="dialog" aria-modal="true" aria-labelledby="am-warning-title" hidden>
+    <div class="am-warning-backdrop" aria-hidden="true"></div>
+    <div class="am-warning-dialog" role="document">
+      <div class="am-warning-shield" aria-hidden="true">!</div>
+      <div class="am-warning-kicker">Wait!</div>
+      <h2 id="am-warning-title">Do you have an active <span class="am-hl">Apple Music subscription</span>?</h2>
+      <p class="am-warning-big">If not, this won't work!</p>
+      <div class="am-warning-body" id="am-warning-body">
+        <p>iPhone tracking passes your Apple Music plays to Rose Rewind through ListenBrainz. That only works with an <b>active Apple Music subscription</b>.</p>
+        <p>ListenBrainz and FastScrobbler are free — no paid ListenBrainz account is needed — but without an active Apple Music subscription, iPhone plays won't be sent.</p>
+        <p class="am-warning-note">Please don't buy an Apple Music subscription just for this page unless you actually want Apple Music.</p>
+      </div>
+      <div class="am-warning-alt hidden" id="am-warning-alt">
+        <p><b>Then iPhone plays won't work yet.</b> No worries — Rose Rewind and PC vs Mobile stats still work on this PC without an Apple Music subscription.</p>
+        <p class="am-warning-note">On Android? The <a href="android.html">Android Setup</a> works with Spotify (free or Premium), YouTube Music and more without Apple Music.</p>
+      </div>
+      <div class="am-warning-actions" id="am-warning-actions-yes">
+        <button type="button" class="am-btn am-yes" id="am-warning-yes">I have Apple Music — continue →</button>
+        <button type="button" class="am-btn am-ghost" id="am-warning-no">I don't have Apple Music</button>
+      </div>
+      <div class="am-warning-actions hidden" id="am-warning-actions-no">
+        <a class="am-btn am-ghost" href="index.html">← Back to Rose Rewind</a>
+        <button type="button" class="am-btn am-yes" id="am-warning-anyway">Actually I do have Apple Music — continue</button>
+      </div>
+    </div>
+  </div>
+
   <main class="wrap guide-wrap">
     <div class="topbar">
       <div class="eyebrow">
@@ -57,8 +84,14 @@
     </div>
     <header class="guide-hero">
       <h1>iPhone <span class="grad">Setup</span></h1>
-      <p class="sub">Send your iPhone Apple Music plays here in 4 easy steps. We use a free service called ListenBrainz — no paid account needed.</p>
+      <p class="sub">Send your iPhone Apple Music plays here in 4 easy steps. We use a free service called ListenBrainz — no paid ListenBrainz account needed, just an active Apple Music subscription.</p>
     </header>
+
+    <div class="am-warning-ribbon" id="am-warning-ribbon" role="note">
+      <span class="ar-icon" aria-hidden="true">!</span>
+      <span class="ar-text"><b>Requires an active Apple Music subscription.</b> ListenBrainz and FastScrobbler are free, but your iPhone only sends Apple Music plays while your subscription is active.</span>
+      <button type="button" class="ar-more" id="am-warning-ribbon-btn">Why?</button>
+    </div>
 
     <section class="simple-steps">
       <article class="card guide-step">
@@ -156,6 +189,54 @@
   </main>
 
   <script>
+    var AM_ACK_KEY = 'roseRewindAppleMusicAck';
+    var amModal = document.getElementById('am-warning-modal');
+    function showAmModal() {
+      if (!amModal) return;
+      var body = document.getElementById('am-warning-body');
+      var alt = document.getElementById('am-warning-alt');
+      var yes = document.getElementById('am-warning-actions-yes');
+      var no = document.getElementById('am-warning-actions-no');
+      if (body) body.classList.remove('hidden');
+      if (alt) alt.classList.add('hidden');
+      if (yes) yes.classList.remove('hidden');
+      if (no) no.classList.add('hidden');
+      amModal.hidden = false;
+      document.body.classList.add('am-warning-lock');
+      var yesBtn = document.getElementById('am-warning-yes');
+      if (yesBtn) setTimeout(function () { try { yesBtn.focus(); } catch (e) {} }, 30);
+    }
+    function hideAmModal() {
+      if (!amModal) return;
+      amModal.hidden = true;
+      document.body.classList.remove('am-warning-lock');
+      try { sessionStorage.setItem(AM_ACK_KEY, '1'); } catch (e) {}
+    }
+    if (amModal) {
+      var amAcked = false;
+      try { amAcked = sessionStorage.getItem(AM_ACK_KEY) === '1'; } catch (e) {}
+      if (!amAcked) showAmModal();
+      var amYes = document.getElementById('am-warning-yes');
+      if (amYes) amYes.addEventListener('click', hideAmModal);
+      var amAnyway = document.getElementById('am-warning-anyway');
+      if (amAnyway) amAnyway.addEventListener('click', hideAmModal);
+      var amNo = document.getElementById('am-warning-no');
+      if (amNo) amNo.addEventListener('click', function () {
+        var body = document.getElementById('am-warning-body');
+        var alt = document.getElementById('am-warning-alt');
+        var yes = document.getElementById('am-warning-actions-yes');
+        var no = document.getElementById('am-warning-actions-no');
+        if (body) body.classList.add('hidden');
+        if (alt) alt.classList.remove('hidden');
+        if (yes) yes.classList.add('hidden');
+        if (no) no.classList.remove('hidden');
+        var dlg = amModal.querySelector('.am-warning-dialog');
+        if (dlg) dlg.scrollTop = 0;
+      });
+      var amWhy = document.getElementById('am-warning-ribbon-btn');
+      if (amWhy) amWhy.addEventListener('click', showAmModal);
+    }
+
     document.querySelectorAll('.copy-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var el = document.getElementById(btn.getAttribute('data-copy-target'));
