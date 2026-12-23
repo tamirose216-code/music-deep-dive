@@ -488,3 +488,8 @@ body.rotd-clean .rotd-archive-link { display: none; }
   .rt-bar-fill, .rt-clock-bar, .rotd-slide, .rotd-glow { transition: none !important; }
   .rotd-progress-fill.run { animation: none; width: 100%; }
 }
+
+/* Chat-trigger mode (clean OBS widget): hidden/transparent until !rotd fires */
+html.rotd-idle, body.rotd-idle { background: transparent !important; background-color: transparent !important; }
+body.rotd-idle .rotd-bg { display: none !important; }
+body.rotd-idle .rotd-shell { display: none !important; }

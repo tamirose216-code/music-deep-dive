@@ -9,6 +9,9 @@
   var DEMO = params.get('demo') === '1' || params.get('demo') === 'true';
   var SNAPSHOT = window.ROSE_REWIND_ROTD_SNAPSHOT === true && !DEMO;
   var CLEAN = params.get('clean') === '1';
+  var TRIGGER_MODE = !DEMO && !SNAPSHOT && (params.get('trigger') === '1' || (CLEAN && params.get('autoplay') !== '1'));
+  var TRIGGER_DELAY_MS = 2000;
+  var TRIGGER_POLL_MS = 800;
   var DATE_PARAM = params.get('date') || '';
   var OWNER = params.get('owner') || (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) || 'Tami';
   var API = params.get('api') || (SNAPSHOT ? 'rotd.json' : '/rotd');
@@ -32,7 +35,21 @@
   var paused = false;
   var data = null;
   var lastSig = '';
+  var triggerSeq = -1;
+  var triggerPlaying = false;
+  var triggerLoading = false;
+  var triggerDelayTimer = 0;
+  var triggerPollBusy = false;
   if (CLEAN) document.body.classList.add('rotd-clean');
+
+  function setIdle(on) {
+    document.documentElement.classList.toggle('rotd-idle', !!on);
+    document.body.classList.toggle('rotd-idle', !!on);
+    if (on) {
+      clearTimeout(timer);
+      if (progressFill) progressFill.classList.remove('run', 'paused');
+    }
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -427,10 +444,68 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (paused || slides.length <= 1) return;
+    if (paused) return;
+    if (TRIGGER_MODE) {
+      if (!triggerPlaying || !slides.length) return;
+      if (current >= slides.length - 1) {
+        timer = setTimeout(finishTriggeredPlayback, INTERVAL);
+        return;
+      }
+    }
+    if (slides.length <= 1) return;
     timer = setTimeout(function () {
       showSlide(current + 1);
     }, INTERVAL);
+  }
+
+  function finishTriggeredPlayback() {
+    if (!TRIGGER_MODE) return;
+    triggerPlaying = false;
+    clearTimeout(timer);
+    setIdle(true);
+  }
+
+  function onRotdTrigger() {
+    clearTimeout(timer);
+    clearTimeout(triggerDelayTimer);
+    triggerPlaying = false;
+    setIdle(true);
+    triggerDelayTimer = setTimeout(startTriggeredPlayback, TRIGGER_DELAY_MS);
+  }
+
+  async function startTriggeredPlayback() {
+    if (!TRIGGER_MODE) return;
+    triggerPlaying = true;
+    triggerLoading = true;
+    setIdle(false);
+    lastSig = '';
+    try { await load(); } catch (e) {}
+    triggerLoading = false;
+    if (!slides.length) { finishTriggeredPlayback(); return; }
+    showSlide(0);
+  }
+
+  async function pollRotdTrigger() {
+    if (triggerPollBusy) return;
+    triggerPollBusy = true;
+    try {
+      var res = await fetch('/rotd-trigger?ts=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        var st = await res.json();
+        var seq = Number(st && st.seq) || 0;
+        if (triggerSeq < 0) { triggerSeq = seq; }
+        else if (seq > triggerSeq) { triggerSeq = seq; onRotdTrigger(); }
+      }
+    } catch (e) {
+    } finally {
+      triggerPollBusy = false;
+    }
+  }
+
+  function startTriggerWatch() {
+    setIdle(true);
+    pollRotdTrigger();
+    setInterval(pollRotdTrigger, TRIGGER_POLL_MS);
   }
 
   function startProgress() {
@@ -463,6 +538,7 @@
 
   function render(resetToFirst) {
     if (!data) return;
+    if (TRIGGER_MODE && !triggerLoading) return;
     var sig = JSON.stringify([
       data.date, data.totalPlays, data.totalSeconds, data.uniqueArtists, data.uniqueSongs,
       data.topSong, data.topArtist, data.topGenre, data.topAlbum, data.topSongs, data.topArtists,
@@ -566,6 +642,7 @@
     else if (ev.key === ' ') { ev.preventDefault(); setPaused(!paused); }
   });
 
+  if (TRIGGER_MODE) startTriggerWatch();
   load();
   if (!DEMO) setInterval(load, SNAPSHOT ? 60000 : 15000);
 })();
