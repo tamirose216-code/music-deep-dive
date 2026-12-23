@@ -967,6 +967,78 @@
     }
   }
 
+  function renderSkips(s) {
+    const el = $('insight-skip-numbers');
+    if (!el) return;
+    const sk = s.skips || {};
+    const total = Number(sk.total) || 0;
+    const hint = $('insight-skips-hint');
+    const depthEl = $('insight-skip-depth');
+    const songsEl = $('insight-skip-songs');
+    const footEl = $('insight-skip-foot');
+    if (total <= 0) {
+      if (hint) hint.textContent = 'who, when & how deep';
+      el.innerHTML =
+        miniStat('Total skips', '0', 'none tracked yet') +
+        miniStat('Average skip point', '-', 'press next early') +
+        miniStat('Most skipped song', '-', 'builds as you skip') +
+        miniStat('Peak skip hour', '-', 'builds as you skip');
+      if (depthEl) depthEl.innerHTML = '<div class="empty-line">Skip stats start building the first time you press next before a song ends on PC.</div>';
+      if (songsEl) songsEl.innerHTML = '<div class="empty-line">No skipped songs yet.</div>';
+      if (footEl) footEl.textContent = 'Phone listens only sync after a song counts as played, so skips are tracked from PC playback.';
+      return;
+    }
+    const hourly = Array.isArray(sk.hourly) && sk.hourly.length === 24 ? sk.hourly.map((v) => Number(v) || 0) : new Array(24).fill(0);
+    const topHours = hourly.map((v, h) => ({ h, v })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 3);
+    const topHour = Number(sk.topHour);
+    const song = sk.mostSkippedSong;
+    const artist = sk.mostSkippedArtist;
+    const deepest = sk.deepest;
+    const rate = Number(sk.ratePct) || 0;
+    const avgPct = Number(sk.avgDepthPct) || 0;
+    const avgSec = Number(sk.avgDepthSec) || 0;
+    if (hint) hint.textContent = `${fmtNum(total)} skip${total === 1 ? '' : 's'} · ${pctText(rate)} of PC plays`;
+    el.innerHTML = [
+      miniStat('Total skips', fmtNum(total), `${fmtNum(sk.eligible)} PC plays · ${pctText(rate)} skipped`),
+      miniStat('Average skip point', `${avgPct.toFixed(0)}% in`, `about ${fmtShortTime(avgSec)} into a song`),
+      miniStat('Most skipped song', song && song.title ? song.title : '-', song ? `${esc(song.artist)} · ${fmtNum(song.skips)} skip${Number(song.skips) === 1 ? '' : 's'} · ${pctText(song.skipRatePct)} of its plays` : 'No skips yet'),
+      miniStat('Most skipped artist', artist && artist.name ? artist.name : '-', artist ? `${fmtNum(artist.skips)} skips across ${fmtNum(artist.songs)} song${Number(artist.songs) === 1 ? '' : 's'}` : 'No skips yet'),
+      miniStat('Peak skip hour', topHour >= 0 && Number(sk.topHourCount) > 0 ? fmtHour(topHour) : '-', topHour >= 0 && Number(sk.topHourCount) > 0 ? `${fmtNum(sk.topHourCount)} skip${Number(sk.topHourCount) === 1 ? '' : 's'} · ${pctText(pctOf(sk.topHourCount, total))} of skips` : 'No skips yet'),
+      miniStat('Deepest skip', deepest ? `${Math.round(Number(deepest.pct) || 0)}% in` : '-', deepest ? `${esc(deepest.title)} — ${esc(deepest.artist)} · ${fmtShortTime(deepest.positionSec)} of ${fmtShortTime(deepest.durationSec)}` : 'No skips yet')
+    ].join('');
+    const buckets = [
+      { label: '0-10% · first few seconds', color: '#4fffd0' },
+      { label: '10-25% · barely started', color: '#62ecff' },
+      { label: '25-50% · finding its feet', color: '#6e8bff' },
+      { label: '50-75% · past the halfway mark', color: '#9d7bff' },
+      { label: '75-90% · almost made it', color: '#ff8bd4' },
+      { label: '90-100% · right at the end', color: '#ff4fc4' }
+    ];
+    const counts = Array.isArray(sk.depthBuckets) && sk.depthBuckets.length === 6 ? sk.depthBuckets.map((v) => Number(v) || 0) : new Array(6).fill(0);
+    if (depthEl) depthEl.innerHTML = insightBars(buckets.map((b, i) => ({
+      label: b.label,
+      value: counts[i],
+      pct: pctOf(counts[i], total),
+      color: b.color,
+      right: `<b>${fmtNum(counts[i])}</b> skip${counts[i] === 1 ? '' : 's'} · ${pctText(pctOf(counts[i], total))}`
+    })), { empty: 'No skips yet.' });
+    const topSongs = Array.isArray(sk.topSongs) ? sk.topSongs.slice(0, 5) : [];
+    if (songsEl) songsEl.innerHTML = insightBars(topSongs.map((x, i) => ({
+      label: `${x.title || 'Unknown title'} — ${x.artist || 'Unknown artist'}`,
+      value: Number(x.skips) || 0,
+      color: PALETTE[i % PALETTE.length],
+      right: `<b>${fmtNum(x.skips)}</b> skip${Number(x.skips) === 1 ? '' : 's'} · ${pctText(pctOf(x.skips, total))}`,
+      sub: `${fmtNum(x.plays)} play${Number(x.plays) === 1 ? '' : 's'} · ${pctText(x.skipRatePct)} of its plays skipped`
+    })), { empty: 'No skipped songs yet.' });
+    if (footEl) {
+      const bits = [];
+      if (topHours.length) bits.push('Top skip hours: ' + topHours.map((x) => `${fmtHour(x.h)} (${fmtNum(x.v)})`).join(', '));
+      if (sk.topSource && sk.topSource.name) bits.push(`Most skips on ${sk.topSource.name} (${fmtNum(sk.topSource.skips)})`);
+      if (Number(sk.lostSeconds) > 0) bits.push(`${fmtShortTime(sk.lostSeconds)} left on the table before skips`);
+      footEl.textContent = bits.join(' · ');
+    }
+  }
+
   function renderInsights(data, s, mode) {
     if (!s) return;
     renderPersona(s);
@@ -975,6 +1047,7 @@
     renderDeepGenres(s);
     renderArtistDepth(s);
     renderSourceMix(data || {});
+    renderSkips(s);
     renderHabits(s, data || {});
     renderRecords(s, data || {});
     renderTrends(s, data || {});
@@ -1251,6 +1324,23 @@
       current: {
         active: true, playing: true, title: 'I Love You', artist: 'Loote',
         album: 'I Love You', genre: 'Pop', artUrl: '', position: 42, duration: 173
+      },
+      skips: {
+        total: 83, eligible: 1180, ratePct: 7.0, avgDepthPct: 38.4, avgDepthSec: 71.5, lostSeconds: 6420,
+        hourly: [1, 0, 2, 0, 0, 0, 1, 2, 3, 4, 5, 4, 6, 7, 5, 4, 6, 7, 8, 8, 10, 6, 3, 1],
+        depthBuckets: [30, 11, 18, 14, 7, 3],
+        topHour: 20, topHourCount: 9,
+        mostSkippedSong: { title: 'All The Time', artist: 'Loote', skips: 6, plays: 29, skipRatePct: 20.7 },
+        mostSkippedArtist: { name: 'Loote', skips: 21, songs: 6 },
+        topSource: { name: 'Opera GX', skips: 61 },
+        deepest: { title: 'Cruel Summer', artist: 'Taylor Swift', pct: 96.0, positionSec: 165, durationSec: 172, at: new Date().toISOString(), source: 'Opera GX' },
+        topSongs: [
+          { title: 'All The Time', artist: 'Loote', skips: 6, plays: 29, skipRatePct: 20.7 },
+          { title: 'No Good', artist: 'Loote', skips: 5, plays: 39, skipRatePct: 12.8 },
+          { title: 'greedy', artist: 'Tate McRae', skips: 5, plays: 21, skipRatePct: 23.8 },
+          { title: 'Flowers', artist: 'Miley Cyrus', skips: 4, plays: 15, skipRatePct: 26.7 },
+          { title: 'Backseat', artist: 'Loote', skips: 4, plays: 33, skipRatePct: 12.1 }
+        ]
       }
     };
   }
