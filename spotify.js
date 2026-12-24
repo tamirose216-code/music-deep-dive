@@ -407,11 +407,12 @@
   // ---------- demo data ----------
   function buildDemo() {
     const now = Date.now();
-    const mkTrack = (title, artist, album, ms) => ({ id: '', title, artist, artists: [artist], album, albumArt: '', url: 'https://open.spotify.com/', durationMs: ms, explicit: false });
+    const looteArt = 'https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/93/79/ca/9379cafb-2eb6-0f2b-2337-167551c00960/19UMGIM49896.rgb.jpg/300x300bb.jpg';
+    const mkTrack = (title, artist, album, ms, albumArt) => ({ id: '', title, artist, artists: [artist], album, albumArt: albumArt || '', url: 'https://open.spotify.com/', durationMs: ms, explicit: false });
     const mkArtist = (name, genres) => ({ id: '', name, image: '', url: 'https://open.spotify.com/', genres });
     const rotate = (arr, n) => arr.slice(n).concat(arr.slice(0, n));
     const tracks = [
-      mkTrack('I Love You', 'Loote', 'single', 208000),
+      mkTrack("She's All Yours", 'Loote', 'lost - EP', 162000, looteArt),
       mkTrack('Espresso', 'Sabrina Carpenter', "Short n' Sweet", 175000),
       mkTrack('Cruel Summer', 'Taylor Swift', 'Lover', 178000),
       mkTrack('Blinding Lights', 'The Weeknd', 'After Hours', 200000),

@@ -472,6 +472,7 @@ h1 {
 .fact { display: flex; gap: 11px; align-items: flex-start; padding: 11px 12px; border-radius: 13px; background: color-mix(in srgb, var(--t-purple) 6%, transparent); border: 1px solid color-mix(in srgb, var(--t-purple) 10%, transparent); font-size: 13px; line-height: 1.45; color: var(--t-text); font-weight: 600; }
 .fact b { color: var(--t-pink-soft); }
 .fact-ico { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; background: color-mix(in srgb, var(--t-pink) 14%, transparent); color: var(--t-pink-soft); margin-top: -1px; }
+.fact-ico svg { width: 16px; height: 16px; display: block; }
 
 /* ---------- Albums ---------- */
 .albums-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }

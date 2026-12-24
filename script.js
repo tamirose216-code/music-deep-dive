@@ -305,6 +305,8 @@
     </div>`).join('');
   }
 
+  const ROSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="fact-rose-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8bd4"/><stop offset="0.5" stop-color="#c9b6ff"/><stop offset="1" stop-color="#62ecff"/></linearGradient></defs><path fill="url(#fact-rose-gradient)" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>';
+
   function renderFacts(s, mode) {
     const el = $('fun-facts');
     const total = Number(s.totalPlays) || 0;
@@ -325,7 +327,7 @@
     }
     if (s.topSong) {
       const pct = total > 0 ? (s.topSong.plays / total) * 100 : 0;
-      facts.push(['♥', `Your most played song is <b>${esc(s.topSong.title)}</b> by <b>${esc(s.topSong.artist)}</b> with <b>${fmtNum(s.topSong.plays)}</b> plays — ${pct.toFixed(1)}% of your plays.`]);
+      facts.push([ROSE_ICON, `Your most played song is <b>${esc(s.topSong.title)}</b> by <b>${esc(s.topSong.artist)}</b> with <b>${fmtNum(s.topSong.plays)}</b> plays — ${pct.toFixed(1)}% of your plays.`]);
     }
     if (s.topAlbum) {
       const pct = total > 0 ? (s.topAlbum.plays / total) * 100 : 0;
@@ -1291,8 +1293,9 @@
   }
 
   function buildDemo() {
+    const looteArt = 'https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/93/79/ca/9379cafb-2eb6-0f2b-2337-167551c00960/19UMGIM49896.rgb.jpg/300x300bb.jpg';
     const songs = [
-      ['I Love You', 'Loote', 'single', 'Pop', 68, 17340],
+      ["She's All Yours", 'Loote', 'lost - EP', 'Pop', 68, 17340, looteArt],
       ['High Without Your Love', 'Loote', 'High Without Your Love', 'Pop', 54, 13932],
       ['This Is How U Feel', 'Loote', 'This Is How U Feel', 'Pop', 47, 12690],
       ['No Good', 'Loote', 'No Good', 'Pop', 39, 9048],
@@ -1304,8 +1307,8 @@
       ['Levitating', 'Dua Lipa', 'Future Nostalgia', 'Pop', 19, 5909],
       ['Blinding Lights', 'The Weeknd', 'After Hours', 'Pop', 17, 5474],
       ['Flowers', 'Miley Cyrus', 'Endless Summer Vacation', 'Pop', 15, 4500]
-    ].map(([title, artist, album, genre, plays, seconds], i) => ({
-      title, artist, album, genre, artUrl: '', plays, seconds,
+    ].map(([title, artist, album, genre, plays, seconds, artUrl], i) => ({
+      title, artist, album, genre, artUrl: artUrl || '', plays, seconds,
       durationSec: Math.round(seconds / plays),
       lastPlayedAt: new Date(Date.now() - i * 3600 * 1000).toISOString()
     }));
@@ -1332,7 +1335,7 @@
     const topGenreDemo = { name: genres[0].name, plays: genres[0].plays, seconds: genres[0].seconds, artists: genres[0].artists };
 
     const albums = [
-      ['I Love You', 'Loote', 'Pop', 112, 24700],
+      ['lost - EP', 'Loote', 'Pop', 112, 24700, looteArt],
       ['High Without Your Love', 'Loote', 'Pop', 86, 18300],
       ['Lover', 'Taylor Swift', 'Pop', 64, 17840],
       ['Short n\' Sweet', 'Sabrina Carpenter', 'Pop', 58, 13920],
@@ -1340,14 +1343,14 @@
       ['Think Later', 'Tate McRae', 'Pop', 39, 9420],
       ['After Hours', 'The Weeknd', 'R&B', 33, 9880],
       ['Endless Summer Vacation', 'Miley Cyrus', 'Pop', 28, 7820]
-    ].map(([album, artist, genre, plays, seconds]) => ({ album, artist, genre, artUrl: '', plays, seconds }));
+    ].map(([album, artist, genre, plays, seconds, artUrl]) => ({ album, artist, genre, artUrl: artUrl || '', plays, seconds }));
 
     const recent = [];
     for (let i = 0; i < 16; i++) {
       const song = songs[i % songs.length];
       const minutesAgo = i === 0 ? 2 : i * 17 + 3;
       recent.push({
-        title: song.title, artist: song.artist, album: song.album, genre: song.genre, artUrl: '',
+        title: song.title, artist: song.artist, album: song.album, genre: song.genre, artUrl: song.artUrl || '',
         at: new Date(Date.now() - minutesAgo * 60000).toISOString(),
         ago: minutesAgo < 60 ? `${minutesAgo}m ago` : `${Math.floor(minutesAgo / 60)}h ago`
       });
@@ -1399,8 +1402,8 @@
       hourly,
       weekday,
       current: {
-        active: true, playing: true, title: 'I Love You', artist: 'Loote',
-        album: 'I Love You', genre: 'Pop', artUrl: '', position: 42, duration: 173
+        active: true, playing: true, title: "She's All Yours", artist: 'Loote',
+        album: 'lost - EP', genre: 'Pop', artUrl: looteArt, position: 42, duration: 162
       },
       skips: {
         total: 83, eligible: 1180, ratePct: 7.0, avgDepthPct: 38.4, avgDepthSec: 71.5, lostSeconds: 6420,

@@ -272,19 +272,20 @@
       ['Olivia Rodrigo', 14, 3100], ['Chappell Roan', 12, 2700], ['Billie Eilish', 10, 2250], ['Loote', 9, 1560],
       ['Gracie Abrams', 8, 1750], ['Ariana Grande', 7, 1500]
     ].map(([name, plays, seconds]) => ({ name, plays, seconds, songCount: Math.max(1, Math.round(plays / 4)) }));
+    const looteArt = 'https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/93/79/ca/9379cafb-2eb6-0f2b-2337-167551c00960/19UMGIM49896.rgb.jpg/300x300bb.jpg';
     const pcSongs = [
-      ['I Love You', 'Loote', 'single', 14, 2420], ['High Without Your Love', 'Loote', 'High Without Your Love', 12, 2080],
+      ["She's All Yours", 'Loote', 'lost - EP', 14, 2420, looteArt], ['High Without Your Love', 'Loote', 'High Without Your Love', 12, 2080],
       ['Espresso', 'Sabrina Carpenter', "Short n' Sweet", 11, 1920], ['Cruel Summer', 'Taylor Swift', 'Lover', 10, 2350],
       ['Blinding Lights', 'The Weeknd', 'After Hours', 9, 1800], ['Hot in Herre', 'Nelly', 'Nellyville', 8, 1830]
-    ].map(([title, artist, album, plays, seconds]) => ({ title, artist, album, plays, seconds, genre: 'Pop', artUrl: '' }));
+    ].map(([title, artist, album, plays, seconds, artUrl]) => ({ title, artist, album, plays, seconds, genre: 'Pop', artUrl: artUrl || '' }));
     const phoneSongs = [
       ['vampire', 'Olivia Rodrigo', 'GUTS', 8, 2150], ['Good Luck, Babe!', 'Chappell Roan', 'Good Luck, Babe!', 7, 1750],
-      ['BIRDS OF A FEATHER', 'Billie Eilish', 'HIT ME HARD AND SOFT', 6, 1450], ['I Love You', 'Loote', 'single', 6, 1040],
+      ['BIRDS OF A FEATHER', 'Billie Eilish', 'HIT ME HARD AND SOFT', 6, 1450], ["She's All Yours", 'Loote', 'lost - EP', 6, 1040, looteArt],
       ['That’s So True', 'Gracie Abrams', 'The Secret of Us', 5, 1400]
-    ].map(([title, artist, album, plays, seconds]) => ({ title, artist, album, plays, seconds, genre: 'Pop', artUrl: '' }));
+    ].map(([title, artist, album, plays, seconds, artUrl]) => ({ title, artist, album, plays, seconds, genre: 'Pop', artUrl: artUrl || '' }));
     const nowIso = new Date().toISOString();
     const mkRecent = (songs, source) => songs.slice(0, 6).map((s, i) => ({
-      title: s.title, artist: s.artist, album: s.album, genre: s.genre, artUrl: '',
+      title: s.title, artist: s.artist, album: s.album, genre: s.genre, artUrl: s.artUrl || '',
       at: new Date(Date.now() - (i + 1) * 37 * 60000).toISOString(), ago: `${(i + 1) * 37}m ago`, live: i % 3 === 0, source
     }));
     const pcRaw = {

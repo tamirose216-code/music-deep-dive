@@ -109,6 +109,7 @@
     var now = new Date();
     var weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
     var dateLabel = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    var looteArt = 'https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/93/79/ca/9379cafb-2eb6-0f2b-2337-167551c00960/19UMGIM49896.rgb.jpg/300x300bb.jpg';
     return {
       date: now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'),
       dateLabel: dateLabel,
@@ -118,12 +119,12 @@
       minutes: 138,
       uniqueArtists: 27,
       uniqueSongs: 36,
-      topSong: { title: 'I Love You', artist: 'Loote', album: 'single', artUrl: '', plays: 6, seconds: 1240 },
+      topSong: { title: "She's All Yours", artist: 'Loote', album: 'lost - EP', artUrl: looteArt, plays: 6, seconds: 1240 },
       topArtist: { name: 'Loote', plays: 12, seconds: 2810 },
       topGenre: { name: 'Pop', plays: 27, seconds: 5310, sharePct: 64 },
       topAlbum: { album: 'High Without Your Love', artist: 'Loote', artUrl: '', plays: 8, seconds: 1620 },
       topSongs: [
-        { title: 'I Love You', artist: 'Loote', album: 'single', artUrl: '', plays: 6, seconds: 1240 },
+        { title: "She's All Yours", artist: 'Loote', album: 'lost - EP', artUrl: looteArt, plays: 6, seconds: 1240 },
         { title: 'High Without Your Love', artist: 'Loote', album: 'High Without Your Love', artUrl: '', plays: 5, seconds: 980 },
         { title: 'Espresso', artist: 'Sabrina Carpenter', album: "Short n' Sweet", artUrl: '', plays: 4, seconds: 700 },
         { title: 'Cruel Summer', artist: 'Taylor Swift', album: 'Lover', artUrl: '', plays: 3, seconds: 560 },
