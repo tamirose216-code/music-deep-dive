@@ -1,7 +1,8 @@
 // Milestone fireworks for the Rose Rewind dashboard.
 //
-// Every 100th tracked song launches a show of cyan, magenta and purple fireworks.
-// Every 1,000th launches a BIG TIME HUGE show: bigger shells, double volleys,
+// Every 100th song played on stream launches a show of cyan, magenta and purple
+// fireworks, nudged slightly cooler for on-stream milestones.
+// Every 1,000th on-stream song launches a BIG TIME HUGE show: bigger shells, double volleys,
 // extra child bursts, a long continuous barrage and a rapid-fire finale.
 (function () {
   'use strict';
@@ -31,9 +32,9 @@
       thousand: { rate: 6.2, particles: 184, radius: 0.270, flower: 0, willow: 73, ring: 14, double: 13, peony: 0, children: 2.35, duration: 13.5, finale: 14, volley: 2 }
     },
     cards: {
-      // The celebration card that flashes on screen with the fireworks.
-      hundred: { kicker: '\u266a Song Milestone \u266a', sub: 'songs listened \u2014 keep the music going!', subRandom: false, seconds: 5.5 },
-      thousand: { kicker: '\u2605 BIG TIME HUGE MILESTONE \u2605', sub: 'SONGS LISTENED \u2014 WHAT A MASSIVE ACHIEVEMENT!', subRandom: false, seconds: 11 }
+      // The on-stream celebration card that flashes on screen with the fireworks.
+      hundred: { kicker: '\u266a On Stream Milestone \u266a', sub: 'songs on stream \u2014 keep the music going!', subRandom: false, seconds: 5.5 },
+      thousand: { kicker: '\u2605 BIG TIME HUGE ON STREAM MILESTONE \u2605', sub: 'SONGS ON STREAM \u2014 WHAT A MASSIVE ACHIEVEMENT!', subRandom: false, seconds: 11 }
     }
   };
   const EFFECT_RANGES = {
@@ -105,11 +106,36 @@
     const base = hexToRgb(hex);
     return [base, mixRgb(base, [0, 0, 0], 0.18), mixRgb(base, [255, 255, 255], 0.34)];
   }
+  // On-stream milestones shift the whole palette slightly cooler than the studio colors.
+  const STREAM_HUE_SHIFT = -12;
+  function shiftHueHex(hex, deg) {
+    const rgb = hexToRgb(hex).map(function (v) { return v / 255; });
+    const r = rgb[0], g = rgb[1], b = rgb[2];
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    const d = max - min;
+    if (!d) return hex;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    let h = max === r ? ((g - b) / d + (g < b ? 6 : 0)) : (max === g ? ((b - r) / d + 2) : ((r - g) / d + 4));
+    h = ((((h * 60 + deg) % 360) + 360) % 360) / 360;
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    const hue2rgb = function (t) {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    const toHex = function (v) { return Math.round(v * 255).toString(16).padStart(2, '0'); };
+    return '#' + toHex(hue2rgb(h + 1 / 3)) + toHex(hue2rgb(h)) + toHex(hue2rgb(h - 1 / 3));
+  }
   function buildFamilies(colors) {
     return {
-      primary: buildFamily(colors.primary),
-      secondary: buildFamily(colors.secondary),
-      accent: buildFamily(colors.accent)
+      primary: buildFamily(shiftHueHex(colors.primary, STREAM_HUE_SHIFT)),
+      secondary: buildFamily(shiftHueHex(colors.secondary, STREAM_HUE_SHIFT)),
+      accent: buildFamily(shiftHueHex(colors.accent, STREAM_HUE_SHIFT))
     };
   }
   function clampNum(v, lo, hi, fallback) {
@@ -792,9 +818,9 @@
   }
 
   /**
-   * Start a milestone fireworks show.
-   *   'hundred' / 100  -> regular every-100th-song celebration
-   *   'thousand' / 1000 / true -> BIG TIME HUGE every-1,000th-song show
+   * Start an on-stream milestone fireworks show.
+   *   'hundred' / 100  -> regular every-100th-on-stream-song celebration
+   *   'thousand' / 1000 / true -> BIG TIME HUGE every-1,000th-on-stream-song show
    */
   function start(kind, milestone) {
     if (!ensureCanvas()) return null;

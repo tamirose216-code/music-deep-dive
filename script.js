@@ -860,24 +860,27 @@
 
     const milestonesEl = $('insight-milestones');
     if (milestonesEl) {
-      const next100 = total > 0 ? (Math.floor(total / 100) + 1) * 100 : 100;
-      const next1000 = total > 0 ? (Math.floor(total / 1000) + 1) * 1000 : 1000;
+      // Milestones count on-stream plays; demo/snapshots without a stream bucket fall back to the shown total.
+      const streamTotal = data && data.stream ? Number(data.stream.totalPlays) : NaN;
+      const milestoneTotal = Number.isFinite(streamTotal) ? streamTotal : total;
+      const next100 = milestoneTotal > 0 ? (Math.floor(milestoneTotal / 100) + 1) * 100 : 100;
+      const next1000 = milestoneTotal > 0 ? (Math.floor(milestoneTotal / 1000) + 1) * 1000 : 1000;
       const prev100 = Math.max(0, next100 - 100);
       const prev1000 = Math.max(0, next1000 - 1000);
-      const pct100 = total <= 0 ? 0 : clampPct(((total - prev100) / 100) * 100);
-      const pct1000 = total <= 0 ? 0 : clampPct(((total - prev1000) / Math.min(1000, next1000)) * 100);
+      const pct100 = milestoneTotal <= 0 ? 0 : clampPct(((milestoneTotal - prev100) / 100) * 100);
+      const pct1000 = milestoneTotal <= 0 ? 0 : clampPct(((milestoneTotal - prev1000) / Math.min(1000, next1000)) * 100);
       const since = fmtDate(s.trackingSince);
       const daysTracked = s.trackingSince ? Math.max(1, Math.ceil((Date.now() - new Date(s.trackingSince).getTime()) / 86400000)) : 0;
       milestonesEl.innerHTML = `
         <div class="milestone-item">
-          <div class="milestone-top"><span>Next 100-song fireworks</span><b>${fmtNum(next100)}</b></div>
+          <div class="milestone-top"><span>Next 100 on-stream fireworks</span><b>${fmtNum(next100)}</b></div>
           <div class="milestone-track"><div class="milestone-fill cyan" style="width:${pct100}%"></div></div>
-          <div class="milestone-sub">${fmtNum(total)} plays · ${fmtNum(Math.max(0, next100 - total))} to go</div>
+          <div class="milestone-sub">${fmtNum(milestoneTotal)} songs on stream · ${fmtNum(Math.max(0, next100 - milestoneTotal))} to go</div>
         </div>
         <div class="milestone-item">
-          <div class="milestone-top"><span>Next huge 1,000-song show</span><b>${fmtNum(next1000)}</b></div>
+          <div class="milestone-top"><span>Next huge 1,000 on-stream show</span><b>${fmtNum(next1000)}</b></div>
           <div class="milestone-track"><div class="milestone-fill pink" style="width:${pct1000}%"></div></div>
-          <div class="milestone-sub">${fmtNum(total)} plays · ${fmtNum(Math.max(0, next1000 - total))} to go</div>
+          <div class="milestone-sub">${fmtNum(milestoneTotal)} songs on stream · ${fmtNum(Math.max(0, next1000 - milestoneTotal))} to go</div>
         </div>
         <div class="milestone-meta">${since ? `Tracking since ${esc(since)}` : 'Tracking starts with your first play'}${daysTracked ? ` · ${fmtNum(daysTracked)} day${daysTracked === 1 ? '' : 's'} tracked` : ''} · ${fmtNum(s.activeDays)} active day${s.activeDays === 1 ? '' : 's'}</div>`;
     }
@@ -1392,7 +1395,7 @@
 
   const DEMO_DATA = DEMO ? buildDemo() : null;
 
-  // ---------- Milestone fireworks (every 100th, BIG TIME HUGE every 1,000th) ----------
+  // ---------- On-stream milestone fireworks (every 100th, BIG TIME HUGE every 1,000th while live) ----------
   let lastTotalPlays = null;
   let milestoneBannerTimer = 0;
 
@@ -1430,8 +1433,8 @@
         if (cards) cardCfg = cards[huge ? 'thousand' : 'hundred'];
       } catch (e) {}
     }
-    const defaultKicker = huge ? '★ BIG TIME HUGE MILESTONE ★' : '♪ Song Milestone ♪';
-    const defaultSub = huge ? 'SONGS LISTENED — WHAT A MASSIVE ACHIEVEMENT!' : 'songs listened — keep the music going!';
+    const defaultKicker = huge ? '★ BIG TIME HUGE ON STREAM MILESTONE ★' : '♪ On Stream Milestone ♪';
+    const defaultSub = huge ? 'SONGS ON STREAM — WHAT A MASSIVE ACHIEVEMENT!' : 'songs on stream — keep the music going!';
     const kicker = cardCfg && typeof cardCfg.kicker === 'string' ? cardCfg.kicker : defaultKicker;
     let sub = cardCfg && typeof cardCfg.sub === 'string' ? cardCfg.sub : defaultSub;
     if (cardCfg && cardCfg.subRandom && window.RoseRewindCelebrateStats) {
@@ -1679,7 +1682,7 @@
       const res = await fetch(STATS_URL, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      trackTotalPlays(data.totalPlays);
+      trackTotalPlays(data.stream && data.stream.totalPlays);
       renderStats(data);
     } catch (e) {
       console.warn('[music-stats] refresh failed:', e);

@@ -281,8 +281,8 @@
     if (cardTabT) { cardTabT.classList.toggle('active', !isHundred); cardTabT.setAttribute('aria-selected', isHundred ? 'false' : 'true'); }
     $('fw-copy-other').textContent = isHundred ? 'Copy 1,000th → 100th' : 'Copy 100th → 1,000th';
     $('fw-show-sub').textContent = isHundred
-      ? 'Editing the regular 100th-song show.'
-      : 'Editing the huge 1,000th-song show.';
+      ? 'Editing the regular 100th on-stream song show.'
+      : 'Editing the huge 1,000th on-stream song show.';
     var cc = cfg.cards && cfg.cards[activeShow] ? cfg.cards[activeShow] : FW.defaults.cards[activeShow];
     var kickerInput = $('fw-card-kicker'), subInput = $('fw-card-sub'), secInput = $('fw-card-seconds'), subModeSel = $('fw-card-submode');
     if (kickerInput) { kickerInput.value = cc.kicker; kickerInput.placeholder = FW.defaults.cards[activeShow].kicker; }
@@ -294,7 +294,7 @@
     if (subModeSel) subModeSel.value = cc.subRandom ? 'random' : 'custom';
     if (secInput) secInput.value = cc.seconds;
     var cardLabel = $('fw-card-show-label');
-    if (cardLabel) cardLabel.textContent = isHundred ? 'Editing the 100th milestone card.' : 'Editing the 1,000th milestone card.';
+    if (cardLabel) cardLabel.textContent = isHundred ? 'Editing the 100th on-stream milestone card.' : 'Editing the 1,000th on-stream milestone card.';
     updateCardPreviewLine();
   }
 
@@ -331,7 +331,7 @@
     var cc = cfg.cards && cfg.cards[activeShow] ? cfg.cards[activeShow] : FW.defaults.cards[activeShow];
     var countLabel = activeShow === 'thousand' ? '1,000' : '100';
     var subText = cardSubText(cc);
-    el.innerHTML = '<span class="fs-cp-label">Card preview \u00b7 ' + (activeShow === 'thousand' ? '1,000th' : '100th') + ' song' + (cc.subRandom ? ' \u00b7 random stat' : '') + '</span>' +
+    el.innerHTML = '<span class="fs-cp-label">Card preview \u00b7 ' + (activeShow === 'thousand' ? '1,000th' : '100th') + ' on-stream song' + (cc.subRandom ? ' \u00b7 random stat' : '') + '</span>' +
       (cc.kicker ? '<span class="mb-kicker">' + escHtml(cc.kicker) + '</span>' : '') +
       '<strong>' + countLabel + '</strong>' +
       (subText ? '<span class="mb-sub">' + escHtml(subText) + '</span>' : '') +
@@ -557,8 +557,8 @@
     }
     if (hint) {
       hint.textContent = off
-        ? 'Fireworks and milestone pop-ups are OFF on the dashboard. Test previews below still work.'
-        : 'Fireworks and milestone pop-ups are ON for the dashboard.';
+        ? 'Fireworks and on-stream milestone pop-ups are OFF on the dashboard. Test previews below still work.'
+        : 'Fireworks and on-stream milestone pop-ups are ON for the dashboard.';
     }
   }
 

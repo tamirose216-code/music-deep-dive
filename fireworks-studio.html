@@ -55,7 +55,7 @@
 
     <header class="studio-hero">
       <h1>Fireworks <span class="grad">Studio</span></h1>
-      <p class="sub">Make the 100th and 1,000th milestone shows yours. Every change applies live and saves in this browser.</p>
+      <p class="sub">Make the 100th and 1,000th on-stream milestone shows yours. Every change applies live and saves in this browser.</p>
     </header>
 
     <div class="fs-preview-bar" aria-label="Preview controls">
@@ -72,10 +72,10 @@
         <span class="fs-card-sub" style="margin:0">The card that flashes across the screen with the fireworks.</span>
       </div>
       <div class="fs-target-tabs" role="tablist" aria-label="Which celebration card to edit">
-        <button type="button" class="fs-target-tab active" id="fw-card-tab-hundred" data-show="hundred" role="tab" aria-selected="true">100th milestone card</button>
-        <button type="button" class="fs-target-tab" id="fw-card-tab-thousand" data-show="thousand" role="tab" aria-selected="false">1,000th milestone card</button>
+        <button type="button" class="fs-target-tab active" id="fw-card-tab-hundred" data-show="hundred" role="tab" aria-selected="true">100th on-stream card</button>
+        <button type="button" class="fs-target-tab" id="fw-card-tab-thousand" data-show="thousand" role="tab" aria-selected="false">1,000th on-stream card</button>
       </div>
-      <p class="fs-card-sub" id="fw-card-show-label">Editing the 100th milestone card.</p>
+      <p class="fs-card-sub" id="fw-card-show-label">Editing the 100th on-stream milestone card.</p>
       <div class="fs-card-fields">
         <label class="fs-card-field"><span>Kicker text (small line above the number)</span><input type="text" id="fw-card-kicker" maxlength="70" autocomplete="off" /></label>
         <label class="fs-card-field"><span>Subtext source</span>
@@ -90,7 +90,7 @@
       <div class="fs-card-preview" id="fw-card-preview" aria-live="polite"></div>
       <div class="fs-card-editor-actions">
         <button type="button" class="fs-mini-btn" id="fw-card-preview-btn">Flash celebration card preview</button>
-        <span class="fs-card-editor-hint">Leave a text box empty to hide that line. <b>Random listening stat</b> picks a fresh stat each time the card flashes — like “60% of Tami's music is listened to on stream”. Card colors follow your Change Theme palette. Use the tabs above to edit the 1,000th card.</span>
+        <span class="fs-card-editor-hint">Leave a text box empty to hide that line. <b>Random listening stat</b> picks a fresh stat each time the card flashes — like “60% of Tami's music is listened to on stream”. The on-stream card uses your Change Theme cyan stream color, and on-stream fireworks are nudged slightly cooler than your firework colors. Use the tabs above to edit the 1,000th card.</span>
       </div>
     </article>
 
@@ -99,10 +99,10 @@
         <h2>Celebrations &amp; fireworks</h2>
         <span class="fs-celebrations-state" id="fw-celebrations-state">ON</span>
       </div>
-      <p class="fs-card-sub" style="margin:0">Every 100th and 1,000th song normally launches fireworks and a milestone pop-up on the dashboard. Not a streamer? Turn celebrations off — your Fireworks Studio settings are kept, and the Test previews below still work.</p>
+      <p class="fs-card-sub" style="margin:0">Every 100th and 1,000th song played on stream normally launches fireworks and a milestone pop-up on the dashboard. Not a streamer? Turn celebrations off — your Fireworks Studio settings are kept, and the Test previews below still work.</p>
       <div class="fs-celebrations-actions">
         <button type="button" class="fs-celebrate-toggle" id="fw-toggle-celebrations" aria-pressed="false">Turn off celebrations / fireworks</button>
-        <span class="fs-celebrations-hint" id="fw-celebrations-hint">Fireworks and milestone pop-ups are ON for the dashboard.</span>
+        <span class="fs-celebrations-hint" id="fw-celebrations-hint">Fireworks and on-stream milestone pop-ups are ON for the dashboard.</span>
       </div>
     </article>
 
@@ -171,15 +171,15 @@
         <button type="button" class="fs-mini-btn" id="fw-copy-other">Copy 1,000th → 100th</button>
       </div>
       <div class="fs-target-tabs" role="tablist" aria-label="Which milestone to edit">
-        <button type="button" class="fs-target-tab active" id="fw-tab-hundred" data-show="hundred" role="tab" aria-selected="true">100th milestone</button>
-        <button type="button" class="fs-target-tab" id="fw-tab-thousand" data-show="thousand" role="tab" aria-selected="false">1,000th milestone</button>
+        <button type="button" class="fs-target-tab active" id="fw-tab-hundred" data-show="hundred" role="tab" aria-selected="true">100th on-stream milestone</button>
+        <button type="button" class="fs-target-tab" id="fw-tab-thousand" data-show="thousand" role="tab" aria-selected="false">1,000th on-stream milestone</button>
       </div>
-      <p class="fs-card-sub" id="fw-show-sub">Editing the regular 100th-song show.</p>
+      <p class="fs-card-sub" id="fw-show-sub">Editing the regular 100th on-stream song show.</p>
       <div class="fs-controls" id="fw-show-controls"></div>
       <div class="fs-pattern-note"><b>Pattern mix:</b> Flower, Willow, Ring, Double and Peony weights are normalized automatically — dragging one slider changes everyone’s share. Mix values are shown as the final share.</div>
       <div class="fs-footer-actions">
         <button type="button" class="fs-reset" id="fw-reset">Reset everything to Neon Rose</button>
-        <span class="fs-note">These settings power the real 100th / 1,000th milestone fireworks on the dashboard (and the public snapshot).</span>
+        <span class="fs-note">These settings power the real 100th / 1,000th on-stream milestone fireworks on the dashboard (and the public snapshot).</span>
       </div>
     </article>
   <footer class="fs-site-footer" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;color:var(--dim);font-size:12px;font-weight:600;">
