@@ -75,6 +75,15 @@ body {
 .topbar { display: flex; align-items: center; justify-content: flex-start; gap: 10px 18px; flex-wrap: wrap; margin-bottom: 14px; }
 .topbar .eyebrow { margin-bottom: 0; flex: 0 1 auto; align-items: center; }
 .topbar-actions { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+.sales-preview-brand { color: var(--t-cyan-soft); font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 800; }
+.sales-preview-controls { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid color-mix(in srgb, var(--t-cyan) 36%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--t-bg) 78%, var(--t-cyan) 22%); }
+.sales-preview-controls[hidden], .sales-preview-brand[hidden] { display: none !important; }
+.sales-preview-label { padding: 0 5px; color: var(--t-cyan-soft); font-size: 10px; font-weight: 800; }
+.sales-preview-button { min-width: 56px; padding: 6px 11px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--t-cyan-soft); font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 900; cursor: pointer; }
+.sales-preview-button[aria-pressed="true"] { border-color: color-mix(in srgb, var(--t-cyan) 48%, transparent); background: color-mix(in srgb, var(--t-cyan) 18%, transparent); color: var(--t-cyan-soft); }
+.sales-preview-button:hover { color: var(--t-pink-soft); }
+.sales-preview-button:focus-visible { outline: 2px solid var(--t-cyan); outline-offset: 2px; }
+body.sales-preview-free [data-royal-feature] { display: none !important; }
 .topnav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .topnav-link { cursor: pointer; appearance: none; background: none; border: 0; padding: 0; font-family: 'Montserrat', sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .topnav-link:hover { color: var(--t-cyan-soft); }
@@ -117,6 +126,8 @@ a.topnav-link[aria-current="page"] { color: var(--t-cyan-soft); }
   .topnav { gap: 8px 10px; }
   .topnav-link { font-size: 9px; letter-spacing: 0.04em; }
   .pill.sale-soon-pill { padding: 4px 8px; font-size: 8.5px; letter-spacing: 0.07em; }
+  .sales-preview-controls { gap: 2px; padding: 3px; }
+  .sales-preview-button { min-width: 50px; padding: 7px 9px; }
 }
 .pill {
   display: inline-flex;
