@@ -2,45 +2,13 @@
 (function () {
   'use strict';
 
-  const params = new URLSearchParams(window.location.search);
-  const DEMO = params.get('demo') === '1';
-  const SALES_PREVIEW = params.get('preview') === '1';
-  let SALES_TIER = SALES_PREVIEW && params.get('tier')?.toLowerCase() === 'free' ? 'free' : 'royal';
+  const DEMO = new URLSearchParams(window.location.search).get('demo') === '1';
   // Public GitHub Pages copies set window.ROSE_REWIND_SNAPSHOT = true and read
   // stats.json next to the page instead of hitting the private local /stats API.
   const SNAPSHOT = window.ROSE_REWIND_SNAPSHOT === true && !DEMO;
   const STATS_URL = SNAPSHOT ? 'stats.json' : '/stats';
   const $ = (id) => document.getElementById(id);
   const PALETTE = ['#ff4fc4', '#62ecff', '#9d7bff', '#ff8bd4', '#4fffd0', '#6e8bff', '#b8dcff', '#ff6b8b', '#b6ff6b', '#c38bff'];
-
-  if (SALES_PREVIEW) {
-    const controls = $('sales-preview-controls');
-    const brand = $('sales-preview-brand');
-    const tierButtons = controls ? Array.from(controls.querySelectorAll('[data-sales-tier]')) : [];
-    window.ROSE_REWIND_SALES_TIER = SALES_TIER;
-    document.body.classList.add('sales-preview');
-    if (controls) controls.hidden = false;
-    if (brand) brand.hidden = false;
-    tierButtons.forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.salesTier === SALES_TIER));
-      button.addEventListener('click', () => {
-        SALES_TIER = button.dataset.salesTier === 'free' ? 'free' : 'royal';
-        window.ROSE_REWIND_SALES_TIER = SALES_TIER;
-        document.body.classList.toggle('sales-preview-free', SALES_TIER === 'free');
-        if (SALES_TIER === 'free') {
-          const themePanel = $('md-theme-panel');
-          if (themePanel && !themePanel.hidden) themePanel.querySelector('#md-theme-close')?.click();
-        }
-        tierButtons.forEach((tierButton) => {
-          tierButton.setAttribute('aria-pressed', String(tierButton.dataset.salesTier === SALES_TIER));
-        });
-        const url = new URL(window.location.href);
-        url.searchParams.set('tier', SALES_TIER);
-        window.history.replaceState(null, '', url);
-      });
-    });
-    document.body.classList.toggle('sales-preview-free', SALES_TIER === 'free');
-  }
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtNum = (n) => Number(n || 0).toLocaleString('en-US');
@@ -1235,7 +1203,7 @@
     renderRecent(s);
     renderNow(s, data);
     renderInsights(data, s, mode);
-    if (window.RoseRewindMusicFacts && (!SALES_PREVIEW || SALES_TIER !== 'free')) {
+    if (window.RoseRewindMusicFacts) {
       window.RoseRewindMusicFacts.maybeShow(data, {
         enabled: SNAPSHOT || DEMO,
         owner: (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) || 'Tami',
