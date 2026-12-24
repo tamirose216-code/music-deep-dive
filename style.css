@@ -1528,19 +1528,18 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   position: relative;
   z-index: 1;
   display: flex;
-  width: max-content;
-  align-items: center;
+  width: 403px;
   max-width: 100%;
+  align-items: center;
   padding: 5px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--t-purple) 34%, transparent);
   background: color-mix(in srgb, var(--t-bg) 72%, var(--t-purple) 12%);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--t-cyan) 10%, transparent);
 }
-.insights-tabs[data-tab="habits"] { --insights-i: 1; }
-.insights-tabs[data-tab="records"] { --insights-i: 2; }
-.insights-tabs[data-tab="trends"] { --insights-i: 3; }
-/* One pill slides between the four equal-width tabs. */
+/* Deep Stats needs room for its longer label; the other three stay 93px. */
+.insights-tab:first-of-type { flex: 0 0 112px; }
+/* One pill slides between the tabs; script.js matches its left/width to the active tab. */
 .insights-thumb {
   position: absolute;
   top: 5px;
@@ -1552,8 +1551,7 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   background: color-mix(in srgb, var(--t-cyan) 16%, transparent);
   border: 1px solid currentColor;
   box-shadow: 0 0 18px color-mix(in srgb, var(--t-cyan) 22%, transparent);
-  transform: translateX(calc(var(--insights-i, 0) * 100%));
-  transition: transform 0.28s cubic-bezier(0.3, 1.2, 0.5, 1);
+  transition: left 0.28s cubic-bezier(0.3, 1.2, 0.5, 1), width 0.28s cubic-bezier(0.3, 1.2, 0.5, 1);
   pointer-events: none;
 }
 .insights-tab {
@@ -1758,6 +1756,7 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   .skip-stats { grid-template-columns: 1fr; }
   .insights-tabs { width: 100%; }
   .insights-tab { padding: 9px 5px; font-size: 9.5px; letter-spacing: 0.04em; }
+  .insights-tab:first-of-type { flex: 1.25 1 0; }
   .records-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tier-grid { grid-template-columns: 1fr; }
   .clock-strip { grid-template-columns: repeat(24, minmax(15px, 1fr)); overflow-x: auto; padding-bottom: 2px; }

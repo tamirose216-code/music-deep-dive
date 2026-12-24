@@ -1094,12 +1094,22 @@
     const tabs = Array.from(document.querySelectorAll('[data-insights-tab]'));
     const panels = Array.from(document.querySelectorAll('[data-insights-panel]'));
     if (!tabs.length) return;
+    const insightsTabs = $('insights-tabs');
+    const insightsThumb = insightsTabs ? insightsTabs.querySelector('.insights-thumb') : null;
+    function placeInsightsThumb() {
+      if (!insightsTabs || !insightsThumb) return;
+      const active = tabs.find((b) => b.classList.contains('active'));
+      if (!active) return;
+      const wrapRect = insightsTabs.getBoundingClientRect();
+      const btnRect = active.getBoundingClientRect();
+      insightsThumb.style.left = (btnRect.left - wrapRect.left - insightsTabs.clientLeft) + 'px';
+      insightsThumb.style.width = btnRect.width + 'px';
+    }
     tabs.forEach((btn) => {
       btn.addEventListener('click', () => {
         const tab = btn.dataset.insightsTab;
         if (!tab) return;
         activeInsightsTab = tab;
-        const insightsTabs = $('insights-tabs');
         if (insightsTabs) insightsTabs.dataset.tab = tab;
         tabs.forEach((b) => {
           const on = b.dataset.insightsTab === tab;
@@ -1111,8 +1121,11 @@
           panel.classList.toggle('active', on);
           panel.hidden = !on;
         });
+        placeInsightsThumb();
       });
     });
+    placeInsightsThumb();
+    window.addEventListener('resize', placeInsightsThumb);
   }
 
   const MODES = {
