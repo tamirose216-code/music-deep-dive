@@ -1,4 +1,4 @@
-/* Rose Rewind — ROTD Archive: every saved day's Rewind of the Day. */
+/* ROSE ReWIND — ROTD Archive: every saved day's ReWIND of the Day. */
 (function () {
   'use strict';
 
@@ -45,7 +45,7 @@
         hi.push('<div class="ra-hi"><span class="lbl">Top genre</span><span class="val">' + esc(tg.name) + '</span><span class="sub">' + fmtNum(tg.sharePct) + '% of the day</span></div>');
       }
       if (!hi.length) {
-        hi.push('<div class="ra-hi"><span class="lbl">Rewind</span><span class="val">' + esc(d.dateLabel || d.date || '') + '</span></div>');
+        hi.push('<div class="ra-hi"><span class="lbl">ReWIND</span><span class="val">' + esc(d.dateLabel || d.date || '') + '</span></div>');
       }
       return '<article class="' + cls + '">' +
         '<div class="ra-card-head"><span class="ra-tag">' + tag + '</span><span class="ra-date">' + esc(d.dateLabel || d.date || '') + '</span></div>' +
@@ -70,7 +70,7 @@
     } catch (e) {
       $('ra-days').innerHTML = '';
       var empty = $('ra-empty');
-      empty.innerHTML = '<b>Could not load the archive</b>Check that the local Rose Rewind server is running, then reload this page.';
+      empty.innerHTML = '<b>Could not load the archive</b>Check that the local ROSE ReWIND server is running, then reload this page.';
       empty.hidden = false;
     }
   }

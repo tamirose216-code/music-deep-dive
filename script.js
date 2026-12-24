@@ -96,18 +96,46 @@
   const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const WEEKDAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
+  let androidWhyOpen = false;
+  function androidHidden() {
+    try { return window.localStorage.getItem('rr-hide-android') === '1'; } catch (e) { return false; }
+  }
+
   function renderFaves(s, data) {
     const p = s.profile || {};
     const favArtist = p.favoriteArtist || '—';
     const favGenre = p.favoriteGenre || '—';
     const iphone = data && data.sources && data.sources.iphone ? Number(data.sources.iphone.plays) || 0 : 0;
     const android = data && data.sources && data.sources.android ? Number(data.sources.android.plays) || 0 : 0;
+    const hideAndroid = androidHidden();
+    const androidWhy = DEMO
+      ? 'On this demo page the Android figure is sample data, just to show the feature. On a real dashboard Android listens only come from an Android scrobbler connected to ListenBrainz (like Pano Scrobbler) - PC and iPhone plays never count as Android.'
+      : 'Android listens come from ListenBrainz when an Android scrobbler (like Pano Scrobbler) is connected. PC and iPhone plays never count as Android. Hide this chip if you do not use an Android device.';
     $('faves').innerHTML =
       `<a class="fave-chip" href="#top-artists"><span class="dot"></span>Favorite band: <b>${esc(favArtist)}</b></a>` +
       `<a class="fave-chip genre" href="#genre-mix"><span class="dot"></span>Favorite genre: <b>${esc(favGenre)}</b></a>` +
       (s.totalPlays > 0 ? `<a class="fave-chip" href="#top-songs"><span class="dot"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</a>` : '') +
       (iphone > 0 ? `<a class="fave-chip" href="#insight-source-mix" data-royal-feature><span class="dot"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens (${pctText(pctOf(iphone, s.totalPlays))})</a>` : '') +
-      (android > 0 ? `<span class="fave-chip"><span class="dot"></span>From Android: <b>${fmtNum(android)}</b> listens (${pctText(pctOf(android, s.totalPlays))})</span>` : '');
+      (android > 0 && !hideAndroid ? `<span class="fave-chip"><span class="dot"></span>From Android: <b>${fmtNum(android)}</b> listens (${pctText(pctOf(android, s.totalPlays))}) <button type="button" class="fave-mini" data-android-why>Why is this here?</button><button type="button" class="fave-mini" data-android-hide>Hide</button></span>` : '') +
+      (android > 0 && hideAndroid ? `<button type="button" class="fave-chip fave-show-android" data-android-show>Show Android stat</button>` : '') +
+      (android > 0 ? `<div class="fave-why-note"${androidWhyOpen ? '' : ' hidden'}>${androidWhy}</div>` : '');
+    const why = $('faves').querySelector('[data-android-why]');
+    const hide = $('faves').querySelector('[data-android-hide]');
+    const show = $('faves').querySelector('[data-android-show]');
+    const note = $('faves').querySelector('.fave-why-note');
+    if (why && note) why.addEventListener('click', () => {
+      androidWhyOpen = !androidWhyOpen;
+      note.hidden = !androidWhyOpen;
+    });
+    if (hide) hide.addEventListener('click', () => {
+      androidWhyOpen = false;
+      try { window.localStorage.setItem('rr-hide-android', '1'); } catch (e) {}
+      renderFaves(s, data);
+    });
+    if (show) show.addEventListener('click', () => {
+      try { window.localStorage.removeItem('rr-hide-android'); } catch (e) {}
+      renderFaves(s, data);
+    });
   }
 
   function renderKPIs(s) {

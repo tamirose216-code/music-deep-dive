@@ -327,7 +327,7 @@
     if (SNAPSHOT) {
       $('device-updated').textContent = `Public snapshot${stamp ? ' · updated ' + stamp : ''}`;
       $('device-footer-note').textContent = `Public snapshot${stamp ? ' · updated ' + stamp : ''}`;
-      $('device-footer-links').innerHTML = '<a href="./">Full Rose Rewind</a> · <a href="./devices.html">Reload page</a> · <a href="?demo=1">Demo preview</a> · <a href="contact.html">Contact</a>';
+      $('device-footer-links').innerHTML = '<a href="./">Full ROSE ReWIND</a> · <a href="./devices.html">Reload page</a> · <a href="?demo=1">Demo preview</a> · <a href="contact.html">Contact</a>';
     } else {
       $('device-updated').textContent = `Live local tracker${stamp ? ' · updated ' + stamp : ''}`;
     }
