@@ -189,7 +189,7 @@ h1 {
   animation: title-shimmer 5.2s ease-in-out infinite;
 }
 .title-tami { --title-base: var(--t-cyan); animation-delay: 0s; }
-.title-rose { --title-base: var(--t-purple); animation-delay: 0.14s; }
+.title-rose { --title-base: var(--t-purple); margin-right: 0.06em; animation-delay: 0.14s; }
 .title-talks { --title-base: var(--t-pink); animation-delay: 0.28s; }
 @keyframes title-shimmer {
   0% { background-position: 100% 50%; }
