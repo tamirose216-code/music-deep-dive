@@ -12,11 +12,6 @@
   const STATS_URL = SNAPSHOT ? 'stats.json' : '/stats';
   const $ = (id) => document.getElementById(id);
   const PALETTE = ['#ff4fc4', '#62ecff', '#9d7bff', '#ff8bd4', '#4fffd0', '#6e8bff', '#b8dcff', '#ff6b8b', '#b6ff6b', '#c38bff'];
-  const trackerHealthRow = $('tracker-health-row');
-  const trackerHealth = $('tracker-health');
-  const trackerHealthLabel = $('tracker-health-label');
-  const trackerHealthToggle = $('tracker-health-toggle');
-  const TRACKER_HEALTH_HIDDEN_KEY = 'rose-rewind-tracker-hidden';
 
   if (SALES_PREVIEW) {
     const controls = $('sales-preview-controls');
@@ -108,10 +103,10 @@
     const iphone = data && data.sources && data.sources.iphone ? Number(data.sources.iphone.plays) || 0 : 0;
     const android = data && data.sources && data.sources.android ? Number(data.sources.android.plays) || 0 : 0;
     $('faves').innerHTML =
-      `<span class="fave-chip"><span class="dot"></span>Favorite band: <b>${esc(favArtist)}</b></span>` +
-      `<span class="fave-chip genre"><span class="dot"></span>Favorite genre: <b>${esc(favGenre)}</b></span>` +
-      (s.totalPlays > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-purple);box-shadow:0 0 12px var(--t-purple)"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</span>` : '') +
-      (iphone > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-teal);box-shadow:0 0 12px var(--t-teal)"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens (${pctText(pctOf(iphone, s.totalPlays))})</span>` : '') +
+      `<a class="fave-chip" href="#top-artists"><span class="dot"></span>Favorite band: <b>${esc(favArtist)}</b></a>` +
+      `<a class="fave-chip genre" href="#genre-mix"><span class="dot"></span>Favorite genre: <b>${esc(favGenre)}</b></a>` +
+      (s.totalPlays > 0 ? `<a class="fave-chip" href="#top-songs"><span class="dot" style="background:var(--t-purple);box-shadow:0 0 12px var(--t-purple)"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</a>` : '') +
+      (iphone > 0 ? `<a class="fave-chip" href="#insight-source-mix" data-royal-feature><span class="dot" style="background:var(--t-teal);box-shadow:0 0 12px var(--t-teal)"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens (${pctText(pctOf(iphone, s.totalPlays))})</a>` : '') +
       (android > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-cyan);box-shadow:0 0 12px var(--t-cyan)"></span>From Android: <b>${fmtNum(android)}</b> listens (${pctText(pctOf(android, s.totalPlays))})</span>` : '');
   }
 
@@ -412,46 +407,6 @@
       $('now-genre').textContent = '';
       $('now-more').innerHTML = '';
     }
-  }
-
-  function setTrackerHealthStatus(status) {
-    const online = status === 'tracking' || status === 'waiting';
-    trackerHealth.dataset.state = online ? 'online' : 'offline';
-    trackerHealthLabel.textContent = status === 'tracking'
-      ? 'TRACKING'
-      : (status === 'waiting' ? 'WAITING FOR MUSIC' : 'OFFLINE');
-  }
-
-  async function refreshTrackerHealth() {
-    if (!trackerHealth || SNAPSHOT || DEMO || SALES_PREVIEW || trackerHealth.hidden) return;
-    try {
-      const response = await fetch('/tracker-status', { cache: 'no-store' });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const data = await response.json();
-      setTrackerHealthStatus(data && data.status);
-    } catch {
-      setTrackerHealthStatus('offline');
-    }
-  }
-
-  function initTrackerHealth() {
-    if (!trackerHealthRow || !trackerHealth || !trackerHealthToggle || SNAPSHOT || DEMO || SALES_PREVIEW) return;
-    trackerHealthRow.hidden = false;
-    let hideStatus = false;
-    try { hideStatus = localStorage.getItem(TRACKER_HEALTH_HIDDEN_KEY) === '1'; } catch {}
-    trackerHealth.hidden = hideStatus;
-    trackerHealthToggle.textContent = hideStatus ? 'Show status' : 'Hide status';
-    trackerHealthToggle.setAttribute('aria-expanded', String(!hideStatus));
-    trackerHealthToggle.addEventListener('click', () => {
-      const showStatus = trackerHealth.hidden;
-      trackerHealth.hidden = !showStatus;
-      trackerHealthToggle.textContent = showStatus ? 'Hide status' : 'Show status';
-      trackerHealthToggle.setAttribute('aria-expanded', String(showStatus));
-      try { localStorage.setItem(TRACKER_HEALTH_HIDDEN_KEY, showStatus ? '0' : '1'); } catch {}
-      if (showStatus) refreshTrackerHealth();
-    });
-    if (!hideStatus) refreshTrackerHealth();
-    setInterval(refreshTrackerHealth, 5000);
   }
 
   // ---------- Deep Stats Vault (tabs: Deep Stats / Habits / Records / Trends) ----------
@@ -1200,21 +1155,26 @@
     const liveNow = !SNAPSHOT && rawData && rawData.liveOnTwitch === true;
     document.body.dataset.statsMode = mode;
     const modeToggle = $('mode-badge');
-    const modeLabel = $('mode-badge-label');
-    if (modeLabel) modeLabel.textContent = meta.badge;
-    else if (modeToggle) modeToggle.textContent = meta.badge;
-    if (modeToggle) {
+    if (modeToggle && modeToggle.classList.contains('mode-seg')) {
       modeToggle.dataset.mode = mode;
-      if (modeToggle.tagName === 'BUTTON') {
-        const isStream = mode === 'stream';
-        const isOff = mode === 'offstream';
-        modeToggle.setAttribute('aria-checked', isStream ? 'true' : 'false');
-        modeToggle.setAttribute('aria-label', isStream
-          ? 'On Stream stats showing. Switch to Off Stream stats.'
-          : (isOff ? 'Off Stream stats showing. Switch to On Stream stats.' : 'All Plays stats showing. Switch to On Stream stats.'));
-        modeToggle.title = isOff
-          ? 'Off Stream is on — click to switch back to On Stream'
-          : (isStream ? 'On Stream is on — click to switch to Off Stream' : 'All Plays is showing — click to switch to On Stream');
+      modeToggle.querySelectorAll('.mode-seg-btn').forEach((b) => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    } else {
+      const modeLabel = $('mode-badge-label');
+      if (modeLabel) modeLabel.textContent = meta.badge;
+      else if (modeToggle) modeToggle.textContent = meta.badge;
+      if (modeToggle) {
+        modeToggle.dataset.mode = mode;
+        if (modeToggle.tagName === 'BUTTON') {
+          const modeNames = { stream: 'On Stream', offstream: 'Off Stream', all: 'All Plays' };
+          const nextMode = mode === 'stream' ? 'offstream' : (mode === 'offstream' ? 'all' : 'stream');
+          modeToggle.setAttribute('aria-checked', mode === 'stream' ? 'true' : 'false');
+          modeToggle.setAttribute('aria-label', modeNames[mode] + ' stats showing. Switch to ' + modeNames[nextMode] + ' stats.');
+          modeToggle.title = 'Click to cycle: ' + modeNames[mode] + ' → ' + modeNames[nextMode];
+        }
       }
     }
     $('scope-desc').textContent = typeof meta.desc === 'function' ? meta.desc(liveNow) : meta.desc;
@@ -1240,9 +1200,14 @@
       if (tab) tab.addEventListener('click', () => setMode(m));
     });
     const modeToggle = $('mode-badge');
-    if (modeToggle && modeToggle.tagName === 'BUTTON') {
+    if (modeToggle && modeToggle.classList.contains('mode-seg')) {
+      modeToggle.querySelectorAll('.mode-seg-btn').forEach((b) => {
+        b.addEventListener('click', () => setMode(b.dataset.mode));
+      });
+    } else if (modeToggle && modeToggle.tagName === 'BUTTON') {
       modeToggle.addEventListener('click', () => {
-        setMode(activeMode === 'stream' ? 'offstream' : 'stream');
+        const order = ['stream', 'offstream', 'all'];
+        setMode(order[(order.indexOf(activeMode) + 1) % order.length]);
       });
     }
     applyModeChrome(activeMode, null);
@@ -1725,7 +1690,6 @@
   initModeControls();
   initInsightTabs();
   initMusicArcade();
-  initTrackerHealth();
   refresh();
   setInterval(refresh, SNAPSHOT ? 60000 : 4000);
 

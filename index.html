@@ -38,10 +38,11 @@
       <div class="eyebrow">
         
         <span class="pill snapshot-pill" id="snapshot-badge">PUBLIC SNAPSHOT</span>
-        <button type="button" class="pill mode-pill mode-toggle" id="mode-badge" data-mode="stream" role="switch" aria-checked="true" aria-label="On Stream stats showing. Switch to Off Stream stats." title="Switch between On Stream and Off Stream stats">
-          <span class="mode-slider" aria-hidden="true"><span class="mode-knob"></span></span>
-          <span class="mode-label" id="mode-badge-label">ON STREAM</span>
-        </button>
+        <div class="pill mode-pill mode-seg" id="mode-badge" data-mode="stream" role="group" aria-label="Which stats to show">
+          <button type="button" class="mode-seg-btn is-active" data-mode="stream" aria-pressed="true">ON STREAM</button>
+          <button type="button" class="mode-seg-btn" data-mode="offstream" aria-pressed="false">OFF STREAM</button>
+          <button type="button" class="mode-seg-btn" data-mode="all" aria-pressed="false">ALL PLAYS</button>
+        </div>
         <span class="pill demo-pill hidden" id="demo-badge">DEMO PREVIEW</span>
         <span class="demo-controls hidden" id="demo-controls">
           <button type="button" class="demo-firework-btn" id="preview-100">Test 100th</button>
@@ -62,7 +63,7 @@
             <div class="topnav-menu" id="topnav-stats" role="menu" hidden>
               <a class="topnav-menu-item" role="menuitem" href="index.html" aria-current="page">Full Rose Rewind</a>
               <a class="topnav-menu-item" role="menuitem" href="devices.html" data-royal-feature>PC vs Mobile</a>
-              <span class="topnav-menu-item" role="menuitem" aria-disabled="true">Design Workshop<span class="coming-soon-label">Coming soon</span></span>
+              <a class="topnav-menu-item" role="menuitem" href="design-hub.html">Design Workshop</a>
             </div>
           </div>
           <div class="topnav-group">
@@ -93,14 +94,6 @@
           <div class="now-artist" id="now-artist">Play Apple Music in any browser or the desktop app</div>
           <div class="now-genre" id="now-genre"></div>
           <div class="now-more" id="now-more"></div>
-          <div class="tracker-health-row" id="tracker-health-row" hidden>
-            <div class="tracker-health" id="tracker-health" data-state="offline" role="status" aria-live="polite">
-              <span class="tracker-health-dot" aria-hidden="true"></span>
-              <span class="tracker-health-name">ROSE REWIND</span>
-              <span id="tracker-health-label">OFFLINE</span>
-            </div>
-            <button type="button" class="tracker-health-toggle" id="tracker-health-toggle" aria-controls="tracker-health" aria-expanded="true">Hide status</button>
-          </div>
         </div>
       </div>
     </header>
@@ -130,10 +123,6 @@
       <span class="mi-arrow" aria-hidden="true">&rarr;</span>
     </a>
 
-    <div class="memories-invite coming-soon-invite" title="Open Tami's Rose Garden - every day you listen plants a rose" role="note" aria-label="Rose Garden - Coming soon">
-      <span class="memories-invite-left"><span class="mi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><use href="#royal-rose"></use></svg></span><span><b>Tami's Rose Garden</b> &mdash; every day you listen plants a rose. See today's bloom and the whole garden!</span></span>
-      
-    <span class="coming-soon-label">Coming soon</span></div>
 
     <button type="button" class="music-arcade-invite" id="music-arcade-open" aria-haspopup="dialog" aria-controls="music-arcade-modal" hidden>
       <span class="music-arcade-invite-left"><span class="music-arcade-icon" aria-hidden="true">✦</span><span><b>Music Arcade</b> &mdash; monthly music awards and a forgotten-song spin</span></span>
@@ -232,7 +221,7 @@
         </div>
         <div id="top-artists" class="bar-list"><div class="empty-line">Play some music to see your top artists.</div></div>
       </article>
-      <article class="card">
+      <article class="card" id="genre-mix">
         <div class="card-head">
           <h2>Genre Mix</h2>
           <span class="card-hint">what you actually listen to</span>

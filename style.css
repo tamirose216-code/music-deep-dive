@@ -221,6 +221,12 @@ h1 {
   font-weight: 700;
   color: var(--t-text);
 }
+.fave-chip[href] {
+  text-decoration: none;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.fave-chip[href]:hover { border-color: var(--border-hot); box-shadow: 0 0 14px color-mix(in srgb, var(--t-cyan) 18%, transparent); transform: translateY(-1px); }
+.fave-chip[href]:focus-visible { outline: 2px solid var(--t-cyan); outline-offset: 3px; }
 .fave-chip b { color: var(--t-cyan-soft); }
 .fave-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 12px var(--pink); }
 .fave-chip.genre .dot { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
@@ -275,25 +281,6 @@ h1 {
 .now-more:empty { display: none; }
 .now-more-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .now-more-src { display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--t-cyan-soft); background: color-mix(in srgb, var(--t-cyan) 12%, transparent); border: 1px solid color-mix(in srgb, var(--t-cyan) 30%, transparent); }
-.tracker-health-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
-.tracker-health-row[hidden], .tracker-health[hidden] { display: none; }
-.tracker-health {
-  display: inline-flex; align-items: center; gap: 6px; min-width: 0;
-  padding: 4px 8px; border: 1px solid; border-radius: 999px;
-  background: rgba(4, 20, 46, 0.64); font-family: 'Montserrat', sans-serif;
-  font-size: 9px; font-weight: 800; letter-spacing: 0.055em; white-space: nowrap;
-}
-.tracker-health-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; }
-.tracker-health[data-state="online"] { color: #62ECFF; border-color: rgba(98, 236, 255, 0.48); }
-.tracker-health[data-state="online"] .tracker-health-dot { background: #62ECFF; box-shadow: 0 0 8px #62ECFF; }
-.tracker-health[data-state="offline"] { color: #FF66FF; border-color: rgba(255, 102, 255, 0.48); }
-.tracker-health[data-state="offline"] .tracker-health-dot { background: #FF66FF; box-shadow: 0 0 8px #FF66FF; }
-.tracker-health-toggle {
-  padding: 3px 6px; border: 0; background: transparent; color: #A9F3FF;
-  font: 700 10px 'Raleway', sans-serif; text-decoration: underline; cursor: pointer;
-}
-.tracker-health-toggle:hover { color: #FF8BD4; }
-.tracker-health-toggle:focus-visible { outline: 2px solid #62ECFF; outline-offset: 2px; border-radius: 3px; }
 .now-more-row em { color: var(--t-pink-soft); font-style: normal; }
 
 /* ---------- Empty banner ---------- */
@@ -551,6 +538,8 @@ h1 {
   font-weight: 900;
   line-height: 0.92;
   letter-spacing: -0.05em;
+  /* give the last glyph room past its layout box so background-clip:text doesn't cut the 0 */
+  padding-right: 0.1em;
   background: linear-gradient(100deg, var(--t-pink) 0%, var(--t-pink) 24%, var(--t-purple-soft) 52%, var(--t-purple) 74%, var(--t-cyan) 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -645,6 +634,25 @@ h1 {
 .mode-pill { color: var(--t-cyan-soft); background: color-mix(in srgb, var(--t-cyan) 12%, transparent); border-color: color-mix(in srgb, var(--t-cyan) 42%, transparent); }
 body[data-stats-mode="offstream"] .mode-pill { color: var(--t-pink-soft); background: color-mix(in srgb, var(--t-pink) 15%, transparent); border-color: var(--border-hot); }
 body[data-stats-mode="all"] .mode-pill { color: var(--t-text); background: color-mix(in srgb, var(--t-blue) 16%, transparent); border-color: color-mix(in srgb, var(--t-purple) 50%, transparent); }
+
+/* Segmented 3-way stats pill: all views visible at once */
+.mode-pill.mode-seg {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px;
+  background: color-mix(in srgb, var(--t-bg) 78%, var(--t-purple) 22%);
+  border: 1px solid var(--t-border); line-height: 1;
+}
+.mode-seg-btn {
+  appearance: none; border: 1px solid transparent; background: transparent; cursor: pointer;
+  padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--t-muted);
+  transition: color .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.mode-seg-btn:hover { color: var(--t-cyan-soft); }
+.mode-seg-btn:focus-visible { outline: 2px solid var(--t-cyan); outline-offset: 2px; }
+.mode-seg-btn.is-active[data-mode="stream"] { color: var(--t-cyan-soft); background: color-mix(in srgb, var(--t-cyan) 16%, transparent); border-color: color-mix(in srgb, var(--t-cyan) 58%, transparent); box-shadow: 0 0 12px color-mix(in srgb, var(--t-cyan) 26%, transparent); }
+.mode-seg-btn.is-active[data-mode="offstream"] { color: var(--t-pink-soft); background: color-mix(in srgb, var(--t-pink) 16%, transparent); border-color: color-mix(in srgb, var(--t-pink) 58%, transparent); box-shadow: 0 0 12px color-mix(in srgb, var(--t-pink) 26%, transparent); }
+.mode-seg-btn.is-active[data-mode="all"] { color: var(--t-purple-soft); background: color-mix(in srgb, var(--t-purple) 20%, transparent); border-color: color-mix(in srgb, var(--t-purple) 62%, transparent); box-shadow: 0 0 12px color-mix(in srgb, var(--t-purple) 28%, transparent); }
 
 /* Slider toggle on the ON STREAM / OFF STREAM pill: cyan + knob right when live,
    pink + knob left when off stream, purple + knob middle for All Plays. */
@@ -1793,9 +1801,6 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .memories-invite:hover { transform: translateY(-2px); border-color: #ff8bd4; box-shadow: 0 16px 36px rgba(2, 12, 34, 0.42), 0 0 32px rgba(255, 62, 165, 0.3); }
-.coming-soon-invite { cursor: default; }
-.coming-soon-invite:hover { transform: none; }
-.coming-soon-label { display: inline-flex; align-items: center; margin-left: 8px; padding: 3px 7px; border: 1px solid rgba(98, 236, 255, 0.32); border-radius: 999px; color: #62ecff; background: rgba(98, 236, 255, 0.08); font-family: 'Montserrat', sans-serif; font-size: 8px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .memories-invite-left { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .memories-invite b { color: #ffc2ec; font-weight: 900; }
 .mi-icon {

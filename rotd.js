@@ -17,7 +17,7 @@
   var OWNER = params.get('owner') || (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) || 'Tami';
   var API = params.get('api') || (SNAPSHOT ? 'rotd.json' : '/rotd');
   var rawInterval = parseInt(params.get('interval'), 10);
-  var INTERVAL = (isFinite(rawInterval) && rawInterval >= 1500) ? Math.min(60000, rawInterval) : 4000;
+  var INTERVAL = (isFinite(rawInterval) && rawInterval >= 1500) ? Math.min(60000, rawInterval) : 7000;
   var rawSlide = parseInt(params.get('slide'), 10);
   var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 

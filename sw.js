@@ -1,5 +1,5 @@
 /* Tami's Rose Rewind - PWA service worker (offline app shell + fresh stats) */
-const CACHE_NAME = 'rose-rewind-v30';
+const CACHE_NAME = 'rose-rewind-v31';
 const APP_SHELL = [
   './',
   './index.html',
@@ -90,6 +90,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/rose-garden.html' || url.pathname === '/rose-garden') return;
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, './index.html'));
