@@ -12,6 +12,11 @@
   const STATS_URL = SNAPSHOT ? 'stats.json' : '/stats';
   const $ = (id) => document.getElementById(id);
   const PALETTE = ['#ff4fc4', '#62ecff', '#9d7bff', '#ff8bd4', '#4fffd0', '#6e8bff', '#b8dcff', '#ff6b8b', '#b6ff6b', '#c38bff'];
+  const trackerHealthRow = $('tracker-health-row');
+  const trackerHealth = $('tracker-health');
+  const trackerHealthLabel = $('tracker-health-label');
+  const trackerHealthToggle = $('tracker-health-toggle');
+  const TRACKER_HEALTH_HIDDEN_KEY = 'rose-rewind-tracker-hidden';
 
   if (SALES_PREVIEW) {
     const controls = $('sales-preview-controls');
@@ -405,6 +410,46 @@
       $('now-genre').textContent = '';
       $('now-more').innerHTML = '';
     }
+  }
+
+  function setTrackerHealthStatus(status) {
+    const online = status === 'tracking' || status === 'waiting';
+    trackerHealth.dataset.state = online ? 'online' : 'offline';
+    trackerHealthLabel.textContent = status === 'tracking'
+      ? 'TRACKING'
+      : (status === 'waiting' ? 'WAITING FOR MUSIC' : 'OFFLINE');
+  }
+
+  async function refreshTrackerHealth() {
+    if (!trackerHealth || SNAPSHOT || DEMO || SALES_PREVIEW || trackerHealth.hidden) return;
+    try {
+      const response = await fetch('/tracker-status', { cache: 'no-store' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      setTrackerHealthStatus(data && data.status);
+    } catch {
+      setTrackerHealthStatus('offline');
+    }
+  }
+
+  function initTrackerHealth() {
+    if (!trackerHealthRow || !trackerHealth || !trackerHealthToggle || SNAPSHOT || DEMO || SALES_PREVIEW) return;
+    trackerHealthRow.hidden = false;
+    let hideStatus = false;
+    try { hideStatus = localStorage.getItem(TRACKER_HEALTH_HIDDEN_KEY) === '1'; } catch {}
+    trackerHealth.hidden = hideStatus;
+    trackerHealthToggle.textContent = hideStatus ? 'Show status' : 'Hide status';
+    trackerHealthToggle.setAttribute('aria-expanded', String(!hideStatus));
+    trackerHealthToggle.addEventListener('click', () => {
+      const showStatus = trackerHealth.hidden;
+      trackerHealth.hidden = !showStatus;
+      trackerHealthToggle.textContent = showStatus ? 'Hide status' : 'Show status';
+      trackerHealthToggle.setAttribute('aria-expanded', String(showStatus));
+      try { localStorage.setItem(TRACKER_HEALTH_HIDDEN_KEY, showStatus ? '0' : '1'); } catch {}
+      if (showStatus) refreshTrackerHealth();
+    });
+    if (!hideStatus) refreshTrackerHealth();
+    setInterval(refreshTrackerHealth, 5000);
   }
 
   // ---------- Deep Stats Vault (tabs: Deep Stats / Habits / Records / Trends) ----------
@@ -1677,6 +1722,7 @@
   initModeControls();
   initInsightTabs();
   initMusicArcade();
+  initTrackerHealth();
   refresh();
   setInterval(refresh, SNAPSHOT ? 60000 : 4000);
 

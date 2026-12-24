@@ -275,6 +275,25 @@ h1 {
 .now-more:empty { display: none; }
 .now-more-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .now-more-src { display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--t-cyan-soft); background: color-mix(in srgb, var(--t-cyan) 12%, transparent); border: 1px solid color-mix(in srgb, var(--t-cyan) 30%, transparent); }
+.tracker-health-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+.tracker-health-row[hidden], .tracker-health[hidden] { display: none; }
+.tracker-health {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+  padding: 4px 8px; border: 1px solid; border-radius: 999px;
+  background: rgba(4, 20, 46, 0.64); font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 800; letter-spacing: 0.055em; white-space: nowrap;
+}
+.tracker-health-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; }
+.tracker-health[data-state="online"] { color: #62ECFF; border-color: rgba(98, 236, 255, 0.48); }
+.tracker-health[data-state="online"] .tracker-health-dot { background: #62ECFF; box-shadow: 0 0 8px #62ECFF; }
+.tracker-health[data-state="offline"] { color: #FF66FF; border-color: rgba(255, 102, 255, 0.48); }
+.tracker-health[data-state="offline"] .tracker-health-dot { background: #FF66FF; box-shadow: 0 0 8px #FF66FF; }
+.tracker-health-toggle {
+  padding: 3px 6px; border: 0; background: transparent; color: #A9F3FF;
+  font: 700 10px 'Raleway', sans-serif; text-decoration: underline; cursor: pointer;
+}
+.tracker-health-toggle:hover { color: #FF8BD4; }
+.tracker-health-toggle:focus-visible { outline: 2px solid #62ECFF; outline-offset: 2px; border-radius: 3px; }
 .now-more-row em { color: var(--t-pink-soft); font-style: normal; }
 
 /* ---------- Empty banner ---------- */

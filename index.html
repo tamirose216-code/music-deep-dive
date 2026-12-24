@@ -93,6 +93,14 @@
           <div class="now-artist" id="now-artist">Play Apple Music in any browser or the desktop app</div>
           <div class="now-genre" id="now-genre"></div>
           <div class="now-more" id="now-more"></div>
+          <div class="tracker-health-row" id="tracker-health-row" hidden>
+            <div class="tracker-health" id="tracker-health" data-state="offline" role="status" aria-live="polite">
+              <span class="tracker-health-dot" aria-hidden="true"></span>
+              <span class="tracker-health-name">ROSE REWIND</span>
+              <span id="tracker-health-label">OFFLINE</span>
+            </div>
+            <button type="button" class="tracker-health-toggle" id="tracker-health-toggle" aria-controls="tracker-health" aria-expanded="true">Hide status</button>
+          </div>
         </div>
       </div>
     </header>
