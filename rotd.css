@@ -97,21 +97,22 @@ a { color: var(--cyan-soft); }
   display: inline-flex; align-items: center; gap: 9px;
   padding: clamp(5px, 0.5vw, 8px) clamp(12px, 1.2vw, 18px);
   border-radius: 999px;
-  border: 1px solid rgba(125, 211, 252, 0.5);
-  background: linear-gradient(135deg, rgba(30, 86, 184, 0.55), rgba(14, 165, 233, 0.26));
-  color: #93ecff;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--cyan-soft);
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(10px, 1vw, 13px);
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  box-shadow: 0 6px 22px rgba(37, 99, 235, 0.28);
+  box-shadow: none;
 }
 .rotd-title-pill .rotd-acronym {
   padding: 2px 7px;
   border-radius: 999px;
-  background: var(--cyan);
-  color: #05132b;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
   letter-spacing: 0.1em;
 }
 .rotd-date {
@@ -226,17 +227,17 @@ a { color: var(--cyan-soft); }
   display: inline-flex; align-items: baseline; gap: 6px;
   padding: clamp(6px, 0.65vw, 10px) clamp(11px, 1.2vw, 18px);
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(10, 32, 74, 0.72);
-  color: var(--text);
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--cyan-soft);
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(11px, 1.2vw, 17px);
   font-weight: 800;
   white-space: nowrap;
 }
-.rt-chip b { color: var(--cyan-soft); font-weight: 900; }
-.rt-chip.pink { border-color: rgba(255, 92, 220, 0.45); background: rgba(70, 18, 78, 0.6); }
-.rt-chip.pink b { color: var(--pink-soft); }
+.rt-chip b { color: inherit; font-weight: 900; }
+.rt-chip.pink { border-color: currentColor; background: transparent; color: var(--cyan-soft); }
+.rt-chip.pink b { color: inherit; }
 
 /* Cover slide */
 .rt-cover-badge {
@@ -277,14 +278,14 @@ a { color: var(--cyan-soft); }
   margin-top: clamp(10px, 1.2vw, 18px);
   padding: clamp(6px, 0.6vw, 10px) clamp(12px, 1.3vw, 20px);
   border-radius: 999px;
-  border: 1px solid rgba(255, 139, 212, 0.55);
-  background: rgba(78, 20, 96, 0.55);
+  border: 1px solid currentColor;
+  background: transparent;
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(12px, 1.3vw, 19px);
   font-weight: 900;
   color: var(--pink-soft);
 }
-.rt-plays-pill b { color: #93ecff; font-size: 1.25em; }
+.rt-plays-pill b { color: inherit; font-size: 1.25em; }
 
 /* Artist slide */
 .rt-artist-list { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1vw, 14px); flex-wrap: wrap; margin-top: clamp(16px, 2vw, 30px); }
@@ -438,9 +439,9 @@ body.rotd-clean .rotd-archive-link { display: none; }
 .rt-cmp-row { padding: clamp(10px, 1.1vw, 16px) clamp(12px, 1.3vw, 20px); border-radius: clamp(14px, 1.5vw, 20px); border: 1px solid var(--border); background: var(--panel); }
 .rt-cmp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-family: 'Montserrat', sans-serif; font-size: clamp(10px, 1vw, 14px); font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .rt-cmp-delta { padding: 2px 9px; border-radius: 999px; font-size: clamp(10px, 1vw, 14px); letter-spacing: 0.04em; }
-.rt-cmp-delta.up { color: #b6ffe9; background: rgba(20, 120, 100, 0.45); border: 1px solid rgba(79, 255, 208, 0.4); }
-.rt-cmp-delta.down { color: var(--pink-soft); background: rgba(90, 22, 100, 0.5); border: 1px solid rgba(255, 139, 212, 0.4); }
-.rt-cmp-delta.flat { color: var(--cyan-soft); background: rgba(20, 60, 120, 0.5); border: 1px solid var(--border); }
+.rt-cmp-delta.up,
+.rt-cmp-delta.down,
+.rt-cmp-delta.flat { color: var(--cyan-soft); background: transparent; border: 1px solid currentColor; }
 .rt-cmp-line { display: grid; grid-template-columns: clamp(64px, 7.5vw, 96px) minmax(0, 1fr) clamp(42px, 4vw, 64px); align-items: center; gap: clamp(8px, 0.9vw, 12px); padding: 3px 0; }
 .rt-cmp-line.prev { opacity: 0.72; }
 .rt-cmp-name { font-family: 'Montserrat', sans-serif; font-size: clamp(9px, 0.85vw, 11.5px); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

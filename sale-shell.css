@@ -76,22 +76,24 @@ a { color: var(--cyan-soft); }
 .brand-mark.small { width: 34px; height: 34px; flex-basis: 34px; font-size: 18px; border-radius: 11px; }
 .brand-text { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 900; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 .brand-wrap { display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+/* Link pill: cyan theme fill, dark font + border of one color. */
 .brand-pill {
   padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(98, 236, 255, 0.42);
-  background: rgba(98, 236, 255, 0.10);
-  color: var(--cyan-soft);
+  border: 1px solid currentColor;
+  background: var(--cyan);
+  color: var(--on-accent);
   font-size: 9.5px; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase;
   text-decoration: none;
-  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cyan) 30%, transparent);
+  transition: filter 160ms ease, box-shadow 160ms ease;
 }
 .brand-pill:hover, .brand-pill:focus-visible {
-  border-color: rgba(98, 236, 255, 0.85);
-  background: rgba(98, 236, 255, 0.22);
-  box-shadow: 0 0 0 3px rgba(98, 236, 255, 0.12);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--cyan) 40%, transparent);
   outline: none;
 }
+.brand-pill:focus-visible { outline: 2px solid var(--cyan-soft); outline-offset: 2px; }
 .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .nav a {
   padding: 8px 12px;

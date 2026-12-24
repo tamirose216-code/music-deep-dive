@@ -105,9 +105,9 @@
     $('faves').innerHTML =
       `<a class="fave-chip" href="#top-artists"><span class="dot"></span>Favorite band: <b>${esc(favArtist)}</b></a>` +
       `<a class="fave-chip genre" href="#genre-mix"><span class="dot"></span>Favorite genre: <b>${esc(favGenre)}</b></a>` +
-      (s.totalPlays > 0 ? `<a class="fave-chip" href="#top-songs"><span class="dot" style="background:var(--t-purple);box-shadow:0 0 12px var(--t-purple)"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</a>` : '') +
-      (iphone > 0 ? `<a class="fave-chip" href="#insight-source-mix" data-royal-feature><span class="dot" style="background:var(--t-teal);box-shadow:0 0 12px var(--t-teal)"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens (${pctText(pctOf(iphone, s.totalPlays))})</a>` : '') +
-      (android > 0 ? `<span class="fave-chip"><span class="dot" style="background:var(--t-cyan);box-shadow:0 0 12px var(--t-cyan)"></span>From Android: <b>${fmtNum(android)}</b> listens (${pctText(pctOf(android, s.totalPlays))})</span>` : '');
+      (s.totalPlays > 0 ? `<a class="fave-chip" href="#top-songs"><span class="dot"></span>Tracked: <b>${fmtNum(s.totalPlays)}</b> listens</a>` : '') +
+      (iphone > 0 ? `<a class="fave-chip" href="#insight-source-mix" data-royal-feature><span class="dot"></span>From iPhone: <b>${fmtNum(iphone)}</b> listens (${pctText(pctOf(iphone, s.totalPlays))})</a>` : '') +
+      (android > 0 ? `<span class="fave-chip"><span class="dot"></span>From Android: <b>${fmtNum(android)}</b> listens (${pctText(pctOf(android, s.totalPlays))})</span>` : '');
   }
 
   function renderKPIs(s) {

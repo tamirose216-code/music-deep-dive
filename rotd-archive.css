@@ -41,14 +41,16 @@ html.ra-html, body.ra-body {
   flex: 0 0 auto;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(125, 211, 252, 0.4);
-  background: rgba(8, 26, 60, 0.65);
-  color: var(--cyan-soft);
+  border: 1px solid currentColor;
+  background: var(--purple);
+  color: var(--navy-950);
   font-family: 'Montserrat', sans-serif;
   font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
   text-decoration: none;
+  transition: filter 0.15s ease, transform 0.15s ease;
 }
-.ra-back:hover { border-color: var(--cyan); color: #93ecff; background: rgba(30, 86, 184, 0.45); }
+.ra-back:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.ra-back:focus-visible { outline: 2px solid var(--cyan-soft); outline-offset: 3px; }
 
 .ra-grid {
   display: grid;
@@ -76,14 +78,14 @@ html.ra-html, body.ra-body {
   display: inline-flex; align-items: center;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(125, 211, 252, 0.5);
-  background: linear-gradient(135deg, rgba(30, 86, 184, 0.72), rgba(14, 165, 233, 0.36));
-  color: #93ecff;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--cyan-soft);
   font-family: 'Montserrat', sans-serif;
   font-size: 9px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
 }
-.ra-card.yesterday .ra-tag { border-color: rgba(255, 139, 212, 0.6); background: rgba(90, 22, 100, 0.6); color: #ff8bd4; }
-.ra-card.today .ra-tag { border-color: rgba(98, 236, 255, 0.7); color: #93ecff; }
+.ra-card.yesterday .ra-tag { border-color: currentColor; background: transparent; color: var(--cyan-soft); }
+.ra-card.today .ra-tag { border-color: currentColor; background: transparent; color: var(--cyan-soft); }
 .ra-date { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--muted); }
 .ra-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .ra-stats > div {
@@ -116,16 +118,19 @@ html.ra-html, body.ra-body {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 11px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(125, 211, 252, 0.72);
-  background: linear-gradient(135deg, #0b2f6e, #123b86 55%, #0e5a9e);
-  color: #93ecff;
+  border: 1px solid currentColor;
+  background: var(--cyan);
+  color: var(--navy-950);
   text-decoration: none;
   font-family: 'Montserrat', sans-serif;
   font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
-  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 10px 26px rgba(2, 12, 34, 0.35);
   transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
-.ra-watch:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 14px 32px rgba(37, 99, 235, 0.48); }
+.ra-card:nth-child(3n+2) .ra-watch { background: var(--purple); }
+.ra-card:nth-child(3n+3) .ra-watch { background: var(--pink); }
+.ra-watch:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 14px 32px rgba(2, 12, 34, 0.48); }
+.ra-watch:focus-visible { outline: 2px solid var(--cyan-soft); outline-offset: 3px; }
 
 .ra-empty {
   padding: 34px 20px;
