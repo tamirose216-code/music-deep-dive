@@ -135,7 +135,7 @@
         empty.hidden = false;
         var emptyText = $('rm-tb-empty-text');
         if (emptyText && Number(d.nextMemoryDays) > 0) {
-          emptyText.innerHTML = 'Your first throwback unlocks in <b>' + fmtNum(d.nextMemoryDays) + ' ' + (Number(d.nextMemoryDays) === 1 ? 'day.' : 'days.') + '</b> <strong>The longer your account ages, the more memories you get &mdash; come back in a week, a month, and a year.</strong>';
+          emptyText.innerHTML = 'Your first throwback unlocks in <b>' + fmtNum(d.nextMemoryDays) + ' ' + (Number(d.nextMemoryDays) === 1 ? 'day' : 'days') + '</b>. The longer your account ages, the more memories you get &mdash; come back in a week, a month, and a year.';
         }
       }
       return;
