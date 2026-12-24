@@ -230,7 +230,6 @@
   }
 
   function maybeShowPrompt() {
-    if (new URLSearchParams(window.location.search).get('preview') === '1') return;
     if (read(PROMPT_KEY) === '1') return;
     showPrompt();
   }
