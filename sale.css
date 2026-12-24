@@ -36,6 +36,13 @@
   padding-bottom: clamp(38px, 5.5vw, 66px);
 }
 .sale-hero h1 { margin: 15px 0 18px; }
+.sale-hero .brand-signature { margin: 12px 0 -5px; color: var(--cyan-soft); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; }
+.sale-preview-cta { gap: 12px; border-color: rgba(98, 236, 255, 0.48); color: var(--cyan-soft); text-align: left; }
+.sale-preview-cta-copy { display: flex; flex-direction: column; gap: 3px; }
+.sale-preview-cta-kicker { color: var(--pink-soft); font-size: 10px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+.sale-preview-cta-copy strong { color: var(--cyan-soft); font-size: 13px; }
+.sale-preview-cta-detail { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0; }
+.sale-preview-cta:hover { color: var(--pink-soft); border-color: rgba(255, 139, 212, 0.58); }
 .sale-hero .hero-lead { max-width: 600px; color: var(--text); font-size: clamp(15.5px, 1.7vw, 18px); line-height: 1.6; }
 .sale-tease { margin-top: 13px; color: var(--dim); font-size: 12px; font-weight: 600; }
 .sale-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
