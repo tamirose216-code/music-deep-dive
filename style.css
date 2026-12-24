@@ -743,40 +743,68 @@ body[data-stats-mode="all"] .mode-toggle .mode-knob {
   border: 1px solid var(--border);
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
 }
-.scope-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+.scope-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--t-cyan) 55%, transparent);
+  background: color-mix(in srgb, var(--t-bg) 55%, transparent);
+}
+.scope-tabs[data-mode="offstream"] { --scope-i: 1; }
+.scope-tabs[data-mode="all"] { --scope-i: 2; }
+/* One pill slides between the three equal-width tabs. */
+.scope-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 999px;
+  color: var(--t-cyan-soft);
+  background: color-mix(in srgb, var(--t-cyan) 14%, transparent);
+  border: 1px solid currentColor;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--t-cyan) 28%, transparent);
+  transform: translateX(calc(var(--scope-i, 0) * 100%));
+  transition: transform 0.28s cubic-bezier(0.3, 1.2, 0.5, 1);
+  pointer-events: none;
+}
 .scope-tab {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 9px 15px;
   border-radius: 999px;
+  border: 0;
   font-family: 'Montserrat', sans-serif;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--t-cyan-soft);
   background: transparent;
-  border: 1px solid currentColor;
-  transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition: filter 0.15s ease;
 }
-.scope-tab:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.scope-tab:hover { filter: brightness(1.12); }
+.scope-tab:focus-visible { outline: 2px solid var(--t-cyan); outline-offset: 2px; }
 .scope-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.75; }
-.scope-tab.active,
-.scope-tab.active[data-mode="stream"],
-.scope-tab.active[data-mode="offstream"],
-.scope-tab.active[data-mode="all"] {
-  color: var(--t-cyan-soft);
-  background: color-mix(in srgb, var(--t-cyan) 14%, transparent);
-  border-color: currentColor;
-  box-shadow: 0 0 22px color-mix(in srgb, var(--t-cyan) 28%, transparent);
-}
 .scope-tab.active .scope-dot { background: currentColor; opacity: 1; box-shadow: none; }
 .scope-desc { flex: 1 1 240px; text-align: right; color: var(--muted); font-size: 13px; font-weight: 700; }
 
 @media (max-width: 700px) {
   .scope-desc { text-align: left; }
+}
+@media (max-width: 560px) {
+  .scope-tabs { width: 100%; }
+  .scope-tab { padding: 8px 6px; gap: 5px; font-size: 10px; letter-spacing: 0.05em; }
 }
 
 /* Installed iPhone PWA: keep content clear of the notch / home indicator. */
@@ -1497,18 +1525,40 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
 .insights-tabs {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
   padding: 5px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--t-purple) 34%, transparent);
   background: color-mix(in srgb, var(--t-bg) 72%, var(--t-purple) 12%);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--t-cyan) 10%, transparent);
 }
-.insights-tab {
-  cursor: pointer;
+.insights-tabs[data-tab="habits"] { --insights-i: 1; }
+.insights-tabs[data-tab="records"] { --insights-i: 2; }
+.insights-tabs[data-tab="trends"] { --insights-i: 3; }
+/* One pill slides between the four equal-width tabs. */
+.insights-thumb {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 4);
+  border-radius: 999px;
+  color: var(--t-cyan-soft);
+  background: color-mix(in srgb, var(--t-cyan) 16%, transparent);
   border: 1px solid currentColor;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--t-cyan) 22%, transparent);
+  transform: translateX(calc(var(--insights-i, 0) * 100%));
+  transition: transform 0.28s cubic-bezier(0.3, 1.2, 0.5, 1);
+  pointer-events: none;
+}
+.insights-tab {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  cursor: pointer;
+  border: 0;
   background: transparent;
   color: var(--t-cyan-soft);
   padding: 10px 16px;
@@ -1519,16 +1569,9 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: filter 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  transition: filter 0.18s ease;
 }
-.insights-tab:hover { filter: brightness(1.12); background: color-mix(in srgb, var(--t-cyan) 10%, transparent); }
-.insights-tab.active {
-  color: var(--t-cyan-soft);
-  border-color: currentColor;
-  background: color-mix(in srgb, var(--t-cyan) 16%, transparent);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--t-cyan) 22%, transparent);
-  transform: translateY(-1px);
-}
+.insights-tab:hover { filter: brightness(1.12); }
 .insights-tab:focus-visible { outline: 2px solid var(--t-cyan); outline-offset: 3px; }
 .insights-panel[hidden] { display: none !important; }
 .insights-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
@@ -1709,8 +1752,8 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
 @media (max-width: 640px) {
   .insights-head { padding: 16px; }
   .skip-stats { grid-template-columns: 1fr; }
-  .insights-tabs { width: 100%; border-radius: 18px; justify-content: center; }
-  .insights-tab { padding: 9px 12px; font-size: 10px; }
+  .insights-tabs { width: 100%; }
+  .insights-tab { padding: 9px 5px; font-size: 9.5px; letter-spacing: 0.04em; }
   .records-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tier-grid { grid-template-columns: 1fr; }
   .clock-strip { grid-template-columns: repeat(24, minmax(15px, 1fr)); overflow-x: auto; padding-bottom: 2px; }

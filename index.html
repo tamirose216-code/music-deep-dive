@@ -138,7 +138,8 @@
     </button>
 
     <section class="scope-bar" aria-label="Which stats to show">
-      <div class="scope-tabs" role="tablist" aria-label="Stats view">
+      <div class="scope-tabs" id="scope-tabs" data-mode="stream" role="tablist" aria-label="Stats view">
+        <span class="scope-thumb" aria-hidden="true"></span>
         <button type="button" class="scope-tab active" id="tab-stream" data-mode="stream" role="tab" aria-selected="true">
           <span class="scope-dot"></span> On Stream
         </button>
@@ -302,7 +303,8 @@
           </div>
           <p>Extra charts, listening habits, personal records and trends from your music.</p>
         </div>
-        <div class="insights-tabs" role="tablist" aria-label="More stats views">
+        <div class="insights-tabs" id="insights-tabs" data-tab="deep" role="tablist" aria-label="More stats views">
+          <span class="insights-thumb" aria-hidden="true"></span>
           <button type="button" class="insights-tab active" id="insights-tab-deep" data-insights-tab="deep" role="tab" aria-selected="true" aria-controls="insights-deep">Deep Stats</button>
           <button type="button" class="insights-tab" id="insights-tab-habits" data-insights-tab="habits" role="tab" aria-selected="false" aria-controls="insights-habits">Habits</button>
           <button type="button" class="insights-tab" id="insights-tab-records" data-insights-tab="records" role="tab" aria-selected="false" aria-controls="insights-records">Records</button>

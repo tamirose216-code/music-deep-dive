@@ -1099,6 +1099,8 @@
         const tab = btn.dataset.insightsTab;
         if (!tab) return;
         activeInsightsTab = tab;
+        const insightsTabs = $('insights-tabs');
+        if (insightsTabs) insightsTabs.dataset.tab = tab;
         tabs.forEach((b) => {
           const on = b.dataset.insightsTab === tab;
           b.classList.toggle('active', on);
@@ -1181,6 +1183,8 @@
       }
     }
     $('scope-desc').textContent = typeof meta.desc === 'function' ? meta.desc(liveNow) : meta.desc;
+    const scopeTabs = $('scope-tabs');
+    if (scopeTabs) scopeTabs.dataset.mode = mode;
     for (const m of ['stream', 'offstream', 'all']) {
       const tab = $('tab-' + m);
       if (!tab) continue;
