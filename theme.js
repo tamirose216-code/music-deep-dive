@@ -222,6 +222,7 @@
     fab.type = 'button';
     fab.id = 'md-theme-fab';
     fab.className = 'theme-fab';
+    fab.setAttribute('data-royal-feature', '');
     fab.setAttribute('aria-expanded', 'false');
     fab.setAttribute('aria-controls', 'md-theme-panel');
     fab.title = 'Change the site colors and theme';
@@ -230,6 +231,7 @@
     var panel = document.createElement('div');
     panel.id = 'md-theme-panel';
     panel.className = 'theme-panel';
+    panel.setAttribute('data-royal-feature', '');
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'Theme and colors');
     panel.hidden = true;
@@ -255,7 +257,7 @@
     panel.innerHTML =
       '<div class="theme-panel-head"><div><strong>Theme studio</strong><span class="theme-panel-sub">Pick a preset or custom color. Orange, yellow, and near-white colors are blocked.</span></div>' +
       '<button type="button" class="theme-close" id="md-theme-close" aria-label="Close theme panel">×</button></div>' +
-      '<a class="theme-studio-link" href="fireworks-studio.html"><span class="theme-studio-link-title">Fireworks Studio</span><span class="theme-studio-link-sub">Customize the milestone shows →</span></a>' +
+      '<a class="theme-studio-link" data-royal-feature href="fireworks-studio.html"><span class="theme-studio-link-title">Fireworks Studio</span><span class="theme-studio-link-sub">Customize the milestone shows →</span></a>' +
       '<div class="theme-section-label">Presets</div><div class="theme-presets" id="md-theme-presets">' + presetsHtml + '</div>' +
       '<div class="theme-section-label">Custom colors <span class="theme-section-hint">tap a color to open its picker</span></div>' +
       '<div class="theme-color-list" id="md-theme-colors">' + rowsHtml + '</div>' +
