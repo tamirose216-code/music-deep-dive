@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Rose Rewind" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>Spotify Premium · Tami's Rose Rewind</title>
+  <title>Spotify · Tami's Rose Rewind</title>
   <link rel="stylesheet" href="theme.css" />
   <script src="theme.js"></script>
   <style>html,body{margin:0;background:#031019;background:var(--t-bg,#031019);color:#c3a6ff;color:var(--t-text,#c3a6ff);color-scheme:dark}</style>
@@ -40,15 +40,15 @@
         <p class="premium-note">Please don't buy Spotify Premium just for this page unless you actually want Spotify Premium.</p>
       </div>
       <div class="premium-alt hidden" id="premium-alt">
-        <p><b>Then Spotify Premium stats won't work yet.</b> No worries — the regular Rose Rewind and PC vs Mobile stats still work without Spotify Premium.</p>
-        <p class="premium-note">Free workaround: scrobble Spotify Premium to ListenBrainz (free) so those plays count in the main Rose Rewind instead. See the <a href="listenbrainz.html">iPhone Setup</a> or <a href="android.html">Android Setup</a> page for how.</p>
+        <p><b>Then Spotify Premium stats won't work yet.</b> No worries — the Apple Music Rose Rewind and PC vs Mobile stats still work without Spotify Premium.</p>
+        <p class="premium-note">Free workaround: scrobble Spotify to ListenBrainz (free) so those plays count in the main Rose Rewind instead. See the <a href="listenbrainz.html">iPhone Setup</a> or <a href="android.html">Android Setup</a> page for how.</p>
       </div>
       <div class="premium-actions" id="premium-actions-yes">
         <button type="button" class="spot-btn premium-yes" id="premium-yes">I have Spotify Premium — continue →</button>
         <button type="button" class="spot-btn ghost premium-no" id="premium-no">I don't have Premium</button>
       </div>
       <div class="premium-actions hidden" id="premium-actions-no">
-        <a class="spot-btn ghost" href="./">← Back to Rose Rewind</a>
+        <a class="spot-btn ghost" href="./">← Back to Apple Music Rose Rewind</a>
         <button type="button" class="spot-btn premium-yes" id="premium-anyway">Actually I do have Premium — continue</button>
       </div>
     </div>
@@ -59,14 +59,12 @@
       <div class="eyebrow">
         
         <span class="pill snapshot-pill" id="snapshot-badge">PUBLIC SNAPSHOT</span>
-        <span class="pill local-pill">SPOTIFY PREMIUM</span>
       </div>
       <div class="topbar-actions">
         <nav class="topnav" aria-label="Site links">
           <div class="topnav-group">
             <button type="button" class="topnav-link topnav-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-stats">Stats <span class="topnav-caret" aria-hidden="true"></span></button>
             <div class="topnav-menu" id="topnav-stats" role="menu" hidden>
-              <a class="topnav-menu-item" role="menuitem" href="index.html">Full Rose Rewind</a>
               <a class="topnav-menu-item" role="menuitem" href="devices.html">PC vs Mobile</a>
             </div>
           </div>
@@ -77,7 +75,13 @@
               <a class="topnav-menu-item" role="menuitem" href="android.html">Android Setup</a>
             </div>
           </div>
-          <a class="topnav-link" href="spotify.html" title="Spotify Premium top tracks, artists and recently played" aria-current="page">Spotify Premium</a>
+          <div class="topnav-group">
+            <button type="button" class="topnav-link topnav-toggle is-current" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-music" title="Choose your music service: Apple Music or Spotify Premium">Music Service <span class="topnav-caret" aria-hidden="true"></span></button>
+            <div class="topnav-menu" id="topnav-music" role="menu" hidden>
+              <a class="topnav-menu-item" role="menuitem" href="index.html">Apple Music</a>
+              <a class="topnav-menu-item" role="menuitem" href="spotify.html" aria-current="page">Spotify Premium</a>
+            </div>
+          </div>
           <a class="topnav-link topnav-rotd" href="rotd.html" title="Open the Rewind of the Day (ROTD) slideshow widget">ROTD</a>
           <button type="button" class="topnav-link" data-theme-open title="Change the site's colors and theme">Change Theme</button>
         </nav>
@@ -86,8 +90,8 @@
     </div>
 
     <header class="spot-hero">
-      <h1>Spotify Premium <span class="grad">Rose Rewind</span></h1>
-      <p class="sub">Your top tracks, top artists, recently played and what's on right now — pulled straight from Spotify Premium.</p>
+      <h1>Spotify <span class="grad">Rose Rewind</span></h1>
+      <p class="sub">Your top tracks, top artists, recently played and what's on right now — pulled straight from Spotify.</p>
       <div class="spot-updated" id="spotify-updated"></div>
     </header>
 
@@ -102,14 +106,14 @@
     <section class="spot-status-card" id="spotify-status" hidden></section>
 
     <div id="spotify-live" class="hidden">
-      <section class="spot-top-grid" aria-label="Now playing and Spotify Premium profile">
+      <section class="spot-top-grid" aria-label="Now playing and Spotify profile">
         <article class="card np-card" id="np-card"></article>
         <article class="card profile-card" id="profile-card"></article>
       </section>
 
-      <section class="card top-card" aria-label="Spotify Premium top tracks and artists">
+      <section class="card top-card" aria-label="Spotify top tracks and artists">
         <div class="card-head top-head">
-          <h2>Spotify Premium Favorites</h2>
+          <h2>Spotify Favorites</h2>
           <div class="range-tabs" id="range-tabs" role="tablist" aria-label="Time range">
             <button type="button" class="range-tab active" data-range="short_term" role="tab" aria-selected="true">Last 4 Weeks</button>
             <button type="button" class="range-tab" data-range="medium_term" role="tab" aria-selected="false">Last 6 Months</button>
@@ -120,21 +124,21 @@
           <div class="spot-col">
             <div class="spot-col-head">
               <span class="spot-col-label">Top Tracks</span>
-              <span class="card-hint" id="tracks-hint">ranked by Spotify Premium</span>
+              <span class="card-hint" id="tracks-hint">ranked by Spotify</span>
             </div>
             <div id="top-tracks" class="spot-list"></div>
           </div>
           <div class="spot-col">
             <div class="spot-col-head">
               <span class="spot-col-label alt">Top Artists</span>
-              <span class="card-hint" id="artists-hint">ranked by Spotify Premium</span>
+              <span class="card-hint" id="artists-hint">ranked by Spotify</span>
             </div>
             <div id="top-artists" class="spot-list"></div>
           </div>
         </div>
       </section>
 
-      <section class="card recent-card" aria-label="Recently played on Spotify Premium">
+      <section class="card recent-card" aria-label="Recently played on Spotify">
         <div class="card-head">
           <h2>Recently Played</h2>
           <span class="card-hint" id="recent-hint">latest first</span>
@@ -144,21 +148,21 @@
 
       <div class="spot-live-tools local-only">
         <button type="button" class="spot-btn ghost small" id="spotify-refresh">Refresh now</button>
-        <button type="button" class="spot-link-btn" id="spotify-disconnect">Disconnect Spotify Premium</button>
+        <button type="button" class="spot-link-btn" id="spotify-disconnect">Disconnect Spotify</button>
       </div>
     </div>
 
     <section class="spot-setup local-only" id="setup">
       <details class="setup-details" id="setup-details">
-        <summary><span class="setup-summary-title">Spotify Premium Setup</span><span class="setup-summary-sub">one-time setup · open if Spotify Premium isn't connected yet</span></summary>
+        <summary><span class="setup-summary-title">Spotify Setup</span><span class="setup-summary-sub">one-time setup · open if Spotify isn't connected yet</span></summary>
         <div class="simple-steps">
           <article class="card guide-step">
             <div class="step-head">
               <span class="step-num">1</span>
-              <h2>Make a Spotify Premium developer app</h2>
+              <h2>Make a Spotify developer app</h2>
             </div>
             <div class="step-body">
-              <p>Open the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Premium Developer Dashboard</a>, log in with your Spotify Premium account, and click <b>Create app</b>.</p>
+              <p>Open the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a>, log in with your Spotify Premium account, and click <b>Create app</b>.</p>
               <ol class="step-list">
                 <li>App name: <span class="inline-code">Rose Rewind</span> (anything you like).</li>
                 <li>Redirect URI: paste <span class="inline-code">http://127.0.0.1:8790/spotify-callback</span> (copy box below).</li>
@@ -179,7 +183,7 @@
             </div>
             <div class="step-body">
               <p>Open your new app in the dashboard → <b>Settings</b>. Copy the <b>Client ID</b> and <b>Client Secret</b>.</p>
-              <p>Come back to this page and paste them into the Spotify Premium setup box. They are saved only on this PC in <span class="inline-code">spotify-config.json</span>.</p>
+              <p>Come back to this page and paste them into the Spotify setup box. They are saved only on this PC in <span class="inline-code">spotify-config.json</span>.</p>
             </div>
           </article>
 
@@ -189,12 +193,12 @@
               <h2>Sign in and approve</h2>
             </div>
             <div class="step-body">
-              <p>Click <b>Sign in with Spotify Premium</b> on this page, log in, and approve the read-only permissions:</p>
+              <p>Click <b>Sign in with Spotify</b> on this page, log in, and approve the read-only permissions:</p>
               <div class="code-card">
                 <div class="code-head"><span>Permissions requested</span><button type="button" class="copy-btn" data-copy-target="spot-scopes">Copy</button></div>
                 <pre id="spot-scopes">user-read-private user-top-read user-read-recently-played user-read-currently-playing</pre>
               </div>
-              <p>Spotify Premium sends you straight back here. Play something on Spotify Premium and your stats will appear.</p>
+              <p>Spotify sends you straight back here. Play something on Spotify and your stats will appear.</p>
             </div>
           </article>
 
@@ -210,7 +214,7 @@
           </article>
         </div>
         <div class="simple-foot">
-          <div class="guide-callout cyan"><b>Good to know:</b> Spotify Premium shares your top items and your last 50 plays — not exact play counts. Think of this page as Spotify Premium's own view of your taste.</div>
+          <div class="guide-callout cyan"><b>Good to know:</b> Spotify shares your top items and your last 50 plays — not exact play counts. Think of this page as Spotify's own view of your taste.</div>
           <div class="guide-callout"><b>Privacy:</b> your Client Secret and login tokens never leave this PC and are never published. Only the stats snapshot goes to the public page.</div>
         </div>
       </details>
@@ -218,7 +222,7 @@
 
     <footer class="spot-footer">
       <span id="spotify-footer-note">Public snapshot · updated from Tami's Spotify</span>
-      <span id="spotify-footer-links"><a href="./">Full Rose Rewind</a> · <a href="?demo=1">Demo preview</a> · <a href="contact.html">Contact</a></span>
+      <span id="spotify-footer-links"><a href="./">Apple Music Rose Rewind</a> · <a href="?demo=1">Demo preview</a> · <a href="contact.html">Contact</a></span>
     </footer>
   </main>
 

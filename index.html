@@ -61,7 +61,6 @@
           <div class="topnav-group">
             <button type="button" class="topnav-link topnav-toggle is-current" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-stats">Stats <span class="topnav-caret" aria-hidden="true"></span></button>
             <div class="topnav-menu" id="topnav-stats" role="menu" hidden>
-              <a class="topnav-menu-item" role="menuitem" href="index.html" aria-current="page">Full Rose Rewind</a>
               <a class="topnav-menu-item" role="menuitem" href="devices.html" data-royal-feature>PC vs Mobile</a>
               <a class="topnav-menu-item" role="menuitem" href="design-hub.html">Design Workshop</a>
             </div>
@@ -73,7 +72,13 @@
               <a class="topnav-menu-item" role="menuitem" href="android.html">Android Setup</a>
             </div>
           </div>
-          <a class="topnav-link" href="spotify.html" title="Spotify Premium top tracks, artists and recently played">Spotify Premium</a>
+          <div class="topnav-group">
+            <button type="button" class="topnav-link topnav-toggle is-current" aria-haspopup="true" aria-expanded="false" aria-controls="topnav-music" title="Choose your music service: Apple Music or Spotify Premium">Music Service <span class="topnav-caret" aria-hidden="true"></span></button>
+            <div class="topnav-menu" id="topnav-music" role="menu" hidden>
+              <a class="topnav-menu-item" role="menuitem" href="index.html" aria-current="page">Apple Music</a>
+              <a class="topnav-menu-item" role="menuitem" href="spotify.html">Spotify Premium</a>
+            </div>
+          </div>
           <a class="topnav-link topnav-rotd" href="rotd.html" data-royal-feature title="Open the Rewind of the Day (ROTD) slideshow widget">ROTD</a>
           <button type="button" class="topnav-link" data-theme-open data-royal-feature title="Change the site's colors and theme">Change Theme</button>
         </nav>
@@ -98,8 +103,8 @@
       </div>
     </header>
 
-    <a class="spotify-invite" href="spotify.html" title="Open the cyan Spotify Premium stats page">
-      <span class="si-left"><span class="si-icon" aria-hidden="true">♪</span><span>Use Spotify Premium? Click here instead!</span><span class="si-needs">requires Spotify Premium</span></span>
+    <a class="spotify-invite" href="spotify.html" title="Open the Spotify stats page (requires Spotify Premium)">
+      <span class="si-left"><span class="si-icon" aria-hidden="true">♪</span><span>On Spotify Premium? Switch to the Spotify dashboard</span><span class="si-needs">requires Spotify Premium</span></span>
       <span class="si-arrow" aria-hidden="true">→</span>
     </a>
 

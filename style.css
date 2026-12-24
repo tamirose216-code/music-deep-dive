@@ -87,10 +87,6 @@ body.sales-preview-free [data-royal-feature] { display: none !important; }
 .topnav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .topnav-link { cursor: pointer; appearance: none; background: none; border: 0; padding: 0; font-family: 'Montserrat', sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .topnav-link:hover { color: var(--t-cyan-soft); }
-/* Spotify Premium stays cyan in the top nav, even when it isn't the current page. */
-a.topnav-link[href="spotify.html"] { color: var(--t-cyan-soft); }
-a.topnav-link[href="spotify.html"]:hover,
-a.topnav-link[href="spotify.html"]:focus-visible { color: var(--t-cyan); text-shadow: 0 0 10px color-mix(in srgb, var(--t-cyan) 45%, transparent); }
 /* Change Theme link uses a gradient in the active theme colors. */
 .topnav-link[data-theme-open] {
   background-image: linear-gradient(100deg, var(--t-pink) 0%, var(--t-purple-soft) 48%, var(--t-cyan) 100%);
