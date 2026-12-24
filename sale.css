@@ -37,6 +37,15 @@
 }
 .sale-hero h1 { margin: 15px 0 18px; }
 .sale-hero .brand-signature { margin: 12px 0 -5px; color: var(--cyan-soft); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; }
+.sale-preview-prompt {
+  flex: 1 1 100%;
+  margin: 4px 0 -4px;
+  color: var(--pink-soft);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
 .sale-preview-cta {
   flex: 1 1 100%;
   justify-content: space-between;
