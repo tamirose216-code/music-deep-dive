@@ -1773,6 +1773,9 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .memories-invite:hover { transform: translateY(-2px); border-color: #ff8bd4; box-shadow: 0 16px 36px rgba(2, 12, 34, 0.42), 0 0 32px rgba(255, 62, 165, 0.3); }
+.coming-soon-invite { cursor: default; }
+.coming-soon-invite:hover { transform: none; }
+.coming-soon-label { display: inline-flex; align-items: center; margin-left: 8px; padding: 3px 7px; border: 1px solid rgba(98, 236, 255, 0.32); border-radius: 999px; color: #62ecff; background: rgba(98, 236, 255, 0.08); font-family: 'Montserrat', sans-serif; font-size: 8px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .memories-invite-left { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .memories-invite b { color: #ffc2ec; font-weight: 900; }
 .mi-icon {
