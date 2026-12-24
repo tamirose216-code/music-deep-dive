@@ -1,4 +1,4 @@
-/* ROSE ReWIND — ReWIND of the Day (ROTD) slideshow widget.
+/* Rose Rewind — Rewind of the Day (ROTD) slideshow widget.
    Cycles through today's listening recap: cover, day vs day, top song, top 5 artists,
    top genre + album, top 5 songs, listening clock, day's vibe, and outro.
    Works as an OBS browser source or a standalone page. */
@@ -215,7 +215,7 @@
       out.push(
         '<div class="rotd-slide">' +
           '<div class="rt-cover-badge">ROTD</div>' +
-          '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "ReWIND of the Day \u00b7 Yesterday" : 'ReWIND of the Day') + '</div>' +
+          '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "Rewind of the Day \u00b7 Yesterday" : 'Rewind of the Day') + '</div>' +
           '<h2 class="rt-huge rt-grad rt-empty-title">' + emptyHeading + '</h2>' +
           '<p class="rt-sub">' + emptySub + '</p>' +
           '<div class="rt-chips"><span class="rt-chip"><b>' + esc(dateLabel) + '</b></span><span class="rt-chip pink"><b>ROTD</b> ready when you are</span></div>' +
@@ -228,7 +228,7 @@
     out.push(
       '<div class="rotd-slide">' +
         '<div class="rt-cover-badge" aria-hidden="true">ROTD</div>' +
-        '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "ReWIND of the Day \u00b7 Yesterday" : 'ReWIND of the Day') + '</div>' +
+        '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "Rewind of the Day \u00b7 Yesterday" : 'Rewind of the Day') + '</div>' +
         '<h1 class="rt-huge rt-grad">' + esc(weekday || 'Today') + ' in Music</h1>' +
         '<p class="rt-sub">' + esc(dateLabel) + '</p>' +
         '<div class="rt-chips">' +
@@ -440,15 +440,15 @@
     out.push(
       '<div class="rotd-slide">' +
         '<div class="rt-cover-badge outro" aria-hidden="true">♪</div>' +
-        '<div class="rt-cover-name">ROSE ReWIND · ROTD</div>' +
-        '<h2 class="rt-big rt-grad">' + (d.isYesterday ? 'That was ' : 'That\'s ') + esc(owner) + '\'s ReWIND of the Day!</h2>' +
+        '<div class="rt-cover-name">Rose Rewind · ROTD</div>' +
+        '<h2 class="rt-big rt-grad">' + (d.isYesterday ? 'That was ' : 'That\'s ') + esc(owner) + '\'s Rewind of the Day!</h2>' +
         '<p class="rt-sub">' + esc(dateLabel) + '</p>' +
         '<div class="rt-chips">' +
           '<span class="rt-chip"><b>' + fmtNum(plays) + '</b> songs</span>' +
           '<span class="rt-chip"><b>' + esc(longMinutes) + '</b> listened</span>' +
           '<span class="rt-chip pink"><b>' + fmtNum(d.uniqueArtists) + '</b> artists</span>' +
         '</div>' +
-        '<div class="rt-outro-sub">See you tomorrow · ROSE ReWIND · ROTD</div>' +
+        '<div class="rt-outro-sub">See you tomorrow · Rose Rewind · ROTD</div>' +
       '</div>'
     );
 

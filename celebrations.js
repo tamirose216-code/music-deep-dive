@@ -1,11 +1,11 @@
-/* ROSE ReWIND celebrations switch + first-visit "Are you a streamer?" pop-up.
+/* Rose Rewind celebrations switch + first-visit "Are you a streamer?" pop-up.
    Every 100th / 1,000th song normally starts fireworks and a milestone banner.
    Non-streamers can switch all of that off here; the choice is saved in localStorage
    and can be changed anytime in Fireworks Studio.
 
-   Streamers are sent to the separate ROSE ReWIND for Streamers site
+   Streamers are sent to the separate Rose Rewind for Streamers site
    ("See your private vs public stats"). Non-streamers see that same option too,
-   because they can still get their own ROSE ReWIND page without being a streamer. */
+   because they can still get their own Rose Rewind page without being a streamer. */
 (function () {
   'use strict';
 
@@ -96,9 +96,9 @@
   function promoHtml() {
     return '<div class="rr-celebrate-promo">' +
       '<span class="rr-celebrate-promo-kicker">Anyone can have one</span>' +
-      '<strong>Want your own ROSE ReWIND?</strong>' +
+      '<strong>Want your own Rose Rewind?</strong>' +
       '<span class="rr-celebrate-promo-text">You don\'t have to be a streamer! Keep your own music stats private, and share a public page with friends if you want.</span>' +
-      '<a class="rr-celebrate-promo-btn" data-rr-streamer-link href="#" target="_blank" rel="noopener">Get your own ROSE ReWIND →</a>' +
+      '<a class="rr-celebrate-promo-btn" data-rr-streamer-link href="#" target="_blank" rel="noopener">Get your own Rose Rewind →</a>' +
       '</div>';
   }
 
@@ -151,12 +151,12 @@
           '<div class="rr-celebrate-actions">' +
             '<button type="button" class="rr-celebrate-btn primary streamer" id="rr-celebrate-streamer">' +
               '<span class="rr-celebrate-btn-main">Yes — I\'m a streamer</span>' +
-              '<span class="rr-celebrate-btn-sub">Get your own ROSE ReWIND →</span>' +
+              '<span class="rr-celebrate-btn-sub">Get your own Rose Rewind →</span>' +
             '</button>' +
             '<button type="button" class="rr-celebrate-btn" id="rr-celebrate-off">No — turn fireworks off</button>' +
             '<button type="button" class="rr-celebrate-btn party" id="rr-celebrate-party">I\'m not a streamer but I want to celebrate!</button>' +
           '</div>' +
-          '<p class="rr-celebrate-note">Streamer or not, you can get your own ROSE ReWIND. ' +
+          '<p class="rr-celebrate-note">Streamer or not, you can get your own Rose Rewind. ' +
             '<a class="rr-celebrate-promo-link" data-rr-streamer-link href="#" target="_blank" rel="noopener">Get your own →</a>' +
           '</p>' +
         '</div>' +
