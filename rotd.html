@@ -23,7 +23,10 @@
   <main class="rotd-shell" id="rotd-shell">
     <header class="rotd-top">
       <div class="rotd-brand"><span class="rotd-brand-mark" aria-hidden="true">♪</span><span>ROSE REWIND</span></div>
-      <div class="rotd-title-pill"><span id="rotd-pill-text">Rewind of the Day</span><span class="rotd-acronym">ROTD</span></div>
+      <nav class="rotd-widget-pill" aria-label="ROTD and FOTD widgets">
+        <a class="rotd-widget-opt is-active" href="rotd.html" aria-current="page">ROTD</a>
+        <a class="rotd-widget-opt" href="fotd.html">FOTD</a>
+      </nav>
       <div class="rotd-top-right">
         <div class="rotd-date" id="rotd-date"></div>
         <a class="rotd-archive-link" href="rotd-archive.html">ROTD Archive →</a>
@@ -45,6 +48,7 @@
     </footer>
   </main>
 
+  <script src="music-fact.js"></script>
   <script>window.ROSE_REWIND_ROTD_SNAPSHOT = true;</script>
   <script src="rotd.js"></script>
 </body>

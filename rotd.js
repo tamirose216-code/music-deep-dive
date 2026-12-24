@@ -35,6 +35,8 @@
   var timer = 0;
   var paused = false;
   var data = null;
+  var factStats = null;
+  var factStatsAt = 0;
   var lastSig = '';
   var triggerPlaying = false;
   var triggerLoading = false;
@@ -162,7 +164,39 @@
     };
   }
 
-  function buildSlides(d) {
+  function buildFactSlide() {
+    var mf = window.RoseRewindMusicFacts;
+    if (!mf || !factStats) return '';
+    var facts = mf.buildFacts(factStats, OWNER);
+    if (!facts.length) return '';
+    var fact = mf.pickFact(facts, mf.dayKey(new Date()));
+    if (!fact) return '';
+    return '<div class="rotd-slide rotd-slide-fotd">' +
+      '<div class="rt-kicker">Fact of the Day · FOTD</div>' +
+      '<div class="rt-fotd-rose" aria-hidden="true">' +
+        '<span class="rt-fotd-spark s1">✦</span>' +
+        '<span class="rt-fotd-spark s2">✦</span>' +
+        '<span class="rt-fotd-spark s3">✦</span>' +
+        '<span class="rt-fotd-spark s4">✦</span>' +
+        '<span class="rt-fotd-spark s5">✦</span>' +
+        '<svg viewBox="0 0 24 24" class="rt-fotd-rose-svg">' +
+          '<defs><linearGradient id="rt-fotd-rose-grad" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="#ff8bd4"/><stop offset="0.5" stop-color="#c9b6ff"/><stop offset="1" stop-color="#62ecff"/>' +
+          '</linearGradient></defs>' +
+          '<path fill="url(#rt-fotd-rose-grad)" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/>' +
+          '<path class="rt-fotd-chase glow" pathLength="100" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/>' +
+          '<path class="rt-fotd-chase c1" pathLength="100" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/>' +
+          '<path class="rt-fotd-chase c2" pathLength="100" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/>' +
+          '<path class="rt-fotd-chase c3" pathLength="100" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="rt-fact-badge" aria-hidden="true">FOTD</div>' +
+      '<h2 class="rt-fact-heading">Did you know?</h2>' +
+      '<blockquote class="rt-fact-quote">' + fact + '</blockquote>' +
+    '</div>';
+  }
+
+  function buildSlides(d, factSlide) {
     var out = [];
     var owner = OWNER;
     var plays = Number(d.totalPlays) || 0;
@@ -418,6 +452,9 @@
       '</div>'
     );
 
+    // 10 — Fact of the Day (FOTD) end slide with sparkly rose
+    if (factSlide) out.push(factSlide);
+
     return out;
   }
 
@@ -544,21 +581,20 @@
   function render(resetToFirst) {
     if (!data) return;
     if (TRIGGER_MODE && !triggerLoading) return;
+    var factSlide = buildFactSlide();
     var sig = JSON.stringify([
       data.date, data.totalPlays, data.totalSeconds, data.uniqueArtists, data.uniqueSongs,
       data.topSong, data.topArtist, data.topGenre, data.topAlbum, data.topSongs, data.topArtists,
       data.topGenres, data.busiestHourLabel, data.firstPlayAt, data.lastPlayAt,
       data.livePlays, data.offstreamPlays, data.pcPlays, data.phonePlays,
       data.prevDayPlays, data.prevDaySeconds, data.hourly, data.genresTouched, data.longestTrack,
-      data.isToday, data.isYesterday
+      data.isToday, data.isYesterday, factSlide
     ]);
     if (sig === lastSig && !resetToFirst) return;
     var changed = sig !== lastSig;
     lastSig = sig;
     if (changed) current = 0;
     if (dateEl) dateEl.textContent = data.dateLabel || '';
-    var pillText = document.getElementById('rotd-pill-text');
-    if (pillText) pillText.textContent = data.isYesterday ? "Yesterday's Rewind" : 'Rewind of the Day';
     if (glowEl) {
       var glowUrl = (data.topAlbum && data.topAlbum.artUrl) || (data.topSong && data.topSong.artUrl) || '';
       if (glowUrl) {
@@ -569,7 +605,7 @@
         glowEl.classList.remove('on');
       }
     }
-    slides = buildSlides(data);
+    slides = buildSlides(data, factSlide);
     stage.innerHTML = slides.join('');
     dotsEl.innerHTML = slides.map(function (_, i) {
       return '<button type="button" class="rotd-dot" data-slide="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>';
@@ -601,9 +637,23 @@
     return res.json();
   }
 
+  async function fetchFactStats(fallback) {
+    if (factStats && Date.now() - factStatsAt < 60000) return factStats;
+    try {
+      factStats = await fetchJson(SNAPSHOT ? 'stats.json?ts=' + Date.now() : '/stats?ts=' + Date.now());
+      factStatsAt = Date.now();
+      return factStats;
+    } catch (e) {
+      if (!factStats) { factStats = fallback; factStatsAt = Date.now(); }
+      return factStats;
+    }
+  }
+
   async function load() {
     if (DEMO) {
       data = buildDemoData();
+      factStats = data;
+      factStatsAt = Date.now();
       if (dateEl && !data.dateLabel) dateEl.textContent = data.date || '';
       render(true);
       return;
@@ -615,18 +665,22 @@
           var days = arch && Array.isArray(arch.days) ? arch.days : [];
           var found = null;
           for (var i = 0; i < days.length; i++) { if (days[i] && days[i].date === DATE_PARAM) { found = days[i]; break; } }
-          if (found) { data = found; render(false); return; }
+          if (found) { data = found; factStats = await fetchFactStats(found); render(false); return; }
         }
         data = await fetchJson(API + '?ts=' + Date.now());
+        factStats = await fetchFactStats(data);
         render(false);
         return;
       }
       var url = API + (API.indexOf('?') >= 0 ? '&' : '?') + (DATE_PARAM ? 'date=' + encodeURIComponent(DATE_PARAM) + '&' : '') + 'ts=' + Date.now();
       data = await fetchJson(url);
+      factStats = await fetchFactStats(data);
       render(false);
     } catch (e) {
       if (!data) {
         data = buildDemoData();
+        factStats = data;
+        factStatsAt = Date.now();
         render(true);
       }
     }

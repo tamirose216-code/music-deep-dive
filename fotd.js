@@ -1,0 +1,290 @@
+/* Rose Rewind — Fact of the Day (FOTD) slider widget.
+   A compact slideshow of today's music fact (first) plus the rest of the fact
+   pool from music-fact.js. Has its own /fotd-trigger (separate from ROTD). */
+(function () {
+  'use strict';
+
+  var params = new URLSearchParams(location.search);
+  var DEMO = params.get('demo') === '1' || params.get('demo') === 'true';
+  var SNAPSHOT = window.ROSE_REWIND_FOTD_SNAPSHOT === true && !DEMO;
+  var CLEAN = params.get('clean') === '1';
+  var BOX_MODE = params.get('box') === '1';
+  var TRIGGER_MODE = !DEMO && !SNAPSHOT && (params.get('trigger') === '1' || (CLEAN && params.get('autoplay') !== '1'));
+  var TRIGGER_DELAY_MS = 2000;
+  var TRIGGER_POLL_MS = 400;
+  var OWNER = params.get('owner') || (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) || 'Tami';
+  var API = params.get('api') || (SNAPSHOT ? 'stats.json' : '/stats');
+  var rawInterval = parseInt(params.get('interval'), 10);
+  var INTERVAL = (isFinite(rawInterval) && rawInterval >= 1500) ? Math.min(60000, rawInterval) : 7000;
+  var rawSlide = parseInt(params.get('slide'), 10);
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('fotd-slides');
+  var dotsEl = $('fotd-dots');
+  var dateEl = $('fotd-date');
+  var progressFill = $('fotd-progress-fill');
+  var pauseBtn = $('fotd-pause');
+  var modeEl = $('fotd-mode');
+
+  var slides = [];
+  var current = 0;
+  var timer = 0;
+  var paused = false;
+  var stats = null;
+  var lastSig = '';
+  var triggerPlaying = false;
+  var triggerLoading = false;
+  var triggerDelayTimer = 0;
+  var triggerPollBusy = false;
+  var lastTriggerSeq = null;
+
+  if (CLEAN) document.body.classList.add('rotd-clean');
+  if (BOX_MODE) { document.documentElement.classList.add('rotd-box'); document.body.classList.add('rotd-box'); }
+
+  function setIdle(on) {
+    document.documentElement.classList.toggle('rotd-idle', !!on);
+    document.body.classList.toggle('rotd-idle', !!on);
+    if (on) {
+      clearTimeout(timer);
+      if (progressFill) progressFill.classList.remove('run', 'paused');
+    }
+  }
+
+  function dayLabel(d) {
+    try {
+      return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    } catch (e) { return ''; }
+  }
+
+  function buildDemoStats() {
+    return {
+      totalPlays: 1284,
+      totalSeconds: 432000,
+      activeDays: 45,
+      uniqueArtists: 97,
+      uniqueSongs: 412,
+      uniqueAlbums: 88,
+      topArtist: { name: 'Loote', plays: 212, seconds: 54820 },
+      topGenre: { name: 'Pop', plays: 642, seconds: 216000 },
+      topSong: { title: "She's All Yours", artist: 'Loote', plays: 68, seconds: 17340 },
+      topAlbum: { album: 'lost - EP', artist: 'Loote', plays: 112, seconds: 24700 },
+      busiestHour: 20,
+      busiestHourPlays: 101,
+      busiestWeekday: 4,
+      busiestWeekdayPlays: 240,
+      artists: [
+        { name: 'Loote', plays: 212 },
+        { name: 'Taylor Swift', plays: 164 },
+        { name: 'Sabrina Carpenter', plays: 121 }
+      ],
+      genres: [
+        { name: 'Pop', plays: 642 },
+        { name: 'Dance Pop', plays: 230 },
+        { name: 'Electropop', plays: 120 }
+      ],
+      sources: {
+        pc: { plays: 1100, seconds: 380000 },
+        iphone: { plays: 120, seconds: 40000 },
+        android: { plays: 64, seconds: 12000 }
+      }
+    };
+  }
+
+  function buildSlidesFromFacts(facts) {
+    var mf = window.RoseRewindMusicFacts;
+    var daily = mf ? mf.pickFact(facts, mf.dayKey(new Date())) : facts[0];
+    var ordered = [];
+    if (daily) ordered.push(daily);
+    facts.forEach(function (f) { if (ordered.indexOf(f) === -1) ordered.push(f); });
+    return ordered.map(function (fact) {
+      return '<div class="rotd-slide">' +
+        '<div class="rt-kicker">Fact of the Day · FOTD</div>' +
+        '<div class="rt-fact-badge" aria-hidden="true">FOTD</div>' +
+        '<h2 class="rt-fact-heading">Did you know?</h2>' +
+        '<blockquote class="rt-fact-quote">' + fact + '</blockquote>' +
+      '</div>';
+    });
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (paused) return;
+    if (TRIGGER_MODE) {
+      if (!triggerPlaying || !slides.length) return;
+      if (current >= slides.length - 1) {
+        timer = setTimeout(finishTriggeredPlayback, INTERVAL);
+        return;
+      }
+    }
+    if (slides.length <= 1) return;
+    timer = setTimeout(function () {
+      showSlide(current + 1);
+    }, INTERVAL);
+  }
+
+  function finishTriggeredPlayback() {
+    if (!TRIGGER_MODE) return;
+    triggerPlaying = false;
+    clearTimeout(timer);
+    setIdle(true);
+  }
+
+  function onFotdTrigger(delay) {
+    clearTimeout(timer);
+    clearTimeout(triggerDelayTimer);
+    triggerPlaying = false;
+    setIdle(true);
+    var wait = Number(delay);
+    if (!isFinite(wait) || wait < 0) wait = TRIGGER_DELAY_MS;
+    triggerDelayTimer = setTimeout(startTriggeredPlayback, Math.min(60000, wait));
+  }
+
+  async function startTriggeredPlayback() {
+    if (!TRIGGER_MODE) return;
+    triggerDelayTimer = 0;
+    triggerPlaying = true;
+    triggerLoading = true;
+    setIdle(false);
+    lastSig = '';
+    try { await load(); } catch (e) {}
+    triggerLoading = false;
+    if (!slides.length) { finishTriggeredPlayback(); return; }
+    showSlide(0);
+  }
+
+  async function pollTrigger() {
+    if (triggerPollBusy) return;
+    triggerPollBusy = true;
+    try {
+      var res = await fetch('/fotd-trigger?ts=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        var st = await res.json();
+        var seq = Number(st && st.seq) || 0;
+        if (lastTriggerSeq === null) {
+          lastTriggerSeq = seq;
+        } else if (seq > lastTriggerSeq) {
+          lastTriggerSeq = seq;
+          onFotdTrigger(st && st.delayMs);
+        }
+      }
+    } catch (e) {
+    } finally {
+      triggerPollBusy = false;
+    }
+  }
+
+  function startTriggerWatch() {
+    setIdle(true);
+    pollTrigger();
+    setInterval(pollTrigger, TRIGGER_POLL_MS);
+  }
+
+  function startProgress() {
+    if (!progressFill) return;
+    progressFill.classList.remove('run', 'paused');
+    progressFill.style.animation = 'none';
+    progressFill.style.width = '0%';
+    void progressFill.offsetWidth;
+    progressFill.style.animation = '';
+    progressFill.style.animationDuration = INTERVAL + 'ms';
+    progressFill.classList.add('run');
+    if (paused) progressFill.classList.add('paused');
+  }
+
+  function showSlide(index) {
+    if (!slides.length) return;
+    var n = slides.length;
+    current = ((index % n) + n) % n;
+    var nodes = stage.children;
+    for (var i = 0; i < nodes.length; i++) nodes[i].classList.toggle('active', i === current);
+    var dots = dotsEl.children;
+    for (var j = 0; j < dots.length; j++) {
+      dots[j].classList.toggle('active', j === current);
+      dots[j].setAttribute('aria-current', j === current ? 'true' : 'false');
+    }
+    startProgress();
+    schedule();
+  }
+
+  function render(resetToFirst) {
+    if (!stats) return;
+    if (TRIGGER_MODE && !triggerLoading) return;
+    var mf = window.RoseRewindMusicFacts;
+    if (!mf) return;
+    var facts = mf.buildFacts(stats, OWNER);
+    if (!facts.length) facts = mf.buildFacts(buildDemoStats(), OWNER);
+    if (!facts.length) return;
+    var nextSlides = buildSlidesFromFacts(facts);
+    var sig = JSON.stringify(nextSlides);
+    if (sig === lastSig && !resetToFirst) return;
+    lastSig = sig;
+    slides = nextSlides;
+    if (resetToFirst) current = 0;
+    if (dateEl) dateEl.textContent = dayLabel(new Date());
+    stage.innerHTML = slides.join('');
+    dotsEl.innerHTML = slides.map(function (_, i) {
+      return '<button type="button" class="rotd-dot" data-slide="' + i + '" aria-label="Fact ' + (i + 1) + '"></button>';
+    }).join('');
+    var target = 0;
+    if (isFinite(rawSlide) && rawSlide >= 1 && rawSlide <= slides.length) target = rawSlide - 1;
+    else if (!resetToFirst && current < slides.length) target = current;
+    showSlide(target);
+    if (modeEl) modeEl.textContent = paused ? 'Paused' : (slides.length > 1 ? 'Auto-play · ' + (INTERVAL / 1000).toFixed(INTERVAL % 1000 ? 1 : 0) + 's' : 'FOTD');
+  }
+
+  function setPaused(next) {
+    if (TRIGGER_MODE) return;
+    paused = !!next;
+    if (pauseBtn) pauseBtn.textContent = paused ? 'Play' : 'Pause';
+    if (paused) {
+      clearTimeout(timer);
+      if (progressFill) progressFill.classList.add('paused');
+      if (modeEl) modeEl.textContent = 'Paused';
+    } else {
+      showSlide(current);
+      if (modeEl) modeEl.textContent = 'Auto-play';
+    }
+  }
+
+  async function fetchJson(url) {
+    var res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  async function load() {
+    if (DEMO) {
+      stats = buildDemoStats();
+      render(true);
+      return;
+    }
+    try {
+      stats = await fetchJson(API + (API.indexOf('?') >= 0 ? '&' : '?') + 'ts=' + Date.now());
+      render(false);
+    } catch (e) {
+      if (!stats) {
+        stats = buildDemoStats();
+        render(true);
+      }
+    }
+  }
+
+  $('fotd-prev').addEventListener('click', function () { showSlide(current - 1); });
+  $('fotd-next').addEventListener('click', function () { showSlide(current + 1); });
+  if (pauseBtn) pauseBtn.addEventListener('click', function () { setPaused(!paused); });
+  dotsEl.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('.rotd-dot') : null;
+    if (!btn) return;
+    var i = parseInt(btn.getAttribute('data-slide'), 10);
+    if (isFinite(i)) showSlide(i);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); showSlide(current - 1); }
+    else if (ev.key === 'ArrowRight') { ev.preventDefault(); showSlide(current + 1); }
+    else if (ev.key === ' ') { ev.preventDefault(); setPaused(!paused); }
+  });
+
+  if (TRIGGER_MODE) startTriggerWatch();
+  load();
+  if (!DEMO) setInterval(load, SNAPSHOT ? 60000 : 15000);
+})();
