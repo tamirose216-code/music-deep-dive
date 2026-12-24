@@ -1,9 +1,9 @@
-/* Rose Rewind — Music Fact of the Day pop-up.
+/* ROSE ReWIND — Music Fact of the Day pop-up.
    Public snapshot visitors (and ?demo=1 previews) get one data-driven music fact
    about the site owner per day, once the tracker has enough listens to know them.
    The fact is generated locally from stats (no AI/API call or internet needed).
    Clicking the CTA sends them to the download page; the pop-up also explains
-   that Music Fact of the Day is a feature of Rose Rewind. */
+   that Music Fact of the Day is a feature of ROSE ReWIND. */
 (function () {
   'use strict';
 
@@ -234,9 +234,9 @@
         '<h2 id="rr-fact-title">Did you know?</h2>' +
         '<blockquote class="rr-fact-quote" id="rr-fact-text"></blockquote>' +
         '<div class="rr-fact-feature">' +
-          '<span class="rr-fact-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#royal-rose"></use></svg> Royal Rose Feature</span>' +
-          '<strong>Music Fact of the Day is a Royal Rose Feature of Rose Rewind.</strong>' +
-          '<p>Rose Rewind is going to be for sale soon with free and Royal features - get your own private vs public stats page and a brand-new fact about your listening every day.</p>' +
+          '<span class="rr-fact-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#royal-rose"></use></svg> Royal ROSE Feature</span>' +
+          '<strong>Music Fact of the Day is a Royal ROSE Feature of ROSE ReWIND.</strong>' +
+          '<p>ROSE ReWIND is going to be for sale soon with free and Royal features - get your own private vs public stats page and a brand-new fact about your listening every day.</p>' +
         '</div>' +
         '<div class="rr-fact-actions">' +
           '<a class="rr-fact-btn primary" id="rr-fact-download" href="download.html">Go to the download page <span aria-hidden="true">&rarr;</span></a>' +

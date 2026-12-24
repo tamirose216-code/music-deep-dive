@@ -1,4 +1,4 @@
-/* Rose Rewind — Relive Your Past: memories, throwbacks, anniversaries and milestones. */
+/* ROSE ReWIND — ReLIVE Your Past: memories, throwbacks, anniversaries and milestones. */
 (function () {
   'use strict';
 
@@ -31,7 +31,7 @@
     var el = $('rm-hero-pills');
     if (!el) return;
     var pills = [];
-    pills.push('<span class="rm-pill pink"><b>' + esc(d.ageLabel || ('Day ' + d.dayNumber)) + '</b> with Rose Rewind</span>');
+    pills.push('<span class="rm-pill pink"><b>' + esc(d.ageLabel || ('Day ' + d.dayNumber)) + '</b> with ROSE ReWIND</span>');
     pills.push('<span class="rm-pill"><b>' + fmtNum(d.daysTracked) + '</b> ' + (Number(d.daysTracked) === 1 ? 'day' : 'days') + ' tracked</span>');
     pills.push('<span class="rm-pill"><b>' + fmtNum(d.totalPlays) + '</b> songs</span>');
     pills.push('<span class="rm-pill"><b>' + esc(fmtLongMinutes(d.totalSeconds)) + '</b> listened</span>');
@@ -169,7 +169,7 @@
       renderThrowbacks(d);
     } catch (e) {
       var wrap = $('rm-reminders');
-      if (wrap) wrap.innerHTML = '<div class="rm-error">Could not load your Rose Rewind memories. Check that the local server is running, then reload this page.</div>';
+      if (wrap) wrap.innerHTML = '<div class="rm-error">Could not load your ROSE ReWIND memories. Check that the local server is running, then reload this page.</div>';
     }
   }
 

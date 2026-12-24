@@ -175,7 +175,7 @@
         } catch (e) {
           saveBtn.disabled = false;
           saveBtn.textContent = 'Save & Sign in with Spotify';
-          errEl.textContent = 'Could not save those keys. Is the local Rose Rewind server running?';
+          errEl.textContent = 'Could not save those keys. Is the local ROSE ReWIND server running?';
           errEl.classList.remove('hidden');
         }
       });
@@ -347,7 +347,7 @@
       $('snapshot-badge').classList.remove('hidden');
       $('spotify-updated').innerHTML = `Public snapshot${stamp ? ' · updated <b>' + esc(stamp) + '</b>' : ''}`;
       $('spotify-footer-note').textContent = `Public snapshot${stamp ? ' · updated ' + stamp : ''}`;
-      $('spotify-footer-links').innerHTML = '<a href="./">Full Rose Rewind</a> · <a href="./spotify.html">Reload page</a> · <a href="?demo=1">Demo preview</a> · <a href="contact.html">Contact</a>';
+      $('spotify-footer-links').innerHTML = '<a href="./">Full ROSE ReWIND</a> · <a href="./spotify.html">Reload page</a> · <a href="?demo=1">Demo preview</a> · <a href="contact.html">Contact</a>';
     } else {
       $('snapshot-badge').classList.add('hidden');
       if (live) {
@@ -479,7 +479,7 @@
       render(data);
     } catch (e) {
       console.warn('[music-spotify] refresh failed:', e);
-      if (!currentData) showAlert('Could not load Spotify stats right now. Check that the Rose Rewind server is running and try again.', 'warn');
+      if (!currentData) showAlert('Could not load Spotify stats right now. Check that the ROSE ReWIND server is running and try again.', 'warn');
     }
   }
 
@@ -515,7 +515,7 @@
   const disconnectBtn = $('spotify-disconnect');
   if (disconnectBtn) {
     disconnectBtn.addEventListener('click', async () => {
-      if (!window.confirm('Disconnect Spotify from Rose Rewind? You can sign in again anytime.')) return;
+      if (!window.confirm('Disconnect Spotify from ROSE ReWIND? You can sign in again anytime.')) return;
       try { await fetch('/spotify-disconnect', { method: 'POST' }); } catch (e) {}
       currentData = null;
       refresh(true);

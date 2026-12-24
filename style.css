@@ -199,9 +199,12 @@ h1 {
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 16px color-mix(in srgb, var(--title-base) 34%, transparent));
   animation: title-shimmer 5.2s ease-in-out infinite;
+  /* Paint room for the overhanging last glyph (background-clip: text clips to the span box). */
+  padding-right: 0.06em;
+  margin-right: -0.06em;
 }
 .title-tami { --title-base: var(--t-cyan); animation-delay: 0s; }
-.title-rose { --title-base: var(--t-purple); margin-right: 0.06em; animation-delay: 0.14s; }
+.title-rose { --title-base: var(--t-purple); animation-delay: 0.14s; }
 .title-talks { --title-base: var(--t-pink); animation-delay: 0.28s; }
 @keyframes title-shimmer {
   0% { background-position: 100% 50%; }

@@ -1,4 +1,4 @@
-/* Rose Rewind — ROTD Archive: every saved day's Rewind of the Day. */
+/* ROSE ReWIND — ROTD Archive: every saved day's ReWIND of the Day. */
 (function () {
   'use strict';
 
@@ -70,7 +70,7 @@
     } catch (e) {
       $('ra-days').innerHTML = '';
       var empty = $('ra-empty');
-      empty.innerHTML = '<b>Could not load the archive</b>Check that the local Rose Rewind server is running, then reload this page.';
+      empty.innerHTML = '<b>Could not load the archive</b>Check that the local ROSE ReWIND server is running, then reload this page.';
       empty.hidden = false;
     }
   }
