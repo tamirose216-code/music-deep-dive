@@ -187,7 +187,7 @@ body.rm-body {
 .rm-rem-arrow { flex: 0 0 auto; color: var(--cyan-soft); font-size: 20px; }
 
 /* Story cards */
-.rm-story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
+.rm-story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
 .rm-card {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; gap: 8px;
@@ -306,9 +306,12 @@ body.rm-body {
 
 .rm-error { padding: 22px; border-radius: 18px; border: 1px dashed rgba(125, 211, 252, 0.35); background: rgba(6, 20, 48, 0.55); color: var(--muted); text-align: center; font-weight: 600; }
 
+@media (max-width: 800px) {
+  .rm-story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 560px) {
   .rm-shell { padding: 14px 14px 32px; }
-  .rm-tb-grid, .rm-reminders { grid-template-columns: 1fr; }
+  .rm-story-grid, .rm-tb-grid, .rm-reminders { grid-template-columns: 1fr; }
   .rm-empty { padding: 42px 18px; }
   .sparkle-cyan { top: 12px; left: 14px; }
   .sparkle-pink { top: 18px; right: 18px; }
