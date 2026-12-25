@@ -851,6 +851,7 @@ body[data-stats-mode="all"] .mode-toggle .mode-knob {
   width: 28px; height: 28px;
   border-radius: 9px;
   display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #04142e;
   background: linear-gradient(135deg, var(--t-cyan), var(--t-teal));
   color: var(--t-on-accent);
   font-size: 15px;
@@ -1826,6 +1827,7 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   width: 34px; height: 34px;
   border-radius: 11px;
   display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #04142e;
   background: linear-gradient(135deg, #b23a8f, #ff3ea5 48%, #9d7bff);
   color: #a9f3ff;
   box-shadow: 0 0 16px rgba(255, 62, 165, 0.4);
@@ -1863,6 +1865,7 @@ a.sale-soon-pill:hover, a.sale-soon-pill:focus-visible { transform: translateY(-
   width: 28px; height: 28px;
   border-radius: 9px;
   display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #04142e;
   background: linear-gradient(135deg, #b23a8f, #ff3ea5 50%, #9d7bff);
   color: #a9f3ff;
   box-shadow: 0 0 14px rgba(255, 62, 165, 0.45);
