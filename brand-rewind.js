@@ -2,26 +2,26 @@
   'use strict';
   if (window.__roseRewindFlipE) return;
   window.__roseRewindFlipE = true;
-  var pattern = /rewind/gi;
+  var pattern = /Rose\s+Rewind\b|\bRewind\s+of the Day/gi;
   var skip = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, TITLE: 1, NOSCRIPT: 1 };
 
   function flipTextNode(node) {
     var text = node.nodeValue;
-    if (!text || !/rewind/i.test(text)) return;
+    if (!text || !/(Rose\s+Rewind|Rewind\s+of the Day)/i.test(text)) return;
     var frag = document.createDocumentFragment();
     var last = 0;
     var m;
     pattern.lastIndex = 0;
     while ((m = pattern.exec(text))) {
       var word = m[0];
-      var eIndex = word.toLowerCase().indexOf('e');
-      frag.appendChild(document.createTextNode(text.slice(last, m.index) + word.slice(0, eIndex)));
+      var rewindAt = word.toLowerCase().indexOf('rewind');
+      var eIndex = m.index + rewindAt + 1;
+      frag.appendChild(document.createTextNode(text.slice(last, eIndex)));
       var span = document.createElement('span');
       span.className = 'rewind-e';
-      span.textContent = word.charAt(eIndex);
+      span.textContent = word.charAt(rewindAt + 1);
       frag.appendChild(span);
-      frag.appendChild(document.createTextNode(word.slice(eIndex + 1)));
-      last = m.index + word.length;
+      last = eIndex + 1;
     }
     if (!last) return;
     frag.appendChild(document.createTextNode(text.slice(last)));
