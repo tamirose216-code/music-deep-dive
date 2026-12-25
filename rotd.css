@@ -657,3 +657,4 @@ body.rotd-box .rotd-bg { inset: 0; border-radius: 26px; overflow: hidden; }
 .rt-cover-badge.outro { border-color: #ff8bd4; }
 .rotd-brand-mark { border: 1px solid #04142e; }
 .rotd-ctrl-btn:hover { border-color: #62ecff; }
+.rewind-e { display: inline-block; text-transform: uppercase; transform: scaleX(-1); }
