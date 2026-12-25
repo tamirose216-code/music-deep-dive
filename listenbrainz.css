@@ -216,3 +216,8 @@ body.am-warning-lock { overflow: hidden !important; }
   .step-num { flex-basis: 32px; width: 32px; height: 32px; font-size: 15px; border-radius: 10px; }
   .step-body p, .step-list { font-size: 15px; }
 }
+
+/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
+.copy-btn, .am-btn.am-ghost, .guide-callout, .code-card { border-color: #62ecff; }
+.am-btn.am-yes { border-color: #04142e; }
+.am-icon, .lb-icon { border: 1px solid #04142e; }

@@ -207,3 +207,8 @@
   .fs-card-fields { grid-template-columns: 1fr; }
   .fs-card-field-small { grid-column: auto; max-width: none; }
 }
+
+/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
+.fs-mini-btn, .fs-target-tab, .fs-target-tab.active, .fs-target-tab[data-show="thousand"].active, .fs-target-tabs, .fs-card, .fs-card-editor, .fs-celebrations-card { border-color: #62ecff; }
+.fs-celebrate-toggle { border-color: #04142e; }
+.fs-celebrate-toggle.is-off { border-color: #62ecff; }

@@ -298,3 +298,8 @@
 @media print {
   .theme-fab, .theme-panel { display: none !important; }
 }
+
+/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
+.theme-btn, .theme-btn.ghost, .theme-row-swatch { border-color: #62ecff; }
+.theme-swatch, .t-swatch { border: 1px solid #04142e; }
+.theme-pill, .theme-color-row, .theme-panel { border-color: #62ecff; }

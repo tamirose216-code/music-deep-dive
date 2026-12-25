@@ -151,3 +151,8 @@ html.ra-html, body.ra-body {
   .ra-grid { grid-template-columns: 1fr; }
   .ra-card { padding: 16px 15px 15px; }
 }
+
+/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
+.ra-tag, .ra-card, .ra-card.today, .ra-hi { border-color: #62ecff; }
+.ra-card.yesterday { border-color: #ff8bd4; }
+.ra-watch { border-color: #04142e; }

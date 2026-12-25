@@ -671,3 +671,10 @@ body.premium-lock { overflow: hidden !important; }
   .spot-when { font-size: 10px; }
   .setup-details { padding: 0 10px 12px; }
 }
+
+/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
+.spot-btn { border-color: #04142e; }
+.spot-btn.ghost, .spot-link-btn, .range-tab, .copy-btn { border-color: #62ecff; }
+.range-tab.active { border-color: #62ecff; }
+.spot-status-icon { border: 1px solid #04142e; }
+.spot-status-card, .np-card, .profile-card, .top-card, .recent-card { border-color: #62ecff; }
