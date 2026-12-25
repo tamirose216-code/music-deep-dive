@@ -127,7 +127,6 @@
   var showCtrls = {};
   var effectCtrls = {};
   var cardPreviewTimer = 0;
-  var obsCardSyncTimer = 0;
   var studioStats = null;
   var studioStatsLoading = false;
 
@@ -164,38 +163,11 @@
     els.saveStatus.textContent = text || 'Saved automatically';
   }
 
-  function syncCardToObs() {
-    clearTimeout(obsCardSyncTimer);
-    obsCardSyncTimer = setTimeout(function () {
-      try {
-        fetch('http://localhost:8780/api/fireworks-card', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ cards: cfg.cards })
-        }).catch(function () {});
-      } catch (e) {}
-    }, 250);
-  }
-
-  function loadObsCardConfig() {
-    try {
-      fetch('http://localhost:8780/fireworks-card.json?ts=' + Date.now(), { cache: 'no-store' })
-        .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (data) {
-          if (!data || !data.cards) return;
-          cfg = FW.setConfig({ colors: cfg.colors, effects: cfg.effects, shows: cfg.shows, cards: data.cards });
-          updateAllLabels();
-        })
-        .catch(function () {});
-    } catch (e) {}
-  }
-
   function applyConfig() {
     cfg = FW.setConfig(cfg);
     updateColorUI();
     updateAllLabels();
     refreshPresetActive();
-    syncCardToObs();
     setSaveStatus('Saved ✓');
   }
 
@@ -562,7 +534,6 @@
     closePicker();
     syncAllControls();
     refreshPresetActive();
-    syncCardToObs();
     setSaveStatus('Reset to Neon Rose');
     setTimeout(function () { setSaveStatus('Saved automatically'); }, 1800);
   }
@@ -688,7 +659,6 @@
     });
     $('fw-card-preview-btn').addEventListener('click', flashCardPreview);
     fetchStudioStats();
-    loadObsCardConfig();
     ['hundred', 'thousand'].forEach(function (type) {
       $('fw-tab-' + type).addEventListener('click', function () {
         activeShow = type;

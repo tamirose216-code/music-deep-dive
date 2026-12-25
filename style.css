@@ -1998,18 +1998,3 @@ body.music-arcade-lock { overflow: hidden !important; }
   transform: none;
   text-shadow: none;
 }
-
-/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
-.pill, .pill.private-pill, .pill.local-pill, .pill.demo-pill, .pill.snapshot-pill { border-color: #62ecff; }
-.nav-pill, .fave-chip[href], .fave-chip[href][href="#top-artists"], .fave-chip[href][href="#genre-mix"], .fave-chip[href][href="#top-songs"], .fave-chip[href][href="#insight-source-mix"] { border-color: #04142e; }
-.fave-chip, .fave-mini, .sales-preview-button, .sales-preview-button[aria-pressed="true"], .insights-tab, .scope-tab, .mode-seg-btn, .scope-tabs, .mode-pill.mode-toggle { border-color: #62ecff; }
-.insights-tab, .scope-tab { outline: 1px solid #62ecff; outline-offset: -1px; }
-.spotify-invite, .rotd-invite { border-color: #62ecff; }
-.memory-reminder, .memories-invite { border-color: #ff8bd4; }
-.spotify-invite .si-icon, .mr-icon, .mi-icon { border: 1px solid #04142e; }
-.rotd-invite .ri-icon { border: 1px solid #62ecff; }
-.demo-firework-btn, .rr-celebrate-btn, .rr-fact-btn.ghost, .rr-fact-feature-pill, .rr-celebrate-reassure { border-color: #62ecff; }
-.demo-firework-btn.huge { border-color: #62ecff; }
-.rr-celebrate-btn.primary, .rr-celebrate-promo-btn, .rr-fact-btn.primary, .rr-celebrate-icon { border: 1px solid #04142e; }
-.now-card, .kpi, .card, .spotlight-card, .insights-panel { border-color: #62ecff; }
-.topnav-widget-slider { border-color: #62ecff; }

@@ -599,10 +599,3 @@ p { margin: 0; }
   font-weight: 600;
 }
 .royalty-note b { color: #9bd8ff; font-weight: 900; }
-
-/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
-.brand-pill, .btn-primary { border-color: #04142e; }
-.btn-ghost, .ptab, .ptab.active, .pbadge, .preview-chip, .compare-badge, .compare-badge.public, .tier-badge, .royalty-badge, .core-badge, .royal-rose-badge, .feature-card, .royalty-card, .wa-card { border-color: #62ecff; }
-.chip-private { border-color: #ff8bd4; }
-.chip-public { border-color: #62ecff; }
-.feature-icon, .compare-icon { border: 1px solid #04142e; }
