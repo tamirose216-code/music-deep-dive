@@ -651,3 +651,9 @@ body.rotd-idle .rotd-shell { display: none !important; }
 /* Media-box embed mode (?box=1): transparent page with rounded clip so it sits inside the Media overlay's .main box */
 html.rotd-box, body.rotd-box { background: transparent !important; }
 body.rotd-box .rotd-bg { inset: 0; border-radius: 26px; overflow: hidden; }
+
+/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
+.rotd-title-pill, .rotd-widget-pill, .rt-chip, .rt-chip.pink, .rt-plays-pill, .rt-fact-badge, .rt-cover-badge, .rt-num-card, .rotd-ctrl-btn { border-color: #62ecff; }
+.rt-cover-badge.outro { border-color: #ff8bd4; }
+.rotd-brand-mark { border: 1px solid #04142e; }
+.rotd-ctrl-btn:hover { border-color: #62ecff; }
