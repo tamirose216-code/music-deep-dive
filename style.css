@@ -800,7 +800,7 @@ body[data-stats-mode="all"] .mode-toggle .mode-knob {
 }
 .scope-tab:hover { filter: brightness(1.12); }
 .scope-tab:focus-visible { outline: 2px solid var(--t-cyan); outline-offset: 2px; }
-.scope-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.75; }
+.scope-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.75; }
 .scope-tab.active .scope-dot { background: currentColor; opacity: 1; box-shadow: none; }
 .scope-desc { flex: 1 1 240px; text-align: right; color: var(--muted); font-size: 13px; font-weight: 700; }
 
