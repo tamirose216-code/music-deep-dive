@@ -1342,7 +1342,7 @@ body.rr-fact-lock { overflow: hidden !important; }
 .rr-fact-quote {
   position: relative;
   margin: 0 0 16px;
-  padding: 18px 20px 18px 48px;
+  padding: 20px 22px 20px 76px;
   border-radius: 18px;
   text-align: left;
   border: 1px solid color-mix(in srgb, var(--t-pink) 42%, transparent);
@@ -1357,10 +1357,10 @@ body.rr-fact-lock { overflow: hidden !important; }
 .rr-fact-quote::before {
   content: '\201C';
   position: absolute;
-  left: 14px;
-  top: 7px;
+  left: 20px;
+  top: 16px;
   font-family: Georgia, serif;
-  font-size: 54px;
+  font-size: 48px;
   line-height: 1;
   color: color-mix(in srgb, var(--t-pink) 72%, var(--t-light));
   opacity: 0.82;
@@ -1431,8 +1431,8 @@ body.rr-fact-lock { overflow: hidden !important; }
 @media (max-width: 600px) {
   .rr-fact-dialog { padding: 26px 16px 18px; border-radius: 22px; }
   .rr-fact-icon { width: 58px; height: 58px; font-size: 27px; border-radius: 18px; }
-  .rr-fact-quote { padding: 16px 15px 16px 38px; font-size: 14.5px; }
-  .rr-fact-quote::before { left: 10px; top: 5px; font-size: 44px; }
+  .rr-fact-quote { padding: 18px 16px 18px 60px; font-size: 14.5px; }
+  .rr-fact-quote::before { left: 16px; top: 12px; font-size: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .orb, .grad, .title-tami, .title-rose, .title-talks, .kpi::before, .kpi-value, .spotlight-card::after, .rr-fact-dialog { animation: none !important; }

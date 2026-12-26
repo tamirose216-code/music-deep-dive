@@ -48,7 +48,7 @@ body.fotd-body { background: #050d20; }
   font-size: clamp(30px, 4.4vw, 62px);
 }
 .fotd-body .rt-fact-heading::before {
-  content: '♪';
+  content: '';
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -56,7 +56,7 @@ body.fotd-body { background: #050d20; }
   height: clamp(62px, 5.6vw, 82px);
   border-radius: clamp(18px, 1.8vw, 24px);
   border: 1.5px solid #04142e;
-  background: linear-gradient(135deg, #4fffd0, #62ecff 48%, #9d7bff);
+  background: url('favicon.svg?v=4') center / contain no-repeat;
   color: #04142e;
   font-size: clamp(30px, 2.8vw, 42px);
   line-height: 1;
