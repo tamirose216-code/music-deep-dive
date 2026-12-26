@@ -750,3 +750,6 @@ body.rotd-box .rotd-bg { inset: 0; border-radius: 26px; overflow: hidden; }
 .rotd-speed-select option { background: #0a1a3c; color: #a9f3ff; }
 .rotd-body:not(.fotd-body) .rotd-speed-select { border-color: #ff8bd4; color: #ffc2ec; background-image: linear-gradient(45deg, transparent 50%, #ff8bd4 50%), linear-gradient(135deg, #ff8bd4 50%, transparent 50%); }
 .rotd-body:not(.fotd-body) .rotd-speed-select option { background: #1a1236; color: #ffc2ec; }
+
+/* Top Album title + meta colours */
+.rotd-body:not(.fotd-body) .rt-album-meta { color: #ff8bd4; font-weight: 800; }

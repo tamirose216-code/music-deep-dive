@@ -351,8 +351,8 @@
           '<div class="rt-duo-cell">' +
             '<div class="rt-kicker">Top Album</div>' +
             art(tal.artUrl, 'rt-art rt-album-art') +
-            '<h3 class="rt-big" style="font-size:clamp(22px,3vw,46px);max-width:100%">' + esc(tal.album) + '</h3>' +
-            '<p class="rt-sub-soft">' + esc(tal.artist || '') + ' · ' + fmtNum(tal.plays) + ' plays</p>' +
+            '<h3 class="rt-big rt-grad" style="font-size:clamp(22px,3vw,46px);max-width:100%">' + esc(tal.album) + '</h3>' +
+            '<p class="rt-sub-soft rt-album-meta">' + esc(tal.artist || '') + ' · ' + fmtNum(tal.plays) + ' plays</p>' +
           '</div>';
       }
       out.push(
