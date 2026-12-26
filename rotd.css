@@ -237,7 +237,8 @@ a { color: var(--cyan-soft); }
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(42px, 8.2vw, 140px);
   font-weight: 900;
-  line-height: 0.94;
+  line-height: 1.04;
+  padding-bottom: 0.08em;
   letter-spacing: -0.045em;
   max-width: 95%;
   overflow-wrap: anywhere;
@@ -248,7 +249,8 @@ a { color: var(--cyan-soft); }
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(30px, 5.4vw, 90px);
   font-weight: 900;
-  line-height: 1.0;
+  line-height: 1.06;
+  padding-bottom: 0.06em;
   letter-spacing: -0.035em;
   max-width: 94%;
   overflow-wrap: anywhere;
