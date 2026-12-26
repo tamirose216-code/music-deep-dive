@@ -45,7 +45,7 @@
         hi.push('<div class="ra-hi"><span class="lbl">Top genre</span><span class="val">' + esc(tg.name) + '</span><span class="sub">' + fmtNum(tg.sharePct) + '% of the day</span></div>');
       }
       if (!hi.length) {
-        hi.push('<div class="ra-hi"><span class="lbl">ReWIND</span><span class="val">' + esc(d.dateLabel || d.date || '') + '</span></div>');
+        hi.push('<div class="ra-hi"><span class="lbl">Rewind</span><span class="val">' + esc(d.dateLabel || d.date || '') + '</span></div>');
       }
       return '<article class="' + cls + '">' +
         '<div class="ra-card-head"><span class="ra-tag">' + tag + '</span><span class="ra-date">' + esc(d.dateLabel || d.date || '') + '</span></div>' +

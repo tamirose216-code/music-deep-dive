@@ -337,3 +337,11 @@ body.rm-body {
   .rm-hero::after, .rm-reminder::after, .rm-card::after, .rm-tb::after, .rm-empty::after { animation: none; }
   .rm-empty-sparkle { animation: none; }
 }
+
+/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
+.rm-pill, .rm-pill.pink { border-color: #62ecff; }
+.rm-watch { border-color: #04142e; }
+.rm-rose-badge { border: 1px solid #04142e; }
+.rm-section-top, .rm-watch, .rm-pill { outline-color: #62ecff; }
+.rm-card, .rm-tb { border-color: #62ecff; }
+.rm-card.song .rm-art { border-color: #04142e; }
