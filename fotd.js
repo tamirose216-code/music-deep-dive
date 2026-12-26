@@ -233,7 +233,7 @@
     if (isFinite(rawSlide) && rawSlide >= 1 && rawSlide <= slides.length) target = rawSlide - 1;
     else if (!resetToFirst && current < slides.length) target = current;
     showSlide(target);
-    if (modeEl) modeEl.textContent = paused ? 'Paused' : (slides.length > 1 ? 'Auto-play' : 'FOTD');
+    if (modeEl) modeEl.textContent = paused ? 'Paused' : (slides.length > 1 ? 'Auto-play' : (slides.length === 1 ? 'FOTD' : 'Auto-play'));
   }
 
   function setPaused(next) {
@@ -287,7 +287,7 @@
       speedEl.value = String(ms);
     }
     if (persist) { try { localStorage.setItem(SPEED_KEY, String(ms)); } catch (e) {} }
-    if (modeEl) modeEl.textContent = paused ? 'Paused' : (slides.length > 1 ? 'Auto-play' : 'FOTD');
+    if (modeEl) modeEl.textContent = paused ? 'Paused' : (slides.length > 1 ? 'Auto-play' : (slides.length === 1 ? 'FOTD' : 'Auto-play'));
     if (!paused && slides.length > 1) { startProgress(); schedule(); }
   }
   if (speedEl) {
@@ -298,7 +298,7 @@
     });
   }
 
-  fotd-prev.addEventListener('click', function () { showSlide(current - 1); });
+  $('fotd-prev').addEventListener('click', function () { showSlide(current - 1); });
   $('fotd-next').addEventListener('click', function () { showSlide(current + 1); });
   if (pauseBtn) pauseBtn.addEventListener('click', function () { setPaused(!paused); });
   dotsEl.addEventListener('click', function (ev) {
