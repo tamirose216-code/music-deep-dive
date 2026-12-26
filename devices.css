@@ -11,6 +11,7 @@
   letter-spacing: 0.02em;
   vertical-align: middle;
   color: var(--muted);
+  -webkit-text-fill-color: var(--muted);
   margin: 0 0.18em;
   text-transform: uppercase;
 }
@@ -124,8 +125,18 @@
 .device-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 .device-columns .card { min-height: 150px; }
 .device-columns .bar-list { gap: 11px; }
-.pc-text { color: var(--t-pink-soft); }
-.phone-text { color: var(--t-teal-soft); }
+.device-name,
+.pc-text,
+.phone-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.device-card.pc .device-name,
+.pc-text { background-image: linear-gradient(100deg, var(--pc), var(--pc2)); }
+.device-card.phone .device-name,
+.phone-text { background-image: linear-gradient(100deg, var(--phone2), var(--phone)); }
 #phone-artists .bar-fill, #phone-songs .bar-fill { background: linear-gradient(90deg, var(--t-cyan), var(--t-teal)); box-shadow: 0 0 12px color-mix(in srgb, var(--t-teal) 30%, transparent); }
 #phone-artists .bar-row:nth-child(1) .bar-fill, #phone-songs .bar-row:nth-child(1) .bar-fill { background: linear-gradient(90deg, var(--t-cyan), var(--t-teal-soft)); }
 #phone-artists .bar-row:nth-child(2) .bar-fill, #phone-songs .bar-row:nth-child(2) .bar-fill { background: linear-gradient(90deg, var(--t-cyan), var(--t-teal)); }

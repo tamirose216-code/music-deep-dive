@@ -129,7 +129,7 @@ a { color: var(--cyan-soft); }
 .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 12px var(--pink); }
 .eyebrow-link { text-decoration: none; transition: color 0.15s ease, transform 0.15s ease; }
 .eyebrow-link:hover { color: var(--pink-soft); transform: translateY(-1px); }
-h1, h2, h3 { font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif; color: var(--cyan-soft); margin: 0; }
+h1, h2, h3 { font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif; color: var(--cyan-soft); margin: 0; background-image: linear-gradient(100deg, var(--pink) 0%, var(--pink-soft) 35%, var(--purple-soft) 72%, var(--cyan) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 h1 { font-size: clamp(38px, 5.6vw, 68px); font-weight: 900; line-height: 1.02; letter-spacing: -0.035em; margin: 15px 0 18px; }
 h2 { font-size: clamp(29px, 4vw, 45px); font-weight: 900; line-height: 1.07; letter-spacing: -0.03em; margin: 9px 0 12px; }
 h3 { font-size: 18px; font-weight: 900; letter-spacing: -0.01em; }

@@ -230,10 +230,14 @@ a { color: var(--cyan-soft); }
 .rt-grad,
 .rt-fact-heading {
   background-image: var(--rt-title-grad);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  animation: rtTitleShimmer 7s ease-in-out infinite;
 }
 .rt-huge {
   margin: 0;
@@ -558,6 +562,10 @@ body.rotd-clean .rotd-archive-link { display: none; }
   font-weight: 900;
   letter-spacing: -0.03em;
 }
+@keyframes rtTitleShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
 .rt-fact-quote {
   margin: clamp(12px, 1.5vw, 24px) 0 0;
   padding: clamp(14px, 1.7vw, 28px) clamp(16px, 2vw, 34px);
@@ -649,7 +657,7 @@ body.rotd-clean .rotd-archive-link { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .rt-bar-fill, .rt-clock-bar, .rotd-slide, .rotd-glow { transition: none !important; }
   .rotd-progress-fill.run { animation: none; width: 100%; }
-  .rt-fotd-rose-svg, .rt-fotd-spark, .rt-fotd-chase { animation: none !important; }
+  .rt-fotd-rose-svg, .rt-fotd-spark, .rt-fotd-chase, .rt-grad, .rt-fact-heading { animation: none !important; }
   .rt-fotd-spark { opacity: 0.85; }
 }
 
