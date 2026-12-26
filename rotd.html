@@ -44,7 +44,19 @@
         <button type="button" class="rotd-ctrl-btn" id="rotd-next" aria-label="Next slide">›</button>
       </div>
       <div class="rotd-dots" id="rotd-dots" aria-label="Slides"></div>
-      <div class="rotd-mode" id="rotd-mode">Auto-play</div>
+      <div class="rotd-speed" role="group" aria-label="Auto-play speed">
+      <span class="rotd-mode" id="rotd-mode">Auto-play</span>
+      <span class="rotd-speed-sep" aria-hidden="true">·</span>
+      <select class="rotd-speed-select" id="rotd-speed" aria-label="Auto-play speed">
+        <option value="3000">3s</option>
+        <option value="5000">5s</option>
+        <option value="7000" selected>7s</option>
+        <option value="10000">10s</option>
+        <option value="15000">15s</option>
+        <option value="20000">20s</option>
+        <option value="30000">30s</option>
+      </select>
+    </div>
     </footer>
   </main>
 

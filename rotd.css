@@ -731,3 +731,20 @@ body.rotd-box .rotd-bg { inset: 0; border-radius: 26px; overflow: hidden; }
 @media (max-width: 700px) {
   .rotd-body:not(.fotd-body) .rotd-shell { width: 96vw; height: 96vh; margin: 2vh auto 0; padding: 14px 14px 12px; }
 }
+/* ---------- Auto-play speed selector ---------- */
+.rotd-speed { display: inline-flex; align-items: center; gap: 6px; }
+.rotd-speed-sep { color: currentColor; opacity: 0.75; font-weight: 900; }
+.rotd-speed-select {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 19px 3px 10px; border-radius: 999px;
+  border: 1px solid #62ecff; background-color: rgba(4, 20, 46, 0.78); color: #a9f3ff;
+  background-image: linear-gradient(45deg, transparent 50%, #62ecff 50%), linear-gradient(135deg, #62ecff 50%, transparent 50%);
+  background-position: calc(100% - 11px) 50%, calc(100% - 7px) 50%;
+  background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+  color-scheme: dark;
+}
+.rotd-speed-select:focus-visible { outline: 2px solid #62ecff; outline-offset: 2px; }
+.rotd-speed-select option { background: #0a1a3c; color: #a9f3ff; }
+.rotd-body:not(.fotd-body) .rotd-speed-select { border-color: #ff8bd4; color: #ffc2ec; background-image: linear-gradient(45deg, transparent 50%, #ff8bd4 50%), linear-gradient(135deg, #ff8bd4 50%, transparent 50%); }
+.rotd-body:not(.fotd-body) .rotd-speed-select option { background: #1a1236; color: #ffc2ec; }

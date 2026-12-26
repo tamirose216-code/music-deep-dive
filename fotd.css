@@ -107,3 +107,8 @@ body.fotd-body { background: #050d20; }
 @media (max-width: 700px) {
   .fotd-body .rotd-shell.fotd-shell { width: 96vw; height: 96vh; margin: 2vh auto 0; padding: 14px 14px 12px; }
 }
+/* Auto-play speed selector colors for FOTD */
+.fotd-body .rotd-speed { color: #c9b6ff; }
+.fotd-body .rotd-speed-select { border-color: #4fffd0; color: #c9b6ff; background-color: rgba(4, 20, 46, 0.78); background-image: linear-gradient(45deg, transparent 50%, #4fffd0 50%), linear-gradient(135deg, #4fffd0 50%, transparent 50%); }
+.fotd-body .rotd-speed-select option { background: #0a1a3c; color: #c9b6ff; }
+.fotd-body .rotd-speed-select:focus-visible { outline-color: #4fffd0; }

@@ -17,7 +17,10 @@
   var OWNER = params.get('owner') || (typeof window.ROSE_REWIND_OWNER_NAME === 'string' && window.ROSE_REWIND_OWNER_NAME.trim()) || 'Tami';
   var API = params.get('api') || (SNAPSHOT ? 'rotd.json' : '/rotd');
   var rawInterval = parseInt(params.get('interval'), 10);
-  var INTERVAL = (isFinite(rawInterval) && rawInterval >= 1500) ? Math.min(60000, rawInterval) : 7000;
+  var urlInterval = (isFinite(rawInterval) && rawInterval >= 1500) ? Math.min(60000, rawInterval) : 0;
+  var SPEED_KEY = 'roseRewindSlideSpeed';
+  function savedInterval() { try { var sv = parseInt(localStorage.getItem(SPEED_KEY), 10); return (isFinite(sv) && sv >= 1500 && sv <= 60000) ? sv : 0; } catch (e) { return 0; } }
+  var INTERVAL = urlInterval || savedInterval() || 7000;
   var rawSlide = parseInt(params.get('slide'), 10);
   var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -28,6 +31,7 @@
   var progressFill = $('rotd-progress-fill');
   var pauseBtn = $('rotd-pause');
   var modeEl = $('rotd-mode');
+  var speedEl = $('rotd-speed');
   var glowEl = $('rotd-glow');
 
   var slides = [];
@@ -614,7 +618,7 @@
     if (isFinite(rawSlide) && rawSlide >= 1 && rawSlide <= slides.length) target = rawSlide - 1;
     else if (!resetToFirst && current < slides.length) target = current;
     showSlide(target);
-    if (modeEl) modeEl.textContent = paused ? 'Paused' : (slides.length > 1 ? 'Auto-play · ' + (INTERVAL / 1000).toFixed(INTERVAL % 1000 ? 1 : 0) + 's' : 'ROTD');
+    if (modeEl) modeEl.textContent = paused ? 'Paused' : (slides.length > 1 ? 'Auto-play' : 'ROTD');
   }
 
   function setPaused(next) {
@@ -684,6 +688,31 @@
         render(true);
       }
     }
+  }
+
+  function applySpeed(ms, persist) {
+    INTERVAL = ms;
+    if (speedEl) {
+      var found = false;
+      for (var si = 0; si < speedEl.options.length; si++) { if (Number(speedEl.options[si].value) === ms) { found = true; break; } }
+      if (!found) {
+        var opt = document.createElement('option');
+        opt.value = String(ms);
+        opt.textContent = (ms / 1000).toFixed(ms % 1000 ? 1 : 0) + 's';
+        speedEl.appendChild(opt);
+      }
+      speedEl.value = String(ms);
+    }
+    if (persist) { try { localStorage.setItem(SPEED_KEY, String(ms)); } catch (e) {} }
+    if (modeEl) modeEl.textContent = paused ? 'Paused' : (slides.length > 1 ? 'Auto-play' : 'ROTD');
+    if (!paused && slides.length > 1) { startProgress(); schedule(); }
+  }
+  if (speedEl) {
+    applySpeed(INTERVAL, false);
+    speedEl.addEventListener('change', function () {
+      var ms = parseInt(speedEl.value, 10);
+      if (isFinite(ms) && ms >= 1500 && ms <= 60000) applySpeed(ms, true);
+    });
   }
 
   // Controls
