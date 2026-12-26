@@ -168,10 +168,3 @@
   .compare-val { font-size: 12px; }
   .daily-chart { gap: 7px; }
 }
-
-/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
-.nav-pill { border-color: #04142e; }
-.device-icon { border: 1px solid #04142e; }
-.device-share-pill, .device-card.pc .device-share-pill, .device-card.phone .device-share-pill { border-color: #62ecff; }
-.device-card.pc { border-color: #ff8bd4; }
-.device-card.phone { border-color: #62ecff; }

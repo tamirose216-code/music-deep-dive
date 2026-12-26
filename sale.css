@@ -528,7 +528,3 @@ body.modal-open { overflow: hidden; }
   .sale-hero-art { min-height: 290px; }
   .float-chip { display: none; }
 }
-
-/* ---------- BRAND CONTRAST OUTLINE PASS (dark = cyan, bright = navy) ---------- */
-.sale-chips span, .float-chip, .mock-tabs span, .mock-tabs .on, .stat-pills span, .crown-badge, .crown-card, .mock-card, .royal-cta-card { border-color: #62ecff; }
-.swatch-row span, .success-icon { border: 1px solid #04142e; }
