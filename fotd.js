@@ -25,6 +25,11 @@
   var stage = $('fotd-slides');
   var dotsEl = $('fotd-dots');
   var dateEl = $('fotd-date');
+  var dateDrop = $('fotd-date-drop');
+  var dateMenu = $('fotd-date-menu');
+  var ARCHIVE_API = SNAPSHOT ? 'rotd-archive.json' : '/rotd-archive';
+  var archiveLoaded = false;
+  var weekTodayIndex = 0;
   var progressFill = $('fotd-progress-fill');
   var pauseBtn = $('fotd-pause');
   var modeEl = $('fotd-mode');
@@ -58,6 +63,52 @@
     try {
       return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     } catch (e) { return ''; }
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function closeDateMenu() {
+    if (!dateEl || !dateMenu) return;
+    dateMenu.hidden = true;
+    dateEl.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleDateMenu() {
+    if (!dateEl || !dateMenu) return;
+    if (dateMenu.hidden) {
+      dateMenu.hidden = false;
+      dateEl.setAttribute('aria-expanded', 'true');
+      if (!archiveLoaded) loadArchiveMenu();
+    } else {
+      closeDateMenu();
+    }
+  }
+
+  async function loadArchiveMenu() {
+    if (!dateMenu) return;
+    archiveLoaded = true;
+    dateMenu.innerHTML = '<span class="rotd-date-empty">Loading...</span>';
+    try {
+      var json = await fetchJson(ARCHIVE_API + '?ts=' + Date.now());
+      var days = (Array.isArray(json) ? json : (json.days || [])).filter(function (d) {
+        return d && (Number(d.totalPlays) || 0) > 0;
+      });
+      days.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+      var html = days.map(function (d) {
+        return '<a class="rotd-date-item" role="menuitem" href="rotd.html?date=' + encodeURIComponent(d.date || '') + '">' +
+          '<span>' + escHtml(d.dateLabel || d.date || '') + '</span>' +
+          (d.isToday ? '<em>Today</em>' : '') + '</a>';
+      }).join('');
+      if (!html) html = '<span class="rotd-date-empty">No archived days yet</span>';
+      dateMenu.innerHTML = html + '<a class="rotd-date-item rotd-date-all" role="menuitem" href="rotd-archive.html">All archives &rarr;</a>';
+    } catch (e) {
+      archiveLoaded = false;
+      dateMenu.innerHTML = '<a class="rotd-date-item rotd-date-all" role="menuitem" href="rotd-archive.html">Open archives &rarr;</a>';
+    }
   }
 
   function buildDemoStats() {
@@ -94,17 +145,32 @@
     };
   }
 
+  function currentWeekDays(now) {
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    start.setDate(start.getDate() - start.getDay());
+    var days = [];
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      days.push(d);
+    }
+    return days;
+  }
+
   function buildSlidesFromFacts(facts) {
     var mf = window.RoseRewindMusicFacts;
-    var daily = mf ? mf.pickFact(facts, mf.dayKey(new Date())) : facts[0];
-    var ordered = [];
-    if (daily) ordered.push(daily);
-    facts.forEach(function (f) { if (ordered.indexOf(f) === -1) ordered.push(f); });
-    return ordered.map(function (fact) {
+    var now = new Date();
+    weekTodayIndex = now.getDay();
+    var todayKey = mf ? mf.dayKey(now) : '';
+    var week = currentWeekDays(now);
+    return week.map(function (d) {
+      var fact = mf ? mf.pickFact(facts, mf.dayKey(d)) : facts[0];
+      if (!fact) fact = facts[0] || '';
+      var isToday = mf && mf.dayKey(d) === todayKey;
       return '<div class="rotd-slide">' +
         '<div class="rt-kicker">Fact of the Day · FOTD</div>' +
         '<div class="rt-fact-badge" aria-hidden="true">FOTD</div>' +
         '<h2 class="rt-fact-heading">Did you know?</h2>' +
+        '<p class="rt-sub-soft fotd-slide-date">' + escHtml(dayLabel(d)) + (isToday ? ' · Today' : '') + '</p>' +
         '<blockquote class="rt-fact-quote">' + fact + '</blockquote>' +
       '</div>';
     });
@@ -221,6 +287,7 @@
     var nextSlides = buildSlidesFromFacts(facts);
     var sig = JSON.stringify(nextSlides);
     if (sig === lastSig && !resetToFirst) return;
+    var firstRender = !lastSig;
     lastSig = sig;
     slides = nextSlides;
     if (resetToFirst) current = 0;
@@ -229,9 +296,9 @@
     dotsEl.innerHTML = slides.map(function (_, i) {
       return '<button type="button" class="rotd-dot" data-slide="' + i + '" aria-label="Fact ' + (i + 1) + '"></button>';
     }).join('');
-    var target = 0;
+    var target = weekTodayIndex;
     if (isFinite(rawSlide) && rawSlide >= 1 && rawSlide <= slides.length) target = rawSlide - 1;
-    else if (!resetToFirst && current < slides.length) target = current;
+    else if (!resetToFirst && !firstRender && current < slides.length) target = current;
     showSlide(target);
     if (modeEl) modeEl.textContent = paused ? 'Paused' : (slides.length > 1 ? 'Auto-play' : (slides.length === 1 ? 'FOTD' : 'Auto-play'));
   }
@@ -298,6 +365,13 @@
     });
   }
 
+  if (dateEl && dateMenu) {
+    dateEl.addEventListener('click', function (ev) { ev.stopPropagation(); toggleDateMenu(); });
+    document.addEventListener('click', function (ev) {
+      if (dateDrop && !dateDrop.contains(ev.target)) closeDateMenu();
+    });
+  }
+
   $('fotd-prev').addEventListener('click', function () { showSlide(current - 1); });
   $('fotd-next').addEventListener('click', function () { showSlide(current + 1); });
   if (pauseBtn) pauseBtn.addEventListener('click', function () { setPaused(!paused); });
@@ -308,7 +382,8 @@
     if (isFinite(i)) showSlide(i);
   });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'ArrowLeft') { ev.preventDefault(); showSlide(current - 1); }
+    if (ev.key === 'Escape') closeDateMenu();
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); showSlide(current - 1); }
     else if (ev.key === 'ArrowRight') { ev.preventDefault(); showSlide(current + 1); }
     else if (ev.key === ' ') { ev.preventDefault(); setPaused(!paused); }
   });
