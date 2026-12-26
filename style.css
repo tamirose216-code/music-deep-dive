@@ -1338,15 +1338,11 @@ body.rr-fact-lock { overflow: hidden !important; }
   line-height: 1.04;
   letter-spacing: -0.03em;
   background-image: linear-gradient(100deg, var(--t-cyan-soft) 0%, var(--t-purple-soft) 36%, var(--t-pink-soft) 54%, var(--t-purple-soft) 74%, var(--t-cyan-soft) 100%);
-  background-size: 220% 100%;
-  background-repeat: no-repeat;
-  background-position: 0% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--t-cyan) 28%, transparent));
-  animation: rrGradFlow 9s ease-in-out infinite;
 }
 .rr-fact-quote {
   position: relative;
@@ -1444,7 +1440,7 @@ body.rr-fact-lock { overflow: hidden !important; }
   .rr-fact-quote::before { left: 16px; top: 12px; font-size: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .orb, .grad, .title-tami, .title-rose, .title-talks, .kpi::before, .kpi-value, .spotlight-card::after, .rr-fact-dialog, .rr-fact-dialog h2 { animation: none !important; }
+  .orb, .grad, .title-tami, .title-rose, .title-talks, .kpi::before, .kpi-value, .spotlight-card::after, .rr-fact-dialog { animation: none !important; }
   .kpi, .card, .kpi:hover, .spotlight-card:hover { transition: none !important; transform: none !important; }
 }
 
