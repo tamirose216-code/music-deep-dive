@@ -566,7 +566,7 @@ body.rotd-clean .rotd-archive-link { display: none; }
   font-size: clamp(15px, 1.9vw, 30px);
   font-weight: 700;
   line-height: 1.45;
-  color: var(--text);
+  color: var(--purple-soft);
 }
 .rt-fact-quote b { color: var(--cyan-soft); font-weight: 900; }
 .rt-fotd-rose {

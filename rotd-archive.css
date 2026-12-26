@@ -146,7 +146,50 @@ html.ra-html, body.ra-body {
 .ra-foot a { color: var(--cyan-soft); font-weight: 800; text-decoration: none; }
 .ra-foot a:hover { text-decoration: underline; }
 
+.ra-weeks { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+.ra-weeks[hidden] { display: none; }
+.ra-week {
+  border-radius: 18px;
+  border: 1px solid #62ecff;
+  background: rgba(6, 22, 52, 0.72);
+  box-shadow: 0 0 22px rgba(98, 236, 255, 0.10);
+  overflow: hidden;
+}
+.ra-week > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+  color: #b8dcff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ra-week > summary::-webkit-details-marker { display: none; }
+.ra-week > summary:hover,
+.ra-week > summary:focus-visible { background: rgba(98, 236, 255, 0.08); color: #a9f3ff; }
+.ra-week > summary:focus-visible { outline: 2px solid #62ecff; outline-offset: -2px; }
+.ra-week-name { flex: 1 1 auto; }
+.ra-week-meta { color: #c9b6ff; font-size: 10px; letter-spacing: 0.1em; white-space: nowrap; }
+.ra-week-caret {
+  flex: 0 0 auto;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transition: transform 0.15s ease;
+}
+.ra-week[open] > summary .ra-week-caret { transform: rotate(180deg); }
+.ra-week > .ra-grid { padding: 0 14px 14px; }
+
 @media (max-width: 560px) {
+  .ra-week > summary { flex-wrap: wrap; gap: 4px 10px; padding: 12px 14px; }
+  .ra-week-meta { flex: 1 1 100%; order: 3; white-space: normal; }
   .ra-shell { padding: 14px 14px 30px; }
   .ra-grid { grid-template-columns: 1fr; }
   .ra-card { padding: 16px 15px 15px; }

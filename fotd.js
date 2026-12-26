@@ -65,6 +65,10 @@
     } catch (e) { return ''; }
   }
 
+  function mfDayKey(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
   function escHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
@@ -98,11 +102,31 @@
         return d && (Number(d.totalPlays) || 0) > 0;
       });
       days.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
-      var html = days.map(function (d) {
+      var currentKey = mfDayKey(weekStart(new Date()));
+      var map = {};
+      var keys = [];
+      days.forEach(function (d) {
+        var dt = parseDayKey(d.date);
+        if (!dt) return;
+        var wk = mfDayKey(weekStart(dt));
+        if (!map[wk]) { map[wk] = { key: wk, start: weekStart(dt), days: [] }; keys.push(wk); }
+        map[wk].days.push(d);
+      });
+      keys.sort().reverse();
+      function dayItem(d) {
         return '<a class="rotd-date-item" role="menuitem" href="rotd.html?date=' + encodeURIComponent(d.date || '') + '">' +
           '<span>' + escHtml(d.dateLabel || d.date || '') + '</span>' +
           (d.isToday ? '<em>Today</em>' : '') + '</a>';
-      }).join('');
+      }
+      var currentDays = map[currentKey] ? map[currentKey].days : [];
+      var html = currentDays.map(dayItem).join('');
+      keys.filter(function (k) { return k !== currentKey; }).forEach(function (k) {
+        var g = map[k];
+        html += '<details class="rotd-date-week">' +
+          '<summary><span>' + escHtml(weekRangeLabel(g.start)) + '</span><em>' + g.days.length + 'd</em></summary>' +
+          '<div class="rotd-date-week-days">' + g.days.map(dayItem).join('') + '</div>' +
+        '</details>';
+      });
       if (!html) html = '<span class="rotd-date-empty">No archived days yet</span>';
       dateMenu.innerHTML = html + '<a class="rotd-date-item rotd-date-all" role="menuitem" href="rotd-archive.html">All archives &rarr;</a>';
     } catch (e) {
@@ -145,9 +169,28 @@
     };
   }
 
+  function parseDayKey(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function weekStart(d) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - x.getDay());
+    return x;
+  }
+
+  function weekRangeLabel(start) {
+    var end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+    function fmt(x) {
+      try { return x.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (e) { return ''; }
+    }
+    return 'Week of ' + fmt(start) + ' \u2013 ' + fmt(end);
+  }
+
   function currentWeekDays(now) {
-    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    start.setDate(start.getDate() - start.getDay());
+    var start = weekStart(now);
     var days = [];
     for (var i = 0; i < 7; i++) {
       var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
