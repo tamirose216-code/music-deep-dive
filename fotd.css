@@ -1,14 +1,14 @@
 /* Rose Rewind — Fact of the Day (FOTD) slider widget (uses rotd.css tokens + slides) */
 .fotd-shell { width: min(1180px, 100vw); }
 
-/* ---------- Fact of the Day page styled like the Music Fact popup ---------- */
+/* ---------- Fact of the Day page: lavender + teal identity, popup-style framed panel ---------- */
 body.fotd-body { background: #050d20; }
 .fotd-body .rotd-bg {
   background:
-    radial-gradient(60% 55% at 18% 12%, rgba(98, 236, 255, 0.22), transparent 62%),
-    radial-gradient(55% 55% at 86% 66%, rgba(255, 62, 165, 0.20), transparent 64%),
-    radial-gradient(50% 50% at 55% 100%, rgba(157, 123, 255, 0.24), transparent 65%),
-    linear-gradient(150deg, #040b1c 0%, #071733 48%, #0a183c 100%);
+    radial-gradient(60% 55% at 16% 10%, rgba(157, 123, 255, 0.26), transparent 62%),
+    radial-gradient(56% 56% at 88% 64%, rgba(79, 255, 208, 0.18), transparent 64%),
+    radial-gradient(50% 50% at 55% 102%, rgba(98, 236, 255, 0.18), transparent 65%),
+    linear-gradient(150deg, #050b1e 0%, #0b1536 48%, #101a42 100%);
 }
 .fotd-body .rotd-bg::after { background-image: none; }
 .fotd-body .rotd-shell.fotd-shell {
@@ -17,22 +17,25 @@ body.fotd-body { background: #050d20; }
   margin: 4vh auto 0;
   padding: clamp(18px, 2.2vw, 30px) clamp(22px, 4vw, 52px);
   border-radius: clamp(22px, 3vw, 34px);
-  border: 2px solid #62ecff;
+  border: 2px solid #c9b6ff;
   background:
-    radial-gradient(520px 260px at 50% 0%, rgba(98, 236, 255, 0.12), transparent 72%),
-    linear-gradient(160deg, rgba(20, 43, 84, 0.94), rgba(10, 23, 50, 0.97) 55%, rgba(26, 20, 60, 0.97));
-  box-shadow: 0 28px 80px rgba(2, 8, 24, 0.6), 0 0 46px rgba(98, 236, 255, 0.24), inset 0 0 70px rgba(98, 236, 255, 0.05);
+    radial-gradient(520px 260px at 50% 0%, rgba(157, 123, 255, 0.16), transparent 72%),
+    linear-gradient(160deg, rgba(24, 34, 82, 0.94), rgba(11, 22, 52, 0.97) 55%, rgba(18, 30, 68, 0.97));
+  box-shadow: 0 28px 80px rgba(2, 8, 24, 0.6), 0 0 46px rgba(157, 123, 255, 0.26), 0 0 80px rgba(79, 255, 208, 0.10), inset 0 0 70px rgba(79, 255, 208, 0.05);
 }
 .fotd-body .rotd-brand-mark { border: 1px solid #04142e; }
-.fotd-body .rotd-widget-pill { border-color: #62ecff; }
-.fotd-body .rotd-date { color: #a9f3ff; }
-.fotd-body .rotd-progress { border: 1px solid #62ecff; background: rgba(4, 20, 46, 0.7); }
-.fotd-body .rt-kicker { color: #a9f3ff; letter-spacing: 0.24em; }
+.fotd-body .rotd-widget-pill { border-color: #4fffd0; }
+.fotd-body .rotd-widget-opt.is-active { background: linear-gradient(135deg, #4fffd0, #62ecff 55%, #9d7bff); color: #04142e; border: 1px solid #04142e; }
+.fotd-body .rotd-date { color: #c9b6ff; }
+.fotd-body .rotd-progress { border: 1px solid #4fffd0; background: rgba(4, 20, 46, 0.7); }
+.fotd-body .rotd-progress-fill { background: linear-gradient(90deg, #4fffd0, #62ecff 45%, #c9b6ff); box-shadow: 0 0 14px rgba(79, 255, 208, 0.45); }
+.fotd-body .rt-kicker { color: #c9b6ff; letter-spacing: 0.24em; }
+.fotd-body .rt-kicker::before, .fotd-body .rt-kicker::after { background: linear-gradient(90deg, transparent, #4fffd0); }
 .fotd-body .rt-fact-badge {
-  border: 1px solid #62ecff;
+  border: 1px solid #4fffd0;
   background: rgba(4, 20, 46, 0.72);
-  color: #ff8bd4;
-  box-shadow: 0 0 18px rgba(98, 236, 255, 0.22);
+  color: #4fffd0;
+  box-shadow: 0 0 18px rgba(79, 255, 208, 0.24);
   letter-spacing: 0.12em;
 }
 .fotd-body .rt-fact-heading {
@@ -40,8 +43,8 @@ body.fotd-body { background: #050d20; }
   flex-direction: column;
   align-items: center;
   gap: clamp(10px, 1.2vw, 16px);
-  color: #a9f3ff;
-  text-shadow: 0 0 26px rgba(98, 236, 255, 0.35);
+  color: #c9b6ff;
+  text-shadow: 0 0 28px rgba(157, 123, 255, 0.45);
   font-size: clamp(30px, 4.4vw, 62px);
 }
 .fotd-body .rt-fact-heading::before {
@@ -53,23 +56,24 @@ body.fotd-body { background: #050d20; }
   height: clamp(62px, 5.6vw, 82px);
   border-radius: clamp(18px, 1.8vw, 24px);
   border: 1.5px solid #04142e;
-  background: linear-gradient(135deg, #62ecff, #9d7bff 55%, #ff3ea5);
+  background: linear-gradient(135deg, #4fffd0, #62ecff 48%, #9d7bff);
   color: #04142e;
   font-size: clamp(30px, 2.8vw, 42px);
   line-height: 1;
-  box-shadow: 0 0 30px rgba(98, 236, 255, 0.38), inset 0 2px 0 rgba(169, 243, 255, 0.4);
+  box-shadow: 0 0 30px rgba(79, 255, 208, 0.38), inset 0 2px 0 rgba(169, 243, 255, 0.45);
 }
 .fotd-body .rt-fact-quote {
   position: relative;
   max-width: min(920px, 94%);
   margin: clamp(16px, 2vw, 28px) 0 0;
   padding: clamp(20px, 2.2vw, 32px) clamp(22px, 2.6vw, 40px) clamp(20px, 2.2vw, 32px) clamp(56px, 5.2vw, 82px);
-  border: 1.5px solid #ff8bd4;
+  border: 1.5px solid #4fffd0;
   border-radius: clamp(16px, 1.6vw, 24px);
   background:
-    radial-gradient(360px 160px at 8% 8%, rgba(255, 62, 165, 0.22), transparent 70%),
-    linear-gradient(140deg, rgba(28, 32, 80, 0.9), rgba(13, 27, 60, 0.94));
-  box-shadow: 0 0 36px rgba(255, 62, 165, 0.2), inset 0 0 0 1px rgba(4, 20, 46, 0.45);
+    radial-gradient(360px 160px at 8% 8%, rgba(79, 255, 208, 0.18), transparent 70%),
+    radial-gradient(320px 160px at 96% 100%, rgba(157, 123, 255, 0.22), transparent 72%),
+    linear-gradient(140deg, rgba(22, 40, 84, 0.9), rgba(14, 24, 60, 0.94));
+  box-shadow: 0 0 36px rgba(79, 255, 208, 0.18), inset 0 0 0 1px rgba(4, 20, 46, 0.45);
   color: #b8dcff;
   font-size: clamp(17px, 2vw, 30px);
   font-weight: 700;
@@ -85,18 +89,21 @@ body.fotd-body { background: #050d20; }
   font-size: clamp(48px, 5vw, 80px);
   font-weight: 900;
   line-height: 1;
-  color: #ff8bd4;
-  text-shadow: 0 0 20px rgba(255, 62, 165, 0.45);
+  color: #4fffd0;
+  text-shadow: 0 0 20px rgba(79, 255, 208, 0.45);
 }
 .fotd-body .rt-fact-quote b { color: #62ecff; font-weight: 900; }
 .fotd-body .rotd-controls { opacity: 1; }
 .fotd-body .rotd-ctrl-btn {
-  border: 1px solid #62ecff;
+  border: 1px solid #4fffd0;
   background: rgba(4, 20, 46, 0.78);
   color: #a9f3ff;
-  box-shadow: 0 0 14px rgba(98, 236, 255, 0.18);
+  box-shadow: 0 0 14px rgba(79, 255, 208, 0.18);
 }
-.fotd-body .rotd-ctrl-btn:hover { border-color: #ff8bd4; color: #ffd1ef; background: rgba(40, 20, 70, 0.85); }
-.fotd-body .rotd-dot { border: 1px solid #62ecff; background: rgba(4, 20, 46, 0.72); }
-.fotd-body .rotd-dot.active { background: linear-gradient(90deg, #ff3ea5, #62ecff); box-shadow: 0 0 12px rgba(98, 236, 255, 0.45); }
-.fotd-body .rotd-mode { color: #a9f3ff; }
+.fotd-body .rotd-ctrl-btn:hover { border-color: #c9b6ff; color: #e6dcff; background: rgba(26, 24, 70, 0.85); }
+.fotd-body .rotd-dot { border: 1px solid #4fffd0; background: rgba(4, 20, 46, 0.72); }
+.fotd-body .rotd-dot.active { background: linear-gradient(90deg, #4fffd0, #9d7bff); box-shadow: 0 0 12px rgba(79, 255, 208, 0.45); }
+.fotd-body .rotd-mode { color: #c9b6ff; }
+@media (max-width: 700px) {
+  .fotd-body .rotd-shell.fotd-shell { width: 96vw; height: 96vh; margin: 2vh auto 0; padding: 14px 14px 12px; }
+}
