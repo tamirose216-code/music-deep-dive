@@ -215,7 +215,7 @@
       out.push(
         '<div class="rotd-slide">' +
           '<div class="rt-cover-badge">ROTD</div>' +
-          '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "R<span class=\"rewind-e\">e</span>WIND of the Day \u00b7 Yesterday" : 'R<span class="rewind-e">e</span>WIND of the Day') + '</div>' +
+          '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "RƎWIND of the Day \u00b7 Yesterday" : 'RƎWIND of the Day') + '</div>' +
           '<h2 class="rt-huge rt-grad rt-empty-title">' + emptyHeading + '</h2>' +
           '<p class="rt-sub">' + emptySub + '</p>' +
           '<div class="rt-chips"><span class="rt-chip"><b>' + esc(dateLabel) + '</b></span><span class="rt-chip pink"><b>ROTD</b> ready when you are</span></div>' +
@@ -228,7 +228,7 @@
     out.push(
       '<div class="rotd-slide">' +
         '<div class="rt-cover-badge" aria-hidden="true">ROTD</div>' +
-        '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "R<span class=\"rewind-e\">e</span>WIND of the Day \u00b7 Yesterday" : 'R<span class="rewind-e">e</span>WIND of the Day') + '</div>' +
+        '<div class="rt-cover-name">' + esc(owner) + '\'s ' + (d.isYesterday ? "RƎWIND of the Day \u00b7 Yesterday" : 'RƎWIND of the Day') + '</div>' +
         '<h1 class="rt-huge rt-grad">' + esc(weekday || 'Today') + ' in Music</h1>' +
         '<p class="rt-sub">' + esc(dateLabel) + '</p>' +
         '<div class="rt-chips">' +
@@ -440,15 +440,15 @@
     out.push(
       '<div class="rotd-slide">' +
         '<div class="rt-cover-badge outro" aria-hidden="true">♪</div>' +
-        '<div class="rt-cover-name">ROSE R<span class="rewind-e">e</span>WIND · ROTD</div>' +
-        '<h2 class="rt-big rt-grad">' + (d.isYesterday ? 'That was ' : 'That\'s ') + esc(owner) + '\'s R<span class="rewind-e">e</span>WIND of the Day!</h2>' +
+        '<div class="rt-cover-name">ROSE RƎWIND · ROTD</div>' +
+        '<h2 class="rt-big rt-grad">' + (d.isYesterday ? 'That was ' : 'That\'s ') + esc(owner) + '\'s RƎWIND of the Day!</h2>' +
         '<p class="rt-sub">' + esc(dateLabel) + '</p>' +
         '<div class="rt-chips">' +
           '<span class="rt-chip"><b>' + fmtNum(plays) + '</b> songs</span>' +
           '<span class="rt-chip"><b>' + esc(longMinutes) + '</b> listened</span>' +
           '<span class="rt-chip pink"><b>' + fmtNum(d.uniqueArtists) + '</b> artists</span>' +
         '</div>' +
-        '<div class="rt-outro-sub">See you tomorrow · ROSE R<span class="rewind-e">e</span>WIND · ROTD</div>' +
+        '<div class="rt-outro-sub">See you tomorrow · ROSE RƎWIND · ROTD</div>' +
       '</div>'
     );
 
