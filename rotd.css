@@ -83,6 +83,11 @@ a { color: var(--cyan-soft); }
   font-weight: 900;
   letter-spacing: 0.16em;
   color: var(--cyan-soft);
+  text-decoration: none;
+}
+.rotd-brand:hover,
+.rotd-brand:focus-visible {
+  color: var(--pink-soft);
 }
 .rotd-brand-mark {
   width: clamp(26px, 2.4vw, 34px); height: clamp(26px, 2.4vw, 34px);
