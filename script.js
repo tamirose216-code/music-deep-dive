@@ -1690,6 +1690,49 @@
     celebrate: celebrateMilestone
   };
 
+  function initCreditSetting() {
+    const box = $('credit-setting');
+    const toggle = $('credit-toggle');
+    const note = $('credit-note');
+    if (!box || !toggle || SNAPSHOT || DEMO) return;
+    function paint(settings) {
+      const on = !!(settings && settings.countCreditedArtists);
+      const pending = Number(settings && settings.pendingCredits) || 0;
+      toggle.checked = on;
+      box.hidden = false;
+      if (note) {
+        note.textContent = on
+          ? (pending > 0 ? `Looking up artist credits for ${pending} collab song${pending === 1 ? '' : 's'}...` : 'Collab plays count toward every credited artist.')
+          : 'Collab plays count under the artist name as shown.';
+      }
+    }
+    async function load() {
+      try {
+        const res = await fetch('/settings', { cache: 'no-store' });
+        if (!res.ok) return;
+        paint(await res.json());
+      } catch (e) {}
+    }
+    toggle.addEventListener('change', async () => {
+      const want = toggle.checked;
+      try {
+        const res = await fetch('/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ countCreditedArtists: want })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        paint(await res.json());
+        refresh();
+      } catch (e) {
+        toggle.checked = !want;
+        console.warn('[music-stats] settings save failed:', e);
+      }
+    });
+    load();
+    setInterval(load, 5000);
+  }
+
   async function refresh() {
     try {
       if (DEMO) {
@@ -1710,6 +1753,7 @@
   initModeControls();
   initInsightTabs();
   initMusicArcade();
+  initCreditSetting();
   refresh();
   setInterval(refresh, SNAPSHOT ? 60000 : 4000);
 
